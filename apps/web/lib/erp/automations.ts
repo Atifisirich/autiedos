@@ -1,5 +1,5 @@
 import type { Ctx } from './ctx';
-import { core, erp } from './db';
+import { core, erp, notifyUsers } from './db';
 import { today } from './fmt';
 import { addDays, workingDay } from './calendar';
 import { NO_ID } from './q';
@@ -19,8 +19,7 @@ export async function runRecipes(ctx: Ctx, only?: string): Promise<Result[]> {
     const uniq = [...new Set(users.filter((u): u is string => !!u))];
     if (!uniq.length || test(key)) return uniq.length;
     const rows = uniq.map((u) => ({ org_id: ctx.orgId, user_id: u, product_key: 'erp', event_key: `automation.${key}`, title, body, link, dedupe_key: `${key}:${d}:${title}`.slice(0, 200) }));
-    const { data } = await core(sb).from('notifications').upsert(rows, { onConflict: 'org_id,user_id,dedupe_key', ignoreDuplicates: true }).select('id');
-    return (data ?? []).length;
+    return (await notifyUsers(sb, rows)).sent;
   };
   const usersOf = async (roles: string[]) => ((await core(sb).from('user_product_access').select('user_id').eq('product_key', 'erp').in('role_key', roles).is('revoked_at', null)).data ?? []).map((p: { user_id: string }) => p.user_id);
   const staffUsers = async (ids: (string | null)[]) => { const f = ids.filter((x): x is string => !!x); return f.length ? new Map(((await core(sb).from('staff').select('id, user_id').in('id', f)).data ?? []).map((s: { id: string; user_id: string | null }) => [s.id, s.user_id])) : new Map<string, string | null>(); };

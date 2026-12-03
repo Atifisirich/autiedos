@@ -8,7 +8,9 @@ async function decide(fd: FormData) {
   'use server';
   const ctx = await getCtx();
   const ids = fd.getAll('id').map(String);
-  const decision = str(fd, 'decision') ?? 'approve';
+  // Never default to approving: a lost button value once turned "Reject" into an approval (docs/qa-erp.md).
+  const decision = str(fd, 'decision');
+  if (decision !== 'approve' && decision !== 'reject') go('/erp/approvals', 'Choose Approve or Reject.', 'err');
   let done = 0; let last = '';
   for (const id of ids) {
     const { error } = await erp(ctx.sb).rpc('decide_approval', { p_request: id, p_ok: decision === 'approve', p_comment: str(fd, 'comment') });
