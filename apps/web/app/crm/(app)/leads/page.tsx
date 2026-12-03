@@ -55,11 +55,11 @@ function Leads() {
         )}
         <div className="flex rounded-md border border-slate-300 bg-white p-0.5" role="group" aria-label="Layout">
           {[['table', 'Table'], ['kanban', 'Kanban'], ['cards', 'Cards']].map(([k, label]) => (
-            <Link key={k} href={href({ view: k === 'table' ? undefined : k, page: undefined })} aria-current={view === k ? 'true' : undefined} className={`rounded px-2.5 py-1.5 text-xs font-medium ${view === k ? 'bg-teal-700 text-white' : 'text-slate-700'}`}>
+            <Link key={k} href={href({ view: k === 'table' ? undefined : k, page: undefined })} aria-current={view === k ? 'true' : undefined} className={`tap rounded px-2.5 py-1.5 text-xs font-medium ${view === k ? 'bg-teal-700 text-white' : 'text-slate-700'}`}>
               {label}
             </Link>
           ))}
-          <Link href="/crm/tasks?view=calendar" className="rounded px-2.5 py-1.5 text-xs font-medium text-slate-700">
+          <Link href="/crm/tasks?view=calendar" className="tap rounded px-2.5 py-1.5 text-xs font-medium text-slate-700">
             Calendar
           </Link>
         </div>
@@ -91,7 +91,7 @@ function Leads() {
             {label}
           </Link>
         ))}
-        <span className="mx-1 h-4 w-px bg-slate-300" aria-hidden />
+        {r.views.length > 0 && <span className="mx-1 h-4 w-px bg-slate-300" aria-hidden />}
         {r.views.map((v) => (
           <span key={v.id} className="chip">
             <Link href={`/crm/leads?${v.query}`}>
@@ -101,7 +101,7 @@ function Leads() {
             {v.user_id === shell.user.id && (
               <button
                 aria-label={`Delete view ${v.name}`}
-                className="text-slate-600 hover:text-rose-700"
+                className="tap -my-1 -mr-2 px-2 text-slate-600 hover:text-rose-700"
                 onClick={async () => {
                   if (await act(`/views/${v.id}/delete`, {}, { quiet: true })) reload();
                 }}
@@ -114,7 +114,7 @@ function Leads() {
       </div>
 
       <details className="card mb-3" open={!!(sp.q || sp.owner || sp.grade || sp.channel || sp.temp || sp.from || sp.to || sp.minscore || Object.keys(sp).some((k) => k.startsWith('cf_') && sp[k]))}>
-        <summary className="px-4 py-2 text-xs font-semibold text-slate-700">Filters and saved views</summary>
+        <summary className="tap !justify-start px-4 py-2 text-xs font-semibold text-slate-700">Filters and saved views</summary>
         <div className="flex flex-wrap items-end gap-2 border-t border-slate-100 px-4 py-3">
           <form method="get" action="/crm/leads" className="flex flex-wrap items-end gap-2">
             {['view', 'phase', 'stage', 'chip', 'year'].map((k) => sp[k] && <input key={k} type="hidden" name={k} value={sp[k]} />)}

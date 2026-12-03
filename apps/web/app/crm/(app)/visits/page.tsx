@@ -43,13 +43,13 @@ function Visits() {
         <div className="card-h">
           <h2>Today&apos;s arrivals</h2>
           <form
-            className="flex gap-2"
+            className="flex w-full gap-2 sm:w-auto"
             onSubmit={(e) => {
               e.preventDefault();
               setQ(find);
             }}
           >
-            <input value={find} onChange={(e) => setFind(e.target.value)} placeholder="Find by mobile or student" className="input w-56" aria-label="Find a visitor" />
+            <input value={find} onChange={(e) => setFind(e.target.value)} placeholder="Find by mobile or student" className="input w-full sm:w-56" aria-label="Find a visitor" />
             <button className="btn">Find</button>
           </form>
         </div>
@@ -71,10 +71,12 @@ function Visits() {
                 <tr>
                   <th>Time</th>
                   <th>Family</th>
-                  <th>Grade</th>
-                  <th>Host</th>
-                  <th>Status</th>
-                  <th></th>
+                  <th className="hidden md:table-cell">Grade</th>
+                  <th className="hidden md:table-cell">Host</th>
+                  <th className="hidden md:table-cell">Status</th>
+                  <th className="hidden md:table-cell">
+                    <span className="sr-only">Actions</span>
+                  </th>
                 </tr>
               </thead>
               <tbody>
@@ -123,6 +125,29 @@ function Row({ v, can, onDone }: { v: Visit; can: boolean; onDone: () => void })
   const go = async (what: string) => {
     if (await act(`/visits/${v.id}`, { what, outcome })) onDone();
   };
+  const status = v.status === 'done' ? <Badge tone="green">Done</Badge> : v.status === 'no_show' ? <Badge tone="rose">No-show</Badge> : v.checked_in_at ? <Badge tone="green">Arrived {fmtTime(v.checked_in_at)}</Badge> : <Badge>Expected</Badge>;
+  const actions = can && v.status === 'scheduled' && (
+    <div className="flex flex-wrap gap-1.5 md:justify-end">
+      {!v.checked_in_at ? (
+        <button className="btn btn-sm btn-primary" onClick={() => go('check_in')}>
+          Check in
+        </button>
+      ) : (
+        <>
+          <input value={outcome} onChange={(e) => setOutcome(e.target.value)} placeholder="Visit outcome" aria-label="Visit outcome" className="input !w-44 !py-1 text-xs" />
+          <button className="btn btn-sm btn-primary" onClick={() => go('done')}>
+            Mark done
+          </button>
+        </>
+      )}
+      {!v.checked_in_at && (
+        <button className="btn btn-sm" onClick={() => go('no_show')}>
+          No-show
+        </button>
+      )}
+    </div>
+  );
+  // Phones: grade, host, status and the buttons sit under the family's name, so the front desk never scrolls sideways to check someone in.
   return (
     <tr>
       <td className="font-semibold">{fmtTime(v.slot_at)}</td>
@@ -133,33 +158,15 @@ function Row({ v, can, onDone }: { v: Visit; can: boolean; onDone: () => void })
         <span className="muted block text-xs">
           {v.guardian} · {v.mobile}
         </span>
+        <span className="mt-1 flex flex-wrap items-center gap-1.5 text-xs md:hidden">
+          {v.grade} · {v.host} {status}
+        </span>
+        {actions && <div className="mt-2 md:hidden">{actions}</div>}
       </td>
-      <td>{v.grade}</td>
-      <td>{v.host}</td>
-      <td>{v.status === 'done' ? <Badge tone="green">Done</Badge> : v.status === 'no_show' ? <Badge tone="rose">No-show</Badge> : v.checked_in_at ? <Badge tone="green">Arrived {fmtTime(v.checked_in_at)}</Badge> : <Badge>Expected</Badge>}</td>
-      <td>
-        {can && v.status === 'scheduled' && (
-          <div className="flex justify-end gap-1.5">
-            {!v.checked_in_at ? (
-              <button className="btn btn-sm btn-primary" onClick={() => go('check_in')}>
-                Check in
-              </button>
-            ) : (
-              <>
-                <input value={outcome} onChange={(e) => setOutcome(e.target.value)} placeholder="Visit outcome" aria-label="Visit outcome" className="input !w-44 !py-1 text-xs" />
-                <button className="btn btn-sm btn-primary" onClick={() => go('done')}>
-                  Mark done
-                </button>
-              </>
-            )}
-            {!v.checked_in_at && (
-              <button className="btn btn-sm" onClick={() => go('no_show')}>
-                No-show
-              </button>
-            )}
-          </div>
-        )}
-      </td>
+      <td className="hidden md:table-cell">{v.grade}</td>
+      <td className="hidden md:table-cell">{v.host}</td>
+      <td className="hidden md:table-cell">{status}</td>
+      <td className="hidden md:table-cell">{actions}</td>
     </tr>
   );
 }

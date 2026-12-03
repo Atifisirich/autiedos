@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { useParams, useSearchParams } from 'next/navigation';
 import { Suspense, useState } from 'react';
 import { act, formObj, useCrm } from '@/lib/crm/api';
-import { age, fmtDate, fmtDateTime, inr, localInput, rel } from '@/lib/crm/fmt';
+import { age, fmtDate, fmtDateTime, fmtTime, inr, localInput, rel } from '@/lib/crm/fmt';
 import { Badge, Empty, ErrorBox, Loading, Temp } from '@/components/crm/ui';
 import { TaskDone, type StageOpt } from '@/components/crm/forms';
 import { ActionBar } from '@/components/crm/action-bar';
@@ -74,7 +74,7 @@ function Household() {
     <div className="space-y-4">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <Link href="/crm/leads" className="muted text-xs hover:underline">
+          <Link href="/crm/leads" className="muted tap !justify-start text-xs hover:underline">
             ← Leads
           </Link>
           <h1 className="text-xl font-semibold text-slate-900">
@@ -377,7 +377,7 @@ function Household() {
             <div className="card-h">
               <h2>Application</h2>
               {d.application && (
-                <Link href={`/crm/applications/${cur.id}`} className="link text-xs">
+                <Link href={`/crm/applications/${cur.id}`} className="link tap text-xs">
                   Open
                 </Link>
               )}
@@ -451,10 +451,14 @@ function VisitRow({ v, can, onDone }: { v: Row; can: boolean; onDone: () => void
     <li className="px-4 py-2">
       <div className="flex items-center justify-between">
         <span className="font-medium">{fmtDateTime(v.slot_at)}</span>
-        <Badge tone={v.status === 'done' ? 'green' : v.status === 'scheduled' ? 'violet' : 'rose'}>{v.status === 'no_show' ? 'No-show' : v.status[0].toUpperCase() + v.status.slice(1)}</Badge>
+        {v.status === 'scheduled' && v.checked_in_at ? (
+          <Badge tone="green">Arrived {fmtTime(v.checked_in_at)}</Badge>
+        ) : (
+          <Badge tone={v.status === 'done' ? 'green' : v.status === 'scheduled' ? 'violet' : 'rose'}>{v.status === 'no_show' ? 'No-show' : v.status[0].toUpperCase() + v.status.slice(1)}</Badge>
+        )}
       </div>
       <div className="muted text-xs">
-        {String(v.type).replace('_', ' ')} · host {v.host ?? 'not set'}
+        {String(v.type).replace('_', ' ').replace(/^./, (c) => c.toUpperCase())} · host {v.host ?? 'not set'}
         {v.outcome ? ` · ${v.outcome}` : ''}
       </div>
       {v.status === 'scheduled' && can && (
@@ -468,9 +472,11 @@ function VisitRow({ v, can, onDone }: { v: Row; can: boolean; onDone: () => void
           <button className="btn btn-sm" onClick={() => go('done')}>
             Done
           </button>
-          <button className="btn btn-sm" onClick={() => go('no_show')}>
-            No-show
-          </button>
+          {!v.checked_in_at && (
+            <button className="btn btn-sm" onClick={() => go('no_show')}>
+              No-show
+            </button>
+          )}
           <button className="btn btn-sm" onClick={() => go('cancel')}>
             Cancel
           </button>

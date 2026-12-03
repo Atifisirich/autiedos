@@ -8,7 +8,7 @@
  * With DATABASE_URL set (an owner connection used only to LOOK, never to change anything) it also checks the core student row.
  */
 import { createRequire } from 'node:module';
-import { BASE, finish, go, launch, ok, session, settle, shot, stamp, text } from './crm-lib.mjs';
+import { BASE, WIDTH, finish, go, launch, ok, session, settle, shot, stamp, text } from './crm-lib.mjs';
 
 const browser = await launch();
 const problems = [];
@@ -167,13 +167,17 @@ try {
   await a.waitForSelector('text=Campaign sent to', { timeout: 120000 });
   ok('Campaign sends and reports delivered counts', true);
 
-  // Kanban drag from Connected to Interested.
+  // Kanban: Connected (or New) to Interested.
   await go(a, '/crm/leads?view=kanban&phase=enquiry');
-  const card = a.locator("section[aria-label='Connected'] article").first();
+  // Connected is usually filled by crm-e2e.mjs; on a demo reused many times (and rolled over) it can be empty, then take New
+  const from = (await a.locator("section[aria-label='Connected'] article").count()) ? 'Connected' : 'New';
+  const card = a.locator(`section[aria-label='${from}'] article`).first();
   const name = await card.locator('a').innerText();
-  await card.dragTo(a.locator("section[aria-label='Interested']"));
+  // touch screens cannot drag: at phone width the card's "Move to" select does the same move
+  if (WIDTH < 500) await card.locator('select').selectOption({ label: 'Interested' });
+  else await card.dragTo(a.locator("section[aria-label='Interested']"));
   await a.waitForFunction((n) => [...document.querySelectorAll("section[aria-label='Interested'] article a")].some((x) => x.textContent === n), name, { timeout: 30000 }).catch(() => undefined);
-  ok('Kanban: dragging a card changes its stage', (await a.locator("section[aria-label='Interested']").innerText()).includes(name));
+  ok(WIDTH < 500 ? 'Kanban: Move to changes the stage' : 'Kanban: dragging a card changes its stage', (await a.locator("section[aria-label='Interested']").innerText()).includes(name));
   await shot(a, 'e2e-kanban');
 
   // Rollover: new year, carried-forward prospects, one pipeline.
@@ -182,6 +186,8 @@ try {
   await a.click("button:has-text('Create year')");
   await a.waitForSelector('text=carried forward as prospects');
   await settle(a);
+  // the year pickers reload with the shell after the rollover; wait for the new year to appear there (it raced before)
+  await a.waitForFunction((y) => [...document.querySelectorAll('select[aria-label="Academic year"]')].some((x) => x.textContent.includes(y)), newYear, { timeout: 15000 }).catch(() => undefined);
   ok('Rollover creates the next academic year and carries families forward', (await a.locator('header select[aria-label="Academic year"]').innerText()).includes(newYear) || (await a.locator('aside select[aria-label="Academic year"]').innerText()).includes(newYear), newYear);
 
   ok('No page errors, console errors or server errors on the way', problems.length === 0, problems.slice(0, 3).join(' | '));

@@ -410,7 +410,7 @@ export function Kanban({ leads, stages, reasons, canEdit, onMoved }: { leads: Le
                     <NextCell l={l} />
                   </div>
                   {canEdit && (
-                    <select aria-label={`Move ${l.student} to stage`} value="" onChange={(e) => moveTo(l, e.target.value)} className="input mt-2 !min-h-[28px] !py-0.5 text-xs">
+                    <select aria-label={`Move ${l.student} to stage`} value="" onChange={(e) => moveTo(l, e.target.value)} className="input mt-2 text-xs md:!min-h-[28px] md:!py-0.5">
                       <option value="">Move to…</option>
                       {stages.filter((x) => x.id !== l.stage_id).map((x) => (
                         <option key={x.id} value={x.id}>

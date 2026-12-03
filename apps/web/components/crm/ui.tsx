@@ -121,7 +121,7 @@ export function Bars({ rows, max, unit = '' }: { rows: { label: string; value: n
           </div>
         );
         return r.href ? (
-          <Link key={r.label} href={r.href} className="block rounded hover:bg-slate-50">
+          <Link key={r.label} href={r.href} className="block rounded hover:bg-slate-50 max-md:py-3.5">
             {inner}
           </Link>
         ) : (

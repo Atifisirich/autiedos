@@ -9,7 +9,7 @@
  */
 import { writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { BASE, OUT, finish, go, launch, ok, session, settle, shot, stamp, text } from './crm-lib.mjs';
+import { BASE, OUT, WIDTH, finish, go, launch, ok, session, settle, shot, stamp, text } from './crm-lib.mjs';
 
 const browser = await launch();
 const problems = [];
@@ -98,7 +98,7 @@ try {
   ok('Direct URL to admin is refused for a counsellor', (await text(p)).includes('cannot open this part of the admin console'));
 
   // ---- Public form: a re-enquiry reopens the closed record
-  const anon = await (await browser.newContext()).newPage();
+  const anon = await (await browser.newContext({ viewport: { width: WIDTH, height: WIDTH < 500 ? 844 : 900 } })).newPage();
   await anon.goto(BASE + '/crm/f/greenfield-enquiry?utm_source=google&utm_campaign=e2e', { waitUntil: 'networkidle' });
   await anon.fill('input[name=student_name]', 'Tara Example');
   await anon.fill('input[name=guardian_name]', 'Rohit Example');

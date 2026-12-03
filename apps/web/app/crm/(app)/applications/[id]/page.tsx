@@ -217,6 +217,7 @@ function PayVerify({ id, onDone }: { id: string; onDone: () => void }) {
 }
 
 function NewPayment({ enquiryId, fees, onDone }: { enquiryId: string; fees: { registration: number; admission: number }; onDone: () => void }) {
+  const [amount, setAmount] = useState(fees.admission);
   return (
     <form
       className="grid grid-cols-2 gap-2 border-t border-slate-200 p-3"
@@ -225,11 +226,11 @@ function NewPayment({ enquiryId, fees, onDone }: { enquiryId: string; fees: { re
         if (await act(`/leads/${enquiryId}/payment`, formObj(e.currentTarget))) onDone();
       }}
     >
-      <select name="purpose" className="input" aria-label="Purpose">
+      <select name="purpose" className="input" aria-label="Purpose" onChange={(e) => setAmount(e.target.value === 'Registration fee' ? fees.registration : fees.admission)}>
         <option>Admission fee</option>
         <option>Registration fee</option>
       </select>
-      <input name="amount" type="number" min={1} defaultValue={fees.admission} required className="input" aria-label="Amount" />
+      <input name="amount" type="number" min={1} value={amount || ''} onChange={(e) => setAmount(Number(e.target.value))} required className="input" aria-label="Amount" />
       <select name="mode" className="input" aria-label="Mode">
         <option value="link">Send payment link</option>
         <option value="cash">Cash</option>

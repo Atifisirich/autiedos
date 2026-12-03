@@ -33,7 +33,7 @@ function Tasks() {
         {r.teamAllowed && (
           <div className="flex rounded-md border border-slate-300 bg-white p-0.5" role="group" aria-label="Whose tasks">
             {[['', 'Mine'], ['team', 'Team']].map(([k, l]) => (
-              <Link key={l} href={link({ who: k || undefined })} aria-current={(sp.who ?? '') === k ? 'true' : undefined} className={`rounded px-2.5 py-1.5 text-xs font-medium ${(sp.who ?? '') === k ? 'bg-teal-700 text-white' : 'text-slate-700'}`}>
+              <Link key={l} href={link({ who: k || undefined })} aria-current={(sp.who ?? '') === k ? 'true' : undefined} className={`tap rounded px-2.5 py-1.5 text-xs font-medium ${(sp.who ?? '') === k ? 'bg-teal-700 text-white' : 'text-slate-700'}`}>
                 {l}
               </Link>
             ))}
@@ -41,7 +41,7 @@ function Tasks() {
         )}
         <div className="flex rounded-md border border-slate-300 bg-white p-0.5" role="group" aria-label="Layout">
           {[['', 'List'], ['calendar', 'Calendar']].map(([k, l]) => (
-            <Link key={l} href={link({ view: k || undefined })} aria-current={(sp.view ?? '') === k ? 'true' : undefined} className={`rounded px-2.5 py-1.5 text-xs font-medium ${(sp.view ?? '') === k ? 'bg-teal-700 text-white' : 'text-slate-700'}`}>
+            <Link key={l} href={link({ view: k || undefined })} aria-current={(sp.view ?? '') === k ? 'true' : undefined} className={`tap rounded px-2.5 py-1.5 text-xs font-medium ${(sp.view ?? '') === k ? 'bg-teal-700 text-white' : 'text-slate-700'}`}>
               {l}
             </Link>
           ))}

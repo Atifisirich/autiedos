@@ -96,7 +96,7 @@ export function CrmRoot({ children }: { children: ReactNode }) {
         </a>
         {navOpen && <div className="fixed inset-0 z-30 bg-slate-900/40 md:hidden" aria-hidden onClick={() => setNavOpen(false)} />}
         <aside id="crm-sidebar" aria-label="CRM menu" className={`fixed inset-y-0 left-0 z-40 flex h-screen w-60 shrink-0 flex-col overflow-y-auto bg-teal-900 p-3 transition-transform md:sticky md:top-0 md:w-52 md:translate-x-0 ${navOpen ? 'translate-x-0' : '-translate-x-full'}`}>
-          <Link href="/crm" className="mb-4 flex items-center gap-2 px-2 text-base font-semibold text-white">
+          <Link href="/crm" className="mb-4 flex min-h-[44px] items-center gap-2 px-2 text-base font-semibold text-white">
             <span className="flex h-7 w-7 items-center justify-center rounded-md bg-white text-teal-900" aria-hidden>
               A
             </span>
@@ -116,13 +116,13 @@ export function CrmRoot({ children }: { children: ReactNode }) {
           <div className="mt-auto space-y-0.5 border-t border-white/15 pt-2">
             {s.nav.admin && <NavLink href="/crm/admin">Admin console</NavLink>}
             <div className="px-3 pt-2 text-xs text-teal-50">
-              <Link href="/crm/account" className="block truncate font-medium text-white hover:underline">
+              <Link href="/crm/account" className="flex min-h-[44px] items-center truncate font-medium text-white hover:underline">
                 {s.user.name}
               </Link>
               <div className="truncate">
                 {s.role.name} · {s.org.name}
               </div>
-              <button className="mt-1 underline hover:text-white" onClick={signOut}>
+              <button className="tap mt-1 underline hover:text-white" onClick={signOut}>
                 Sign out
               </button>
             </div>
@@ -131,11 +131,11 @@ export function CrmRoot({ children }: { children: ReactNode }) {
         <div className="min-w-0 flex-1">
           <header className="sticky top-0 z-20 flex items-center gap-2 border-b border-slate-200 bg-white px-3 py-2 sm:px-4">
             <span className="md:hidden">
-              <button type="button" onClick={() => setNavOpen(true)} className="btn px-2.5" aria-label="Open menu" aria-expanded={navOpen} aria-controls="crm-sidebar">
+              <button type="button" onClick={() => setNavOpen(true)} className="btn min-w-[44px] px-2.5" aria-label="Open menu" aria-expanded={navOpen} aria-controls="crm-sidebar">
                 ☰
               </button>
             </span>
-            <button type="button" onClick={() => setPal(true)} className="flex min-w-0 flex-1 items-center justify-between rounded-md border border-slate-300 bg-slate-50 px-3 py-1.5 text-left text-slate-600 hover:bg-white md:max-w-md">
+            <button type="button" onClick={() => setPal(true)} className="flex min-h-[44px] min-w-0 flex-1 items-center justify-between rounded-md border border-slate-300 bg-slate-50 px-3 py-1.5 md:min-h-[36px] text-left text-slate-600 hover:bg-white md:max-w-md">
               <span className="truncate">Search…</span>
               <kbd className="hidden rounded border border-slate-300 bg-white px-1.5 text-[11px] sm:inline">Ctrl K</kbd>
             </button>
@@ -144,7 +144,7 @@ export function CrmRoot({ children }: { children: ReactNode }) {
                 <Pickers s={s} />
               </div>
               {s.can.create && (
-                <button onClick={() => setAdd(true)} className="btn btn-primary" title="Shortcut: N" aria-label="Quick add enquiry">
+                <button onClick={() => setAdd(true)} className="btn btn-primary min-w-[44px]" title="Shortcut: N" aria-label="Quick add enquiry">
                   +<span className="hidden sm:inline"> Quick add</span>
                 </button>
               )}
@@ -175,7 +175,7 @@ function NavLink({ href, children, badge }: { href: string; children: ReactNode;
   const path = usePathname();
   const on = href === '/crm' ? path === '/crm' : path.startsWith(href);
   return (
-    <Link href={href} aria-current={on ? 'page' : undefined} className={`flex min-h-[40px] items-center justify-between rounded-md px-3 py-2 text-sm font-medium ${on ? 'bg-white/15 text-white' : 'text-teal-50 hover:bg-white/10'}`}>
+    <Link href={href} aria-current={on ? 'page' : undefined} className={`flex min-h-[44px] items-center justify-between rounded-md px-3 py-2 text-sm font-medium ${on ? 'bg-white/15 text-white' : 'text-teal-50 hover:bg-white/10'}`}>
       <span>{children}</span>
       {!!badge && <span className="rounded-full bg-amber-400 px-1.5 text-[11px] font-semibold text-slate-900" aria-label={`${badge} waiting`}>{badge}</span>}
     </Link>
@@ -226,7 +226,7 @@ function Bell({ s }: { s: Shell }) {
   }, [open]);
   return (
     <div className="relative" ref={ref}>
-      <button onClick={() => setOpen((b) => !b)} className="btn relative" aria-label={`Alerts, ${s.unread} unread`} aria-expanded={open}>
+      <button onClick={() => setOpen((b) => !b)} className="btn relative min-w-[44px]" aria-label={`Alerts, ${s.unread} unread`} aria-expanded={open}>
         <span className="hidden sm:inline">Alerts</span>
         <span className="sm:hidden" aria-hidden>
           🔔
