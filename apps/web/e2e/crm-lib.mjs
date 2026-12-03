@@ -5,6 +5,7 @@
  *                (CRM_DATABASE_URL, JOB_DATABASE_URL, AUTH_JWT_SECRET, AUTH_PROVIDER=dev, DEMO_PAYMENTS=1)
  *   CRM_SEED     the people from `tsx e2e/crm-seed.mts` (admin@demo.test, meera@demo.test, ...)
  *   OUT_DIR      where screenshots go (default /tmp/crm-shots)
+ *   WIDTH        viewport width of signed-in pages (default 1280; 390 for a phone)
  *
  * Playwright comes from the project when installed there, else from the machine (NODE_PATH or /opt/node-tools).
  */
@@ -27,6 +28,8 @@ export const { chromium } = loadPlaywright();
 
 export const BASE = process.env.BASE_URL ?? 'http://localhost:3000';
 export const OUT = process.env.OUT_DIR ?? '/tmp/crm-shots';
+/** Viewport width of signed-in pages; WIDTH=390 runs a script the way a phone sees it. */
+export const WIDTH = Number(process.env.WIDTH ?? 1280);
 mkdirSync(OUT, { recursive: true });
 
 /** The preinstalled Chromium when Playwright's own download is missing. */
@@ -60,7 +63,7 @@ export function finish() {
  * A signed-in page. Collects page errors, console errors and 5xx answers of /api/crm into `problems`; the caller decides
  * what to do with them (the scripts fail on any).
  */
-export async function session(browser, email, { width = 1280, height = 900, problems = [] } = {}) {
+export async function session(browser, email, { width = WIDTH, height = WIDTH < 500 ? 844 : 900, problems = [] } = {}) {
   const ctx = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: 1 });
   await ctx.route(/fonts\.(googleapis|gstatic)\.com/, (r) => r.abort());
   const page = await ctx.newPage();
