@@ -127,7 +127,7 @@ export function authProvider(): AuthProvider {
   if (override) return override;
   if (process.env.AUTH_PROVIDER === 'dev') {
     // Same rule as the existing dev login: never on a Vercel production deployment.
-    if (process.env.VERCEL_ENV === 'production') throw new ProviderError('dev_auth_in_production');
+    if (process.env.VERCEL_ENV === 'production' || process.env.AUTOED_ENV === 'production') throw new ProviderError('dev_auth_in_production');
     return devProvider;
   }
   return supabaseProvider();

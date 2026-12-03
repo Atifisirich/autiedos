@@ -623,9 +623,11 @@ export async function dispatchWebhooks(db: Db, event: string, payload: Row) {
       .map(async (h) => {
         let status = 0;
         try {
+          const { isPublicHttpsUrl } = await import('./util');
+          if (!isPublicHttpsUrl(h.url)) throw new Error('webhook target not allowed'); // rows saved before the SEC-10 check
           const secret = (await getSecret(db, `webhook_secret:${h.id}`)) ?? '';
           const sig = crypto.createHmac('sha256', secret).update(body).digest('hex');
-          const r = await fetch(h.url, { method: 'POST', headers: { 'content-type': 'application/json', 'x-autoed-signature': sig }, body, signal: AbortSignal.timeout(4000) });
+          const r = await fetch(h.url, { method: 'POST', headers: { 'content-type': 'application/json', 'x-autoed-signature': sig }, body, redirect: 'manual', signal: AbortSignal.timeout(4000) });
           status = r.status;
         } catch {
           status = 0;

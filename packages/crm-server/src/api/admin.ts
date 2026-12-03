@@ -12,6 +12,7 @@ import type { Ctx } from '../auth';
 import { audit, assignOwner, changeStage, DEFAULT_SCORING, logActivity, SCORE_LABELS, stageByName } from '../core';
 import { CAPS, LEVELS, LEVEL_HELP, adminSections, canPublishWorkflows, isFullAdmin, lvl } from '../perm';
 import { mapStage } from '../migration';
+import { devAuthAllowed, isPublicHttpsUrl } from '../util';
 import { deleteSecret, getSecret, secretHint, setSecret } from '../secrets';
 import { syncTemplates, waConfig, waTest, pageTest } from '../meta';
 import { RECIPES, TRIGGERS, testRun, type Step } from '../workflows';
@@ -191,7 +192,7 @@ on('POST', '/admin/programmes/:id', ({ req, p, b }) =>
 // ---------------------------------------------------------------- users and roles
 /** Creating the sign-in is the platform's job: Supabase Auth invites by email; AUTH_PROVIDER=dev creates a local login. */
 async function createLogin(db: Db, email: string, phone: string | null): Promise<string> {
-  if (process.env.AUTH_PROVIDER === 'dev') return (await db.one('select crm.dev_create_login($1, $2) as id', [email, phone]))!.id as string;
+  if (devAuthAllowed()) return (await db.one('select crm.dev_create_login($1, $2) as id', [email, phone]))!.id as string;
   const url = process.env.SUPABASE_URL;
   const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
   if (!url || !key) fail('Inviting people needs the Supabase service key on the server (SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY).', 503);
@@ -685,6 +686,7 @@ on('POST', '/admin/webhooks', ({ req, b }) =>
   inAdmin(req, 'integrations', async (db, ctx, actor) => {
     const url = str(b.url);
     if (!/^https:\/\//.test(url)) fail('Webhook URLs must start with https://');
+    if (!isPublicHttpsUrl(url)) fail('Webhook URLs must be a public https address (no IP addresses, localhost or internal names).');
     const secret = crypto.randomBytes(16).toString('hex');
     const h = await db.insert('core.webhooks', { product_key: 'crm', url, events: [], secret_ref: 'crm.org_secrets' });
     await setSecret(db, `webhook_secret:${h.id}`, secret);

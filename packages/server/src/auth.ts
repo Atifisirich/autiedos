@@ -12,6 +12,7 @@ import { SignJWT, jwtVerify, createRemoteJWKSet } from 'jose';
 import type { ProductKey, SignInResult } from '@autoed/shared';
 import { asAnonymousServer, asUser, maybe, ForbiddenError } from './db';
 import { UnauthorizedError } from './core';
+import { devAuthAllowed } from '@autoed/shared/security';
 
 const SESSION_TTL_SECONDS = Number(process.env.SESSION_TTL_SECONDS ?? 60 * 60 * 24 * 14);
 
@@ -130,7 +131,8 @@ export async function verifySupabaseToken(accessToken: string): Promise<string> 
 
 /** Dev / test login by email (disabled unless AUTH_PROVIDER=dev). */
 export async function devLogin(email: string): Promise<string> {
-  if (process.env.AUTH_PROVIDER !== 'dev') throw new UnauthorizedError('dev_login_disabled');
+  // never on a production deployment, even if AUTH_PROVIDER=dev is set by mistake (SEC-01)
+  if (!devAuthAllowed()) throw new UnauthorizedError('dev_login_disabled');
   // os.dev_login_user: an OS staff login or a platform admin (security definer; not granted to users).
   const u = await asAnonymousServer((c) => maybe<{ id: string | null }>(c, `select os.dev_login_user($1) as id`, [email]));
   if (!u?.id) throw new UnauthorizedError('unknown_user');

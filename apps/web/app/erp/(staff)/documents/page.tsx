@@ -7,6 +7,7 @@ import { lookup, options } from '@/lib/erp/lookup';
 import { Page, Card, Empty, Badge, Field } from '@/components/erp/ui';
 import { fdate, go, str, today, inr } from '@/lib/erp/fmt';
 import { balance } from '@autoed/shared/erp';
+import { fillHtmlTemplate } from '@autoed/shared/security';
 
 export const metadata = { title: 'Certificates' };
 
@@ -39,7 +40,7 @@ async function issue(fd: FormData) {
     s!.section_id ? core(ctx.sb).from('sections').select('name').eq('id', s!.section_id).maybeSingle() : Promise.resolve({ data: null })]);
   const tuition = ((paid ?? []) as unknown as { amount: number; demand: { academic_year_id: string; head: { tax_certificate: boolean } | null } | null; receipt: { status: string } | null }[]).filter((p) => p.receipt?.status === 'valid' && p.demand?.head?.tax_certificate && p.demand.academic_year_id === ctx.year?.id).reduce((t, p) => t + Number(p.amount), 0);
   const fields: Record<string, string> = { student_name: fullNameOf(s), admission_no: s!.admission_no ?? '', class: (sec as { name: string } | null)?.name ?? '', dob: fdate(s!.dob), joined_on: fdate(s!.joined_on), left_on: fdate(s!.left_on ?? today()), parent_name: (g as { name: string }[] | null)?.[0]?.name ?? '', year: ctx.year?.name ?? '', date: fdate(today()), school: ctx.org.name, apaar_id: s!.apaar_id ?? '', blood_group: (sens as { blood_group?: string } | null)?.blood_group ?? '', reason: str(fd, 'reason') ?? '', tuition_paid: inr(tuition) };
-  const body = String(tpl!.body ?? '').replace(/\{\{(\w+)\}\}/g, (_, k: string) => fields[k] ?? '');
+  const body = fillHtmlTemplate(String(tpl!.body ?? ''), fields); // values are HTML-escaped (SEC-06)
   const number = await nextNo(ctx, `doc_${tpl!.type}`, `${tpl!.type.toUpperCase().slice(0, 3)}/${ctx.year?.name ?? ''}/`);
   const { data: doc, error } = await erp(ctx.sb).from('issued_documents').insert({ type: tpl!.type, number, title: tpl!.name, student_id: studentId, branch_id: s!.branch_id, data: fields, body, verify_code: randomBytes(9).toString('hex'), issued_by_name: ctx.name, issued_by_user_id: ctx.user.id }).select('id').single();
   if (error) go('/erp/documents', error.message, 'err');

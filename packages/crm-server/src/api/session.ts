@@ -7,6 +7,7 @@ import { asUser, getPool, UnauthorizedError } from '../db';
 import { endSession, issueSession, verifySession, verifySupabaseToken } from '../auth';
 import { ADMIN_SECTIONS, adminSections, canCreateLeads, canEditLeads, canMessage, has, leadScope } from '../perm';
 import { asMe, bearer, fail, on, str, who } from './router';
+import { devAuthAllowed } from '../util';
 
 const buckets = new Map<string, { tokens: number; at: number }>();
 /** Token bucket per key (single instance memory; put a shared store in front for several instances). */
@@ -25,10 +26,10 @@ function allow(key: string, perMinute: number): boolean {
 }
 
 /** Which sign-in the login screen offers: the local email-only one, or the platform's one-time code. */
-on('GET', '/auth/provider', async () => ({ provider: process.env.AUTH_PROVIDER === 'dev' ? 'dev' : 'supabase' }));
+on('GET', '/auth/provider', async () => ({ provider: devAuthAllowed() ? 'dev' : 'supabase' }));
 
 on('POST', '/auth/dev-login', async ({ req, b }) => {
-  if (process.env.AUTH_PROVIDER !== 'dev') throw new UnauthorizedError('dev_login_disabled');
+  if (!devAuthAllowed()) throw new UnauthorizedError('dev_login_disabled');
   if (!allow(`dev-login:${req.ip ?? 'local'}`, 30)) return { status: 429, json: { error: 'rate_limited' } };
   const email = str(b.email).toLowerCase();
   const id = ((await getPool().query('select crm.dev_user_by_email($1) as id', [email])).rows[0]?.id as string | null) ?? null;
@@ -40,6 +41,9 @@ on('POST', '/auth/dev-login', async ({ req, b }) => {
 on('POST', '/auth/session', async ({ req, b }) => {
   if (!allow(`session:${req.ip ?? 'local'}`, 30)) return { status: 429, json: { error: 'rate_limited' } };
   const id = await verifySupabaseToken(str(b.accessToken));
+  // the platform lockout applies to this exchange too (SEC-03): a locked account gets no session
+  const allowed = (await getPool().query('select app.login_allowed($1) as ok', [id])).rows[0]?.ok as boolean | undefined;
+  if (allowed === false) return { status: 423, json: { error: 'account_locked' } };
   const session = await issueSession(id, { platform: b.platform === 'android' || b.platform === 'ios' ? b.platform : 'web', name: str(b.device) || null });
   return { status: 200, json: { ok: true, token: b.platform ? session.token : undefined }, setSession: session };
 });
@@ -103,7 +107,7 @@ on('GET', '/shell', ({ req }) =>
       adminCatalogue: ADMIN_SECTIONS.filter(([k]) => adminSections(p).includes(k)).map(([key, label, description]) => ({ key, label, description })),
       wallet: wallet ? Number(wallet.wallet_balance) : null,
       demoPayments: process.env.DEMO_PAYMENTS === '1',
-      authProvider: process.env.AUTH_PROVIDER === 'dev' ? 'dev' : 'supabase',
+      authProvider: devAuthAllowed() ? 'dev' : 'supabase',
     };
   }),
 );

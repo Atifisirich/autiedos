@@ -5,6 +5,7 @@
  * so one sign-in works across products.
  */
 import { NextRequest, NextResponse } from 'next/server';
+import { crossSiteRefusal } from '@/lib/same-site';
 import { handle } from '@autoed/crm-server/api';
 
 export const runtime = 'nodejs';
@@ -14,6 +15,8 @@ const COOKIE = 'os_session';
 
 async function route(req: NextRequest, { params }: { params: Promise<{ path: string[] }> }) {
   const { path } = await params;
+  const refused = crossSiteRefusal(req, COOKIE);
+  if (refused) return refused;
   const headers: Record<string, string> = {};
   req.headers.forEach((v, k) => (headers[k] = v));
   const cookie = req.cookies.get(COOKIE)?.value;

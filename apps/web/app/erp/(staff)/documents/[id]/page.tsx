@@ -6,6 +6,7 @@ import { getCtx } from '@/lib/erp/ctx';
 import { erp } from '@/lib/erp/db';
 import { PrintButton, ConfirmSubmit } from '@/components/erp/client';
 import { go, str } from '@/lib/erp/fmt';
+import { sanitizeHtml } from '@autoed/shared/security';
 
 async function revoke(fd: FormData) {
   'use server';
@@ -25,8 +26,8 @@ export default async function Doc({ params }: { params: Promise<{ id: string }> 
   const url = `${h.get('x-forwarded-proto') ?? 'http'}://${h.get('host')}/erp/verify/${d.verify_code}`;
   const qr = await QRCode.toString(url, { type: 'svg', margin: 0, width: 88 });
   const branch = ctx.branches.find((b) => b.id === d.branch_id);
-  // Template bodies are written by school admins; scripts and event handlers are stripped before rendering.
-  const safe = String(d.body ?? '').replace(/<script[\s\S]*?<\/script>/gi, '').replace(/\son\w+\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)/gi, '').replace(/javascript:/gi, '');
+  // Template bodies are written by school admins and filled with family-supplied names: allow-list sanitised (SEC-06).
+  const safe = sanitizeHtml(String(d.body ?? ''));
   return (
     <div className="mx-auto max-w-2xl px-4 py-6">
       <div className="no-print mb-4 flex items-center justify-between"><Link className="link text-sm" href="/erp/documents">Back</Link><span className="flex gap-2">{ctx.can('documents', 'write') && d.status === 'issued' && <form action={revoke}><input type="hidden" name="id" value={id} /><ConfirmSubmit className="btn-ghost" message="Revoke this document?">Revoke</ConfirmSubmit></form>}<PrintButton /></span></div>

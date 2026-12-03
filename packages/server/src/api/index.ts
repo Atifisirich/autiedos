@@ -3,6 +3,7 @@
  * input with a shared zod schema, loads the user's context (module flags + permissions), and
  * calls a service. Writes are audited by the database trigger.
  */
+import { timingSafeEqual } from 'node:crypto';
 import { ZodError, z, type ZodTypeAny } from 'zod';
 import * as S from '@autoed/shared';
 import { UnauthorizedError, loadCtx, needProduct, rank, type Ctx } from '../core';
@@ -109,14 +110,20 @@ pub('POST', '/auth/logout', async ({ req }) => {
   return { status: 200, json: { ok: true }, setSession: null };
 });
 pub('GET', '/calendar/:token.ics', async ({ p }) => ({ status: 200, text: { body: await admin.icsFeed(p.token!), contentType: 'text/calendar; charset=utf-8' } }));
-pub('POST', '/cron/tick', async ({ req }) => {
+/** CRON_SECRET bearer, compared in constant time; refused when the secret is unset (SEC-15). */
+export function cronAuthorized(header: string | undefined): boolean {
   const secret = process.env.CRON_SECRET;
-  if (!secret || req.headers.authorization !== `Bearer ${secret}`) return { status: 401, json: { error: 'unauthorized' } };
+  if (!secret || !header) return false;
+  const a = Buffer.from(header);
+  const b = Buffer.from(`Bearer ${secret}`);
+  return a.length === b.length && timingSafeEqual(a, b);
+}
+pub('POST', '/cron/tick', async ({ req }) => {
+  if (!cronAuthorized(req.headers.authorization)) return { status: 401, json: { error: 'unauthorized' } };
   return tick();
 });
 pub('GET', '/cron/tick', async ({ req }) => {
-  const secret = process.env.CRON_SECRET;
-  if (!secret || req.headers.authorization !== `Bearer ${secret}`) return { status: 401, json: { error: 'unauthorized' } };
+  if (!cronAuthorized(req.headers.authorization)) return { status: 401, json: { error: 'unauthorized' } };
   return tick();
 });
 // Local storage (dev): signed PUT/GET. On Supabase, files go straight to Storage via signed URLs.

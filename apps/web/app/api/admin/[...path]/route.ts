@@ -3,6 +3,7 @@
  * for every method. All logic, the admin check and the database role live in @autoed/server/platform-admin.
  */
 import { NextRequest, NextResponse } from 'next/server';
+import { crossSiteRefusal } from '@/lib/same-site';
 import { dispatchAdmin } from '@autoed/server/platform-admin';
 
 export const runtime = 'nodejs';
@@ -12,6 +13,8 @@ const COOKIE = 'admin_session';
 
 async function handle(req: NextRequest, { params }: { params: Promise<{ path: string[] }> }) {
   const { path } = await params;
+  const refused = crossSiteRefusal(req, COOKIE);
+  if (refused) return refused;
   const headers: Record<string, string> = {};
   req.headers.forEach((v, k) => (headers[k] = v));
   const cookie = req.cookies.get(COOKIE)?.value;
