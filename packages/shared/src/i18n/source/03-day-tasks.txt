@@ -10,8 +10,8 @@ myDay.onLeave | You are on leave today | आज आप अवकाश पर �
 myDay.logged | Logged | दर्ज किया | నమోదు చేశారు
 myDay.closeDay | Close my day | मेरा दिन बंद करें | నా రోజు ముగించండి
 myDay.quickAdd | Quick add a task… | जल्दी से कार्य जोड़ें… | త్వరగా పని జోడించండి…
-myDay.pendingApprovals | {count} approvals waiting for you | {count} अनुमोदन आपकी प्रतीक्षा में | {count} ఆమోదాలు మీ కోసం వేచి ఉన్నాయి
-myDay.unread | {count} unread messages | {count} अपठित संदेश | {count} చదవని సందేశాలు
+myDay.pendingApprovals | Waiting for your approval: {count} | आपके अनुमोदन की प्रतीक्षा में: {count} | మీ ఆమోదం కోసం వేచి ఉన్నవి: {count}
+myDay.unread | Unread messages: {count} | अपठित संदेश: {count} | చదవని సందేశాలు: {count}
 myDay.kind.period | Class | कक्षा | తరగతి
 myDay.kind.free | Free | खाली | ఖాళీ
 myDay.kind.substitution | Substitution | प्रतिस्थापन | ప్రత్యామ్నాయం

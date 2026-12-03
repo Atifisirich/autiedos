@@ -62,7 +62,7 @@ function Catalogue() {
   const c = useApi<{ catalogue: string[] }>('/reports');
   return (
     <Card>
-      <ul className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+      <ul className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
         {(c.data?.catalogue ?? []).map((k) => (
           <li key={k}><Link href={`/os/reports/${k}`} className="block rounded-md border border-slate-200 p-3 hover:bg-slate-50"><div className="font-medium">{t(`report.${k}`)}</div><div className="text-xs text-slate-500">{t(`report.${k}.desc`)}</div></Link></li>
         ))}
@@ -84,7 +84,7 @@ function Builder() {
   const cols = meta.data?.datasets[cfg.dataset] ?? [];
   const config = { columns: cfg.columns, filters: cfg.filters.filter((f) => f.column && f.value).map((f) => ({ ...f, value: f.op === 'in' ? f.value.split(',').map((x) => x.trim()) : f.value })), group_by: cfg.group_by || null, chart: cfg.chart };
   return (
-    <div className="grid gap-4 lg:grid-cols-3">
+    <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
       <Card title={t('reports.saved')}>
         <ul className="space-y-1 text-sm">{(saved.data ?? []).map((s) => <li key={s.id}><button type="button" className="text-brand-700 hover:underline" onClick={() => setCfg({ dataset: s.dataset, columns: s.config.columns, filters: (s.config.filters ?? []).map((f: any) => ({ ...f, value: Array.isArray(f.value) ? f.value.join(',') : String(f.value) })), group_by: s.config.group_by ?? '', chart: s.config.chart ?? 'table' })}>{s.name}</button> <span className="text-xs text-slate-500">{s.owner_name}</span></li>)}</ul>
       </Card>

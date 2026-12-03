@@ -25,7 +25,7 @@ export default function PlanWeek() {
   return (
     <div>
       <PageHeader title={t('tasks.planWeek')} subtitle={t('tasks.planWeekHint')} />
-      <div className="grid gap-3 lg:grid-cols-7">
+      <div className="grid grid-cols-1 gap-3 lg:grid-cols-7">
         <Card title={t('tasks.unscheduled')}>
           <ul className="space-y-2">
             {(tasks.data ?? [])

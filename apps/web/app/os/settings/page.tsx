@@ -18,7 +18,7 @@ export default function Settings() {
   return (
     <div>
       <PageHeader title={t('nav.settings')} />
-      <div className="grid gap-4 lg:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
         <Card title={t('settings.display')}>
           <div className="space-y-3">
             <Field label={t('settings.language')}><Select value={lang} onChange={(e) => setLang(e.target.value as typeof lang)} options={LANGUAGES.map((l) => ({ value: l, label: LANGUAGE_NAMES[l] }))} /></Field>
@@ -35,7 +35,7 @@ export default function Settings() {
           <Table rows={prefs.data} rowKey={(r) => r.event_key} columns={[{ key: 'event_key', header: t('settings.event'), render: (r) => t(`event.${r.event_key}`) }, { key: 'channels', header: t('settings.channels'), render: (r) => (r.channels ?? []).map((c: string) => <Badge key={c}>{t(`channel.${c}`)}</Badge>) }, { key: 'muted', header: t('settings.receive'), render: (r) => (r.optional ? <Checkbox label="" aria-label={t(`event.${r.event_key}`)} checked={!r.muted} onChange={async (e) => (await a.run(() => post('/notification-prefs', { event_key: r.event_key, muted: !e.target.checked }))) && prefs.reload()} /> : <span className="text-xs text-slate-500">{t('settings.required')}</span>) }]} />
         </Card>
         <Card title={t('settings.devices')}>
-          <Table rows={devices.data} columns={[{ key: 'device_name', header: t('settings.device'), render: (r) => r.device_name ?? (r.is_session ? t('settings.browserSession') : r.platform) }, { key: 'platform', header: t('settings.platform') }, { key: 'last_seen_at', header: t('settings.lastSeen'), render: (r) => <DateText value={r.last_seen_at} withTime /> }, { key: 'act', header: '', render: (r) => (r.revoked_at ? <Badge>{t('settings.signedOut')}</Badge> : <Button size="sm" variant="ghost" onClick={async () => (await a.run(() => post(`/devices/${r.id}/revoke`))) && devices.reload()}>{t('settings.signOutDevice')}</Button>) }]} />
+          <Table rows={devices.data} columns={[{ key: 'device_name', header: t('settings.device'), render: (r) => (r.device_name ? deviceLabel(r.device_name) : r.is_session ? t('settings.browserSession') : r.platform) }, { key: 'platform', header: t('settings.platform') }, { key: 'last_seen_at', header: t('settings.lastSeen'), render: (r) => <DateText value={r.last_seen_at} withTime /> }, { key: 'act', header: '', render: (r) => (r.revoked_at ? <Badge>{t('settings.signedOut')}</Badge> : <Button size="sm" variant="ghost" onClick={async () => (await a.run(() => post(`/devices/${r.id}/revoke`))) && devices.reload()}>{t('settings.signOutDevice')}</Button>) }]} />
         </Card>
         {(support.data?.length ?? 0) > 0 && (
           <Card title={t('settings.supportAccess')}>
@@ -46,4 +46,12 @@ export default function Settings() {
       <ErrorBox error={a.error} />
     </div>
   );
+}
+
+/** "Chrome · Android" from a browser's user agent; names that are not user agents (a phone's model) are shown as they are. */
+function deviceLabel(name: string): string {
+  if (!/Mozilla\/|AppleWebKit|Gecko/.test(name)) return name;
+  const browser = /Edg\//.test(name) ? 'Edge' : /OPR\//.test(name) ? 'Opera' : /SamsungBrowser/.test(name) ? 'Samsung Internet' : /Firefox\//.test(name) ? 'Firefox' : /Chrome\/|CriOS/.test(name) ? 'Chrome' : /Safari\//.test(name) ? 'Safari' : '';
+  const os = /Android/.test(name) ? 'Android' : /iPhone|iPad|iOS/.test(name) ? 'iPhone / iPad' : /Windows/.test(name) ? 'Windows' : /Mac OS X|Macintosh/.test(name) ? 'Mac' : /CrOS/.test(name) ? 'Chromebook' : /Linux/.test(name) ? 'Linux' : '';
+  return [browser, os].filter(Boolean).join(' · ') || name.slice(0, 40);
 }

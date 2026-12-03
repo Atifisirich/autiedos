@@ -20,7 +20,7 @@ export default function CircularDetail({ params }: { params: Promise<{ id: strin
   return (
     <div>
       <PageHeader title={x.title} subtitle={<>{x.important && <Badge tone="red">{t('circulars.important')}</Badge>} {x.author_name} · <DateText value={x.sent_at ?? x.created_at} withTime /></>} />
-      <div className="grid gap-4 lg:grid-cols-3">
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
         <div className="space-y-4 lg:col-span-2">
           <Card>
             <p className="whitespace-pre-wrap text-sm">{x.body}</p>

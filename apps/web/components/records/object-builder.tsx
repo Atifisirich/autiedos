@@ -175,7 +175,7 @@ export function ObjectBuilder({ existing }: { existing?: RecordObject }) {
       data-testid="object-builder"
     >
       <Section id="b-basics" title={t('records.builder.basics')} hint={t('records.builder.basicsHint')}>
-        <div className="grid gap-3 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           <label className="text-sm text-slate-700">
             {t('records.builder.labelPlural')}
             <input name="label_plural" required value={labelPlural} onChange={(e) => setLabelPlural(e.target.value)} className={input} />
@@ -210,6 +210,7 @@ export function ObjectBuilder({ existing }: { existing?: RecordObject }) {
               }}
               className={input}
             />
+            {!existing && <span className="mt-1 block text-xs text-slate-500">{t('records.builder.keyHint')}</span>}
           </label>
         </div>
       </Section>
@@ -218,7 +219,7 @@ export function ObjectBuilder({ existing }: { existing?: RecordObject }) {
         <ol className="space-y-3">
           {withKeys.map((f, i) => (
             <li key={f._id} className="rounded-lg border border-slate-200 p-3" data-testid="field-row">
-              <div className="grid gap-2 sm:grid-cols-[1fr_12rem_auto]">
+              <div className="grid grid-cols-1 gap-2 sm:grid-cols-[1fr_12rem_auto]">
                 <label className="text-sm text-slate-700">
                   {t('records.builder.fieldLabel')}
                   <input name={`field-${i}-label`} required value={f.label} onChange={(e) => setField(f._id, { label: e.target.value })} className={input} />
@@ -246,35 +247,35 @@ export function ObjectBuilder({ existing }: { existing?: RecordObject }) {
                 </div>
               </div>
               <div className="mt-2 flex flex-wrap items-center gap-4 text-sm text-slate-700">
-                <label className="flex items-center gap-1.5">
+                <label className="flex min-h-[44px] items-center gap-1.5 sm:min-h-0">
                   <input type="checkbox" name={`field-${i}-required`} checked={!!f.required} onChange={(e) => setField(f._id, { required: e.target.checked })} />
                   {t('records.builder.required')}
                 </label>
                 {!['long_text', 'yes_no', 'multi_choice', 'file'].includes(f.type) && (
-                  <label className="flex items-center gap-1.5">
+                  <label className="flex min-h-[44px] items-center gap-1.5 sm:min-h-0">
                     <input type="checkbox" checked={!!f.unique} onChange={(e) => setField(f._id, { unique: e.target.checked })} />
                     {t('records.builder.unique')}
                   </label>
                 )}
                 {f.type === 'date' && (
-                  <label className="flex items-center gap-1.5">
+                  <label className="flex min-h-[44px] items-center gap-1.5 sm:min-h-0">
                     <input type="checkbox" checked={f.default === 'today'} onChange={(e) => setField(f._id, { default: e.target.checked ? 'today' : undefined })} />
                     {t('records.builder.defaultToday')}
                   </label>
                 )}
                 {f.type === 'datetime' && (
-                  <label className="flex items-center gap-1.5">
+                  <label className="flex min-h-[44px] items-center gap-1.5 sm:min-h-0">
                     <input type="checkbox" checked={f.default === 'now'} onChange={(e) => setField(f._id, { default: e.target.checked ? 'now' : undefined })} />
                     {t('records.builder.defaultNow')}
                   </label>
                 )}
                 {f.type === 'person' && (
-                  <label className="flex items-center gap-1.5">
+                  <label className="flex min-h-[44px] items-center gap-1.5 sm:min-h-0">
                     <input type="checkbox" checked={f.default === 'me'} onChange={(e) => setField(f._id, { default: e.target.checked ? 'me' : undefined })} />
                     {t('records.builder.defaultMe')}
                   </label>
                 )}
-                <span className="text-xs text-slate-400">{f.key}</span>
+                {!f._new && <span className="text-xs text-slate-400">{f.key}</span>}
               </div>
               {(f.type === 'choice' || f.type === 'multi_choice') && (
                 <label className="mt-2 block text-sm text-slate-700">
@@ -299,7 +300,7 @@ export function ObjectBuilder({ existing }: { existing?: RecordObject }) {
             <select value={titleField || withKeys[0]?.key || ''} onChange={(e) => setTitleField(e.target.value)} className={input}>
               {withKeys.map((f) => (
                 <option key={f._id} value={f.key}>
-                  {f.label || f.key}
+                  {f.label || t('records.builder.unnamedField', { n: withKeys.indexOf(f) + 1 })}
                 </option>
               ))}
             </select>
@@ -307,8 +308,8 @@ export function ObjectBuilder({ existing }: { existing?: RecordObject }) {
           <div className="text-sm text-slate-700">
             <span>{t('records.builder.listColumns')}</span>
             <div className="mt-1 flex flex-wrap gap-x-4 gap-y-1">
-              {[...withKeys.map((f) => ({ k: f.key, l: f.label || f.key })), ...(useStates ? [{ k: 'state', l: t('records.state') }] : [])].map((c) => (
-                <label key={c.k} className="flex items-center gap-1.5">
+              {[...withKeys.map((f, n) => ({ k: f.key, l: f.label || t('records.builder.unnamedField', { n: n + 1 }) })), ...(useStates ? [{ k: 'state', l: t('records.state') }] : [])].map((c) => (
+                <label key={c.k} className="flex min-h-[44px] items-center gap-1.5 sm:min-h-0">
                   <input type="checkbox" checked={listColumns.includes(c.k)} onChange={(e) => setListColumns((l) => (e.target.checked ? [...l, c.k] : l.filter((x) => x !== c.k)))} />
                   {c.l}
                 </label>

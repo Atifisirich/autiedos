@@ -62,7 +62,7 @@ export default function Substitution() {
         </Card>
       )}
       {tab === 'reports' && reports.data && (
-        <div className="grid gap-4 lg:grid-cols-2">
+        <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
           <Card title={t('substitution.fairness')}><Table rows={reports.data.fairness} rowKey={(r) => r.id} columns={[{ key: 'full_name', header: t('common.person') }, { key: 'substitutions', header: t('substitution.count') }]} /></Card>
           <Card title={t('substitution.register')}><Table rows={reports.data.register} columns={[{ key: 'date', header: t('common.date') }, { key: 'period_seq', header: t('timetable.period') }, { key: 'section', header: t('common.section') }, { key: 'absent', header: t('substitution.absent') }, { key: 'substitute', header: t('substitution.substitute') }, { key: 'status', header: t('common.status'), render: (r) => <StatusBadge status={r.status} /> }]} /></Card>
         </div>

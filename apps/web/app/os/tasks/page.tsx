@@ -167,7 +167,7 @@ export default function TasksPage() {
             </Card>
           )}
           {layout === 'board' && (
-            <div className="grid gap-3 overflow-x-auto md:grid-cols-3 xl:grid-cols-6">
+            <div className="grid grid-cols-1 gap-3 overflow-x-auto md:grid-cols-3 xl:grid-cols-6">
               {BOARD.map((s) => (
                 <div key={s} className="min-w-[200px] rounded-lg bg-slate-100 p-2">
                   <div className="mb-2 px-1 text-xs font-semibold uppercase text-slate-500">{t(`status.${s}`)}</div>

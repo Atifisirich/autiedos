@@ -18,7 +18,7 @@ export default function PaperDetail({ params }: { params: Promise<{ id: string }
   return (
     <div>
       <PageHeader title={`${x.class_name ?? ''} ${x.subject_name ?? ''} · ${t('exams.set')} ${x.set_no}`} subtitle={<span className="flex items-center gap-2"><StatusBadge status={x.status} />{x.blueprint_name} · {t('exams.marksOf', { n: total, total: x.total_marks })} · {x.duration_minutes} {t('common.min')}</span>} actions={<><Button variant="secondary" onClick={() => download(`/exams/papers/${id}/docx`)}>{t('exams.exportPaper')}</Button><Button variant="secondary" onClick={() => download(`/exams/papers/${id}/docx?scheme=1`)}>{t('exams.exportScheme')}</Button></>} />
-      <div className="grid gap-4 lg:grid-cols-3">
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
         <Card className="lg:col-span-2" title={t('exams.questions')}>
           <ol className="space-y-3 text-sm">
             {(x.questions ?? []).map((q: any, i: number) => (

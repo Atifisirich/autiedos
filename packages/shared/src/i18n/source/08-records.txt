@@ -99,6 +99,8 @@ records.builder.labelPlural | Register name (e.g. Hostel visitor log) | रज�
 records.builder.labelSingular | One entry is a… (e.g. Visitor) | एक प्रविष्टि है… (जैसे आगंतुक) | ఒక నమోదు అంటే… (ఉదా. సందర్శకుడు)
 records.builder.product | Belongs to | किसका हिस्सा | దేనికి చెందినది
 records.builder.key | Short code | छोटा कोड | చిన్న కోడ్
+records.builder.keyHint | Used in web links. Filled in from the name; cannot be changed later. | वेब लिंक में उपयोग होता है। नाम से अपने आप भरता है; बाद में बदला नहीं जा सकता। | వెబ్ లింక్‌లలో వాడతారు. పేరు నుండి నిండుతుంది; తర్వాత మార్చలేరు.
+records.builder.unnamedField | Field {n} (no name yet) | फ़ील्ड {n} (अभी नाम नहीं) | ఫీల్డ్ {n} (ఇంకా పేరు లేదు)
 records.builder.fields | Fields | फ़ील्ड | ఫీల్డ్‌లు
 records.builder.fieldsHint | What is written down for each entry. | हर प्रविष्टि में क्या लिखा जाएगा। | ప్రతి నమోదులో ఏమి రాయాలి.
 records.builder.fieldLabel | Field name | फ़ील्ड का नाम | ఫీల్డ్ పేరు

@@ -301,7 +301,7 @@ function TemplatesTab({ t, readOnly, onPlanned }: { t: T; readOnly: boolean; onP
           {error}
         </p>
       )}
-      <ul className="grid gap-3 md:grid-cols-2">
+      <ul className="grid grid-cols-1 gap-3 md:grid-cols-2">
         {(list ?? []).filter((tpl) => tpl.available !== false).map((tpl) => (
           <li key={tpl.key} className="flex flex-col rounded-xl border border-slate-200 bg-white p-4 shadow-sm" data-testid="template">
             <div className="flex items-start gap-2">

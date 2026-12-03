@@ -24,7 +24,7 @@ export default function ApprovalDetail({ params }: { params: Promise<{ id: strin
   return (
     <div>
       <PageHeader title={x.title} subtitle={<span className="flex items-center gap-2"><StatusBadge status={x.status} />{x.applicant_name} · {x.type_name}</span>} />
-      <div className="grid gap-4 lg:grid-cols-3">
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
         <div className="space-y-4 lg:col-span-2">
           <Card title={t('approvals.details')}>
             <dl className="grid grid-cols-2 gap-2 text-sm">

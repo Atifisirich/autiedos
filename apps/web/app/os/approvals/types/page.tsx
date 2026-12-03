@@ -19,7 +19,7 @@ export default function ApprovalTypes() {
   return (
     <div>
       <PageHeader title={t('approvals.types')} actions={<Button onClick={() => setEdit({ key: '', name: '', form_schema: [], steps: [{ seq: 1, approver_kind: 'manager_of_applicant', approver_role_id: null, approver_staff_id: null, condition: null, time_limit_hours: 48 }] })}>{t('approvals.newType')}</Button>} />
-      <div className="grid gap-4 lg:grid-cols-3">
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
         <Card title={t('approvals.types')}>
           <ul className="space-y-1 text-sm">
             {(types.data ?? []).map((x) => (

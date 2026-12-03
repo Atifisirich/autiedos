@@ -44,7 +44,7 @@ export default function Modules() {
         </Card>
       )}
       {tab === 'branches' && (
-        <div className="grid gap-4 lg:grid-cols-2">
+        <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
           <Card title={t('setup.addBranch')}>
             <Grid cols={3}>
               <Field label={t('common.name')}><Input value={br.name} onChange={(e) => setBr({ ...br, name: e.target.value })} /></Field>

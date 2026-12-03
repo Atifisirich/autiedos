@@ -34,3 +34,10 @@ export function useLookups(): Lookups | null {
 }
 
 export const opts = <T extends { id: string }>(xs: T[] | undefined, label: (x: T) => string) => (xs ?? []).map((x) => ({ value: x.id, label: label(x) }));
+
+/** "Class 6 A" for a section: the class name is not repeated when the section's own name already starts with it. */
+export function sectionLabel(lk: Lookups | null | undefined, s: { name: string; programme_id: string }) {
+  const cls = lk?.classes.find((c) => c.id === s.programme_id)?.name;
+  if (!cls || s.name.toLowerCase().startsWith(cls.toLowerCase())) return s.name;
+  return `${cls} ${s.name}`;
+}

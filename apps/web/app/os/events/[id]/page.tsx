@@ -23,7 +23,7 @@ export default function EventDetail({ params }: { params: Promise<{ id: string }
         <Stat label={t('events.budget')} value={total.toLocaleString('en-IN')} />
         {x.budget_approval_request_id && <Stat label={t('events.budgetApproval')} value={t('common.open')} href={`/os/approvals/${x.budget_approval_request_id}`} />}
       </div>
-      <div className="grid gap-4 lg:grid-cols-3">
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
         <Card className="lg:col-span-2" title={t('nav.tasks')}>
           <Table rows={x.tasks} columns={[{ key: 'title', header: t('common.title'), render: (r) => <Link className="text-brand-700" href={`/os/tasks/${r.id}`}>{r.title}</Link> }, { key: 'owner_name', header: t('tasks.owner') }, { key: 'due_at', header: t('tasks.due'), render: (r) => <DateText value={r.due_at} /> }, { key: 'status', header: t('common.status'), render: (r) => <StatusBadge status={r.status} /> }]} />
         </Card>

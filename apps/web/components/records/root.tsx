@@ -7,7 +7,7 @@
 import { createContext, useContext, type ReactNode } from 'react';
 import Link from 'next/link';
 import { LANGUAGES, LANGUAGE_NAMES, type Lang, type TFn } from '@autoed/shared';
-import { ProductSwitcher, SchoolBrand, signOut, usePlatformSession, useShellLang, type PlatformSession } from '@/components/shell';
+import { ProductSwitcher, SchoolBrand, TOUCH_TARGETS, signOut, usePlatformSession, useShellLang, type PlatformSession } from '@/components/shell';
 
 interface Ctx {
   t: TFn;
@@ -34,28 +34,34 @@ export function RecordsRoot({ children }: { children: ReactNode }) {
   }
   return (
     <RecordsCtx.Provider value={{ t, lang, session }}>
-      <div className="min-h-screen bg-slate-50">
+      <div className={`min-h-screen bg-slate-50 ${TOUCH_TARGETS}`}>
         <header className="sticky top-0 z-40 border-b border-slate-200 bg-white">
-          <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-2 px-3 py-2 sm:px-4">
+          <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-2 gap-y-1 px-3 py-2 sm:px-4">
             <ProductSwitcher lang={lang} />
-            <SchoolBrand session={session} />
-            <nav aria-label={t('records.nav.label')} className="flex items-center gap-1">
-              <Link href="/records" className="min-h-[36px] rounded-md px-2 py-1.5 text-sm font-medium text-slate-700 hover:bg-slate-100">
+            <div className="min-w-0 flex-1 sm:flex-none">
+              <SchoolBrand session={session} />
+            </div>
+            <nav aria-label={t('records.nav.label')} className="order-last flex w-full items-center gap-1 sm:order-none sm:w-auto">
+              <Link href="/records" className="inline-flex min-h-[36px] items-center rounded-md px-2 py-1.5 text-sm font-medium text-slate-700 hover:bg-slate-100">
                 {t('records.title')}
               </Link>
-              <Link href="/records/approvals" className="min-h-[36px] rounded-md px-2 py-1.5 text-sm text-slate-700 hover:bg-slate-100">
+              <Link href="/records/approvals" className="inline-flex min-h-[36px] items-center rounded-md px-2 py-1.5 text-sm text-slate-700 hover:bg-slate-100">
                 {t('records.approvals.title')}
               </Link>
+              <div className="flex-1 sm:hidden" />
+              <button type="button" onClick={() => void signOut()} className="min-h-[36px] rounded-md px-2 text-sm text-slate-600 hover:bg-slate-100 sm:hidden">
+                {t('nav.signOut')}
+              </button>
             </nav>
-            <div className="flex-1" />
-            <select aria-label={t('settings.language')} value={lang} onChange={(e) => setLang(e.target.value as Lang)} className="min-h-[36px] rounded-md border border-slate-300 bg-white px-2 text-sm">
+            <div className="hidden flex-1 sm:block" />
+            <select aria-label={t('settings.language')} value={lang} onChange={(e) => setLang(e.target.value as Lang)} className="min-h-[36px] max-w-[7.5rem] rounded-md border border-slate-300 bg-white px-2 text-sm">
               {LANGUAGES.map((l) => (
                 <option key={l} value={l}>
                   {LANGUAGE_NAMES[l]}
                 </option>
               ))}
             </select>
-            <button type="button" onClick={() => void signOut()} className="min-h-[36px] rounded-md px-2 text-sm text-slate-600 hover:bg-slate-100">
+            <button type="button" onClick={() => void signOut()} className="hidden min-h-[36px] rounded-md px-2 text-sm text-slate-600 hover:bg-slate-100 sm:block">
               {t('nav.signOut')}
             </button>
           </div>

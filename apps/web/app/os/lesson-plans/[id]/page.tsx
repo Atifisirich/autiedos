@@ -3,7 +3,7 @@
 import { use, useEffect, useState } from 'react';
 import { useApp } from '@/lib/app';
 import { download, post, useApi, api } from '@/lib/api';
-import { useLookups } from '@/lib/lookups';
+import { useLookups, sectionLabel } from '@/lib/lookups';
 import { ValueEditor, ValueView } from '@/components/value-editor';
 import { Badge, Button, Card, DateText, ErrorBox, Field, Input, Loading, Modal, PageHeader, Select, StatusBadge, Textarea, useAction } from '@/components/ui';
 
@@ -42,7 +42,7 @@ export default function PlanDetail({ params }: { params: Promise<{ id: string }>
         subtitle={<span className="flex flex-wrap items-center gap-2"><StatusBadge status={p.status} />{p.section_name} · <DateText value={p.plan_date} /> · {p.period_count} × {p.period_minutes} {t('common.min')} · {p.teacher_name}{p.generation && <Badge>{t('ai.creditsUsed', { n: p.generation.credits })}</Badge>}</span>}
         actions={<Button variant="secondary" onClick={() => download(`/lesson-plans/${id}/docx`)}>{t('common.exportWord')}</Button>}
       />
-      <div className="grid gap-4 lg:grid-cols-3">
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
         <div className="space-y-3 lg:col-span-2">
           {sections.map((s) => (
             <Card key={s.key} title={<>{s.name}{s.mandatory && <span className="text-red-600"> *</span>}</>} actions={p.can_edit && (
@@ -118,7 +118,7 @@ export default function PlanDetail({ params }: { params: Promise<{ id: string }>
       <Modal open={reuse.open} onClose={() => setReuse({ ...reuse, open: false })} title={t('plans.reuse')}>
         <Field label={t('common.section')}>
           <select multiple className="h-32 w-full rounded-md border border-slate-300 p-1 text-sm" value={reuse.sections} onChange={(e) => setReuse({ ...reuse, sections: [...e.target.selectedOptions].map((o) => o.value) })}>
-            {(lk?.sections ?? []).map((s) => <option key={s.id} value={s.id}>{lk?.classes.find((c) => c.id === s.programme_id)?.name} {s.name}</option>)}
+            {(lk?.sections ?? []).map((s) => <option key={s.id} value={s.id}>{sectionLabel(lk, s)}</option>)}
           </select>
         </Field>
         <Field label={t('common.date')}><Input type="date" value={reuse.date} onChange={(e) => setReuse({ ...reuse, date: e.target.value })} /></Field>

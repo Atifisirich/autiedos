@@ -59,7 +59,7 @@ export default function RecordsHome() {
       )}
       {objects && objects.length === 0 && <p className="rounded-md border border-dashed border-slate-300 bg-white p-6 text-center text-sm text-slate-600">{manage.length ? t('records.emptyManage') : t('records.empty')}</p>}
       {objects && objects.length > 0 && (
-        <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3" data-testid="object-list">
+        <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3" data-testid="object-list">
           {objects.map((o) => (
             <li key={o.id}>
               <Link href={`/records/${o.key}`} data-object={o.key} className="flex h-full min-h-[110px] flex-col rounded-xl border border-slate-200 bg-white p-4 shadow-sm hover:border-slate-300 hover:shadow">
