@@ -3,6 +3,28 @@ import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 
+/**
+ * Forms with several submit buttons (Approve / Reject, Deposited / Cleared / Bounced, Publish ...) tell the server action which one was
+ * pressed through the button's name and value. The server action received the form without the pressed button (QA, docs/qa-erp.md), so
+ * the choice was lost (a cheque's status was cleared, a rejection did nothing). This copies the pressed button's name and value into a
+ * hidden field of its form before the submit event, which every submit path includes.
+ */
+export function SubmitterField() {
+  useEffect(() => {
+    const onClick = (e: MouseEvent) => {
+      const b = (e.target as HTMLElement | null)?.closest?.('button[name]') as HTMLButtonElement | null;
+      const form = b?.form;
+      if (!b || !form || b.type !== 'submit' || !b.name) return;
+      let h = form.querySelector<HTMLInputElement>(`input[type=hidden][data-submitter="${CSS.escape(b.name)}"]`);
+      if (!h) { h = document.createElement('input'); h.type = 'hidden'; h.name = b.name; h.dataset.submitter = b.name; form.prepend(h); }
+      h.value = b.value;
+    };
+    document.addEventListener('click', onClick, true);
+    return () => document.removeEventListener('click', onClick, true);
+  }, []);
+  return null;
+}
+
 /** Toast for the ?ok= / ?err= message that server actions redirect with. */
 export function Flash() {
   const sp = useSearchParams();

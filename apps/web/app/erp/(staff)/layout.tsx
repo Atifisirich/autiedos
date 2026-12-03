@@ -3,7 +3,7 @@ import { Suspense } from 'react';
 import { getCtx, ROLE_LABEL } from '@/lib/erp/ctx';
 import { core, erp } from '@/lib/erp/db';
 import { navFor, PRODUCT } from '@/lib/erp/nav';
-import { CommandPalette, Flash, MenuButton, MobileNav, NavLink, AutoSubmitSelect } from '@/components/erp/client';
+import { CommandPalette, Flash, MenuButton, SubmitterField, MobileNav, NavLink, AutoSubmitSelect } from '@/components/erp/client';
 import { setFilter, signOut } from '@/lib/erp/actions';
 import '@/components/erp/erp.css';
 
@@ -75,6 +75,7 @@ export default async function ErpStaffLayout({ children }: { children: React.Rea
       </header>
       <main>{children}</main>
       <Suspense><Flash /></Suspense>
+      <SubmitterField />
     </div>
   );
 }

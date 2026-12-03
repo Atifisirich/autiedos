@@ -112,6 +112,7 @@ export async function requestReversal(fd: FormData) {
 export async function chequeAction(fd: FormData) {
   const ctx = await getCtx();
   const id = str(fd, 'id')!, action = str(fd, 'action');
+  if (!action || !['deposited', 'cleared', 'bounced'].includes(action)) go('/erp/fees/cheques', 'Choose Deposited, Cleared or Bounced.', 'err');
   if (action === 'bounced') {
     const { error } = await erp(ctx.sb).rpc('bounce_cheque', { p_payment: id, p_fine: numv(fd, 'fine') ?? 0 });
     go('/erp/fees/cheques', error ? error.message : 'Cheque marked bounced. The receipt was reversed and the family notified.', error ? 'err' : 'ok');
