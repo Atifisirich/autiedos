@@ -438,7 +438,7 @@ export function Data() {
                     <td className={b.failed ? 'text-rose-700' : ''}>
                       {b.failed}
                       {b.failed > 0 && (
-                        <button className="link ml-2 text-xs" onClick={() => download(`/admin/import/${b.id}/failed`, {})}>
+                        <button className="link tap ml-2 text-xs" onClick={() => download(`/admin/import/${b.id}/failed`, {})}>
                           Download rows
                         </button>
                       )}

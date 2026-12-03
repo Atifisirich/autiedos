@@ -523,7 +523,7 @@ export function Pipeline() {
                   {['up', 'down'].map((dir) => (
                     <button
                       key={dir}
-                      className="btn btn-sm"
+                      className="btn btn-sm min-w-[44px]"
                       aria-label={`Move ${s.name} ${dir}`}
                       onClick={async () => {
                         if (await act(`/admin/stages/${s.id}/move`, { dir }, { quiet: true })) reload();

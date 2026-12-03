@@ -377,7 +377,7 @@ function Household() {
             <div className="card-h">
               <h2>Application</h2>
               {d.application && (
-                <Link href={`/crm/applications/${cur.id}`} className="link text-xs">
+                <Link href={`/crm/applications/${cur.id}`} className="link tap text-xs">
                   Open
                 </Link>
               )}

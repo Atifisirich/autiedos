@@ -52,7 +52,7 @@ function Inner() {
                       {s.ok ? '✓' : '○'} {s.label}
                     </span>
                     {!s.ok && (
-                      <Link className="link text-xs" href={`/crm/admin/${s.section}`}>
+                      <Link className="link tap text-xs" href={`/crm/admin/${s.section}`}>
                         Open
                       </Link>
                     )}

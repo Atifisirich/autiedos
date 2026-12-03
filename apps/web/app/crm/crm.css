@@ -28,12 +28,14 @@
 .crm .skip { @apply absolute left-2 top-2 z-50 -translate-y-20 rounded bg-white px-3 py-3 font-semibold text-teal-900 shadow focus:translate-y-0; }
 /* Phones and touch screens: every control is at least 44 x 44 px (WCAG 2.5.5); fields use 16 px text so iOS does not zoom in on focus. */
 @media (max-width: 767px), (pointer: coarse) {
-  /* min-height only: a min-width would replace the flex default (min-width: auto) and let tabs shrink over each other */
+  /* A min-width replaces the flex default (min-width: auto) and lets items shrink over each other, so only items that never shrink get one */
   .crm .btn, .crm .btn-sm, .crm .input, .crm .chip, .crm .tab, .crm .tap { min-height: 44px; }
   .crm .tab, .crm .tap { display: inline-flex; align-items: center; justify-content: center; }
-  .crm .tab, .crm .chip { flex-shrink: 0; }
+  .crm .tab, .crm .chip, .crm .tap { flex-shrink: 0; }
+  .crm .tab, .crm .chip, .crm .tap { min-width: 44px; }
   .crm .btn-sm { padding-left: 0.75rem; padding-right: 0.75rem; }
-  .crm summary:not(.list-none) { min-height: 44px; padding-top: 0.6rem; padding-bottom: 0.6rem; }
+  .crm summary { min-height: 44px; }
+  .crm summary:not(.list-none) { padding-top: 0.6rem; padding-bottom: 0.6rem; }
   .crm label:has(> input[type=checkbox]), .crm label:has(> input[type=radio]) { min-height: 44px; display: flex; align-items: center; gap: 0.5rem; }
   .crm .input { font-size: 16px; }
   .crm input[type=file]::file-selector-button { min-height: 44px; margin-right: 0.5rem; padding: 0 0.75rem; border: 1px solid rgb(203 213 225); border-radius: 0.375rem; background: white; }
