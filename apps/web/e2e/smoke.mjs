@@ -32,12 +32,17 @@ for (const email of USERS) {
       await ctx.close();
       continue;
     }
+    // The profile language wins over localStorage (the app applies /me's language), so set it on the profile too;
+    // without this the hi and te passes looked at English screens. Put back to English below.
+    const setLang = (l) => page.request.patch(`${BASE}/api/os/me`, { data: { language: l } });
+    if (!(await setLang(lang)).ok()) problems.push(`${email} ${lang}: could not set the profile language`);
     for (const r of ROUTES) {
       where = r;
       await page.goto(`${BASE}${r}`, { waitUntil: 'networkidle' });
       const raw = await page.evaluate(() => [...document.body.innerText.matchAll(/\b[a-z][A-Za-z]+\.[a-z][A-Za-z_.]+\b/g)].map((m) => m[0]).filter((k) => !/\.(school|dev|com|in|ics|xlsx|docx|pdf)$/.test(k)));
       if (raw.length) problems.push(`${email} ${lang} ${r}: untranslated keys ${[...new Set(raw)].slice(0, 5).join(', ')}`);
     }
+    await setLang('en');
     if (lang === 'en') await page.screenshot({ path: `/tmp/claude-0/smoke-${email.split('@')[0]}.png`, fullPage: false });
     await ctx.close();
   }

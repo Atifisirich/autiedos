@@ -138,7 +138,7 @@ export function Shell({ children }: { children: ReactNode }) {
             {t('nav.signOut')}
           </button>
         </header>
-        <main className="mx-auto w-full max-w-7xl flex-1 p-3 sm:p-6">
+        <main className="mx-auto w-full max-w-7xl flex-1 p-3 pb-24 sm:p-6 sm:pb-24">
           {getViewAs() && (
             <div role="status" className="mb-3 flex items-center justify-between rounded-md border border-purple-200 bg-purple-50 p-2 text-sm text-purple-800">
               <span>{t('admin.viewingAs', { org: me.org.name })}</span>

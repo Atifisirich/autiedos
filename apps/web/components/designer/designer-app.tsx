@@ -52,7 +52,7 @@ export function DesignerApp() {
 
   const header = (
     <header className="sticky top-0 z-10 flex flex-wrap items-center gap-2 border-b border-slate-200 bg-white px-3 py-2 sm:px-6">
-      <Link href="/" className="min-h-[36px] rounded-md px-2 py-1.5 text-sm text-slate-600 hover:bg-slate-100">
+      <Link href="/" className="inline-flex min-h-[36px] items-center rounded-md px-2 py-1.5 text-sm text-slate-600 hover:bg-slate-100">
         {t('shell.switcher.allProducts')}
       </Link>
       <span aria-hidden className="text-slate-300">
