@@ -15,13 +15,13 @@ export default function StudentAttendance() {
   const { t, can } = useApp();
   const sp = useSearchParams();
   const [tab, setTab] = useState('mark');
-  const sections = useApi<{ id: string; name: string; mode: string }[]>('/student-attendance/sections');
+  const sections = useApi<{ id: string; name: string; mode: string; is_class_teacher?: boolean | null }[]>('/student-attendance/sections');
   const [section, setSection] = useState(sp.get('section') ?? '');
   const today = localToday();
   const [date, setDate] = useState(today);
   const sec = sections.data?.find((s) => s.id === section);
-  // a class teacher with one section does not have to pick it every morning
-  useEffect(() => { if (!section && sections.data?.length === 1) setSection(sections.data[0]!.id); }, [sections.data]); // eslint-disable-line react-hooks/exhaustive-deps
+  // a class teacher does not have to pick their own section every morning
+  useEffect(() => { const mine = sections.data?.length === 1 ? sections.data : sections.data?.filter((s) => s.is_class_teacher); if (!section && mine?.length === 1) setSection(mine[0]!.id); }, [sections.data]); // eslint-disable-line react-hooks/exhaustive-deps
   const sessionKeys = sec?.mode === 'daily_twice' ? ['am', 'pm'] : sec?.mode === 'period' ? Array.from({ length: 8 }, (_, i) => `p${i + 1}`) : ['day'];
   const [session, setSession] = useState('day');
   useEffect(() => { setSession(sessionKeys[0]!); }, [section]); // eslint-disable-line react-hooks/exhaustive-deps

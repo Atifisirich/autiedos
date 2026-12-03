@@ -119,7 +119,9 @@ export default function NewTask() {
             </Grid>
           )}
           <ErrorBox error={a.error} />
-          <Button disabled={a.busy}>{t('common.save')}</Button>
+          <div>
+            <Button disabled={a.busy}>{t('common.save')}</Button>
+          </div>
         </div>
       </Card>
     </form>

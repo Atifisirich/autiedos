@@ -60,7 +60,7 @@ export default function Leave() {
               <Field label={t('leave.handover')}><Textarea value={f.handover_note} onChange={(e) => setF({ ...f, handover_note: e.target.value })} /></Field>
               {preview && (
                 <div className="rounded-md border border-slate-200 bg-slate-50 p-3 text-sm">
-                  <p>{t('leave.preview', { days: preview.days, balance: preview.balance.requestable })}</p>
+                  <p>{t('leave.preview', { days: preview.days, balance: Math.round((Number(preview.balance.requestable) - Number(preview.days)) * 100) / 100 })}</p>
                   {preview.clash_count > 0 && <p className="text-amber-700">{t('leave.clashes', { count: preview.clash_count })}: {preview.clashes.map((c: any) => c.full_name).join(', ')}</p>}
                   {preview.errors.map((e: string) => <p key={e} className="text-red-700">{t(`leaveError.${e}`)}</p>)}
                 </div>

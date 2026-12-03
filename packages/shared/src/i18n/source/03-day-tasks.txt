@@ -278,7 +278,7 @@ leave.hours | Hours | घंटे | గంటలు
 leave.halfDay | Half day | आधा दिन | అర్ధ రోజు
 leave.document | Supporting document | सहायक दस्तावेज़ | సహాయక పత్రం
 leave.handover | Handover note | कार्य सौंपने की टिप्पणी | బాధ్యతల అప్పగింత గమనిక
-leave.preview | {days} days · balance after: {balance} | {days} दिन · बाद में शेष: {balance} | {days} రోజులు · తర్వాత మిగులు: {balance}
+leave.preview | Days: {days} · balance after this request: {balance} | दिन: {days} · इस अनुरोध के बाद शेष: {balance} | రోజులు: {days} · ఈ అభ్యర్థన తర్వాత మిగులు: {balance}
 leave.clashes | {count} colleagues also away | {count} सहकर्मी भी अनुपस्थित | {count} సహోద్యోగులు కూడా లేరు
 leave.submitted | Your leave request was sent for approval. | आपका अवकाश अनुरोध अनुमोदन के लिए भेजा गया। | మీ సెలవు అభ్యర్థన ఆమోదానికి పంపారు.
 halfDay.none | Full day | पूरा दिन | పూర్తి రోజు
