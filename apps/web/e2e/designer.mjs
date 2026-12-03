@@ -86,15 +86,15 @@ async function noSideScroll(page, label) {
   await page.waitForSelector('[data-testid=plan-card][data-status=validated]', { timeout: 30000 });
   const text = await card.innerText();
   check(text.includes(ABSENCE_NAME), 'preview names the new approval type');
-  check(/academic_coordinator approves when days > 2/.test(text), 'preview explains the coordinator step in plain words');
-  check(/principal approves when exam_week = yes/.test(text), 'preview explains the exam-week principal step');
+  check(/Academic Coordinator approves when Days absent > 2/i.test(text), 'preview explains the coordinator step in plain words');
+  check(/Principal approves when During exam week = yes/i.test(text) && !/academic_coordinator|exam_week|__/.test(text), 'preview explains the exam-week principal step');
   check(/Affects \d+ staff/.test(text), 'preview says who is affected');
   check(/families/.test(text), 'preview says parents are reached');
   await page.screenshot({ path: `${SHOTS}/designer-preview.png`, fullPage: true });
 
   await card.getByRole('button', { name: 'Try on sample data' }).click();
   await card.locator('[data-testid=dry-run]').waitFor();
-  check((await card.locator('[data-testid=dry-run]').innerText()).includes('academic_coordinator → principal'), 'sample run shows the approval chain');
+  check((await card.locator('[data-testid=dry-run]').innerText()).includes('Academic Coordinator → Principal'), 'sample run shows the approval chain (role names, not keys)');
 
   await card.getByRole('button', { name: 'Publish' }).click();
   await page.waitForSelector('[data-testid=plan-card][data-status=published]');
@@ -168,7 +168,7 @@ async function publishAndUndo(page, card, between) {
   const card = page.locator('[data-testid=plan-card]').last();
   const text = await card.innerText();
   check(/first response within 24 h/.test(text), 'CRM preview: every new enquiry needs a first response within 24 hours');
-  check(/Alert admission_head/.test(text), 'CRM preview: the admission head is alerted when it is missed');
+  check(/Alert (admission_head|admission head)/i.test(text), 'CRM preview: the admission head is alerted when it is missed');
   check(/Stops when the parent replies/.test(text), 'CRM preview: stop rules in plain words');
   await page.screenshot({ path: `${SHOTS}/designer-crm-preview.png`, fullPage: true });
   await card.getByRole('button', { name: 'Try on sample data' }).click();
@@ -204,7 +204,7 @@ async function publishAndUndo(page, card, between) {
   await page.waitForSelector('textarea[name=prompt]');
   const card = await planIt(page, 'Fee concession above 10% needs director approval');
   const text = await card.innerText();
-  check(/concession requests are approved by: group_admin/.test(text), 'ERP preview: concessions above 10% go to the group admin (director)');
+  check(/concession requests are approved by: (group_admin|group admin)/i.test(text), 'ERP preview: concessions above 10% go to the group admin (director)');
   check(/above 10%/.test(text), 'ERP preview names the 10% threshold');
   await page.screenshot({ path: `${SHOTS}/designer-erp-preview.png`, fullPage: true });
   await publishAndUndo(page, card, async () => {
@@ -218,7 +218,7 @@ async function publishAndUndo(page, card, between) {
   // a custom register through the designer (the custom records engine)
   const reg = await planIt(page, 'Make a hostel visitor log with visitor name, student, time in/out, approved by warden');
   const rtext = await reg.innerText();
-  check(/Visitor name \(text, required\)/.test(rtext) && /needs approval by erp:warden/.test(rtext), 'register preview: fields and the warden approval');
+  check(/Visitor name \(text, required\)/.test(rtext) && /needs approval by (erp:warden|warden)/i.test(rtext), 'register preview: fields and the warden approval');
   await page.screenshot({ path: `${SHOTS}/designer-register-preview.png`, fullPage: true });
   await publishAndUndo(page, reg, async () => {
     await go('/records');

@@ -7,7 +7,8 @@ import { useState } from 'react';
 import type { makeT } from '@autoed/shared';
 import { post } from '@/lib/api';
 import { Badge, Button, cx } from '@/components/ui';
-import type { Changeset, DryRun, Line } from './types';
+import type { Changeset, DryRun } from './types';
+import { makeHumanizer } from './humanize';
 
 type T = ReturnType<typeof makeT>;
 
@@ -26,8 +27,9 @@ export function PlanCard({ cs, t, readOnly, onChanged }: { cs: Changeset; t: T; 
   const [error, setError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
   const [dry, setDry] = useState<DryRun | null>(null);
-  const line = (l: Line) => t(l.messageKey, l.vars);
   const p = cs.preview;
+  const h = makeHumanizer(cs, t);
+  const line = h.line;
 
   async function act(name: 'dry-run' | 'publish' | 'discard' | 'revert') {
     setBusy(name);
@@ -54,7 +56,7 @@ export function PlanCard({ cs, t, readOnly, onChanged }: { cs: Changeset; t: T; 
       <header className="flex flex-wrap items-start gap-2 border-b border-slate-100 px-4 py-3">
         <div className="min-w-0 flex-1">
           <h3 className="text-sm font-semibold text-slate-900">{t('designer.plan.title')}</h3>
-          <p className="mt-0.5 text-sm text-slate-700">{p.summary}</p>
+          <p className="mt-0.5 text-sm text-slate-700">{h.text(p.summary)}</p>
         </div>
         <Badge tone={STATUS_TONE[cs.status]}>{t(`designer.status.${cs.status}`)}</Badge>
         {cs.version != null && <Badge tone="purple">{t('designer.history.version', { n: cs.version })}</Badge>}
@@ -69,7 +71,7 @@ export function PlanCard({ cs, t, readOnly, onChanged }: { cs: Changeset; t: T; 
                 <Badge tone={OP_TONE[o.op]}>{t(`designer.opShort.${o.op}`)}</Badge>
                 <span className="text-xs text-slate-500">{t(`designer.block.${o.block}.title`)}</span>
               </div>
-              <p className="mt-1 text-sm font-medium text-slate-800">{line(o.title)}</p>
+              <p className="mt-1 text-sm font-medium text-slate-800">{h.title(o)}</p>
               {o.lines.length > 0 && (
                 <ul className="mt-1 list-disc space-y-0.5 pl-5 text-sm text-slate-700">
                   {o.lines.map((l, j) => (
@@ -77,12 +79,12 @@ export function PlanCard({ cs, t, readOnly, onChanged }: { cs: Changeset; t: T; 
                   ))}
                 </ul>
               )}
-              {o.reason && <p className="mt-1 text-xs italic text-slate-500">{o.reason}</p>}
+              {o.reason && <p className="mt-1 text-xs italic text-slate-500">{h.text(o.reason)}</p>}
             </li>
           ))}
         </ol>
 
-        {p.totals.roles.length > 0 && <p className="text-sm text-slate-700">{t('designer.plan.affects', { people: p.totals.people, roles: p.totals.roles.join(', ') })}</p>}
+        {p.totals.roles.length > 0 && <p className="text-sm text-slate-700">{t('designer.plan.affects', { people: p.totals.people, roles: p.totals.roles.map(h.role).join(', ') })}</p>}
         {p.totals.families > 0 && <p className="text-sm text-slate-700">{t('designer.plan.families', { n: p.totals.families })}</p>}
         {cs.credits > 0 && <p className="text-xs text-slate-500">{t('designer.plan.credits', { n: cs.credits })}</p>}
 
@@ -92,7 +94,7 @@ export function PlanCard({ cs, t, readOnly, onChanged }: { cs: Changeset; t: T; 
             <ul className="mt-1 list-disc pl-5">
               {p.unsupported.map((u, i) => (
                 <li key={i}>
-                  <span className="font-medium">{t(`shell.product.${u.product === 'core' ? 'os' : u.product}.short`)}</span> {u.note}
+                  <span className="font-medium">{t(`shell.product.${u.product === 'core' ? 'os' : u.product}.short`)}</span> {h.text(u.note)}
                 </li>
               ))}
             </ul>
@@ -103,7 +105,7 @@ export function PlanCard({ cs, t, readOnly, onChanged }: { cs: Changeset; t: T; 
             <p className="font-medium">{t('designer.questions.title')}</p>
             <ul className="mt-1 list-disc pl-5">
               {p.questions.map((q, i) => (
-                <li key={i}>{q}</li>
+                <li key={i}>{h.text(q)}</li>
               ))}
             </ul>
           </div>

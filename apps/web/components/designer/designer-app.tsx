@@ -14,6 +14,7 @@ import { get, post, setApiContext, setViewAs } from '@/lib/api';
 import { useShellLang } from '@/components/shell';
 import { Badge, Button, Card, Field, Input, Select, Tabs, Textarea } from '@/components/ui';
 import { PlanCard, errorText } from './plan-card';
+import { plainWords } from './humanize';
 import type { Changeset, HistoryRow, Line, TemplateView, Who } from './types';
 
 /** Example requests, offered for the products the school has (core = every school: a custom register). */
@@ -301,6 +302,11 @@ function TemplatesTab({ t, readOnly, onPlanned }: { t: T; readOnly: boolean; onP
           {error}
         </p>
       )}
+      {!list && !error && (
+        <p role="status" className="text-sm text-slate-500">
+          {t('common.loading')}
+        </p>
+      )}
       <ul className="grid grid-cols-1 gap-3 md:grid-cols-2">
         {(list ?? []).filter((tpl) => tpl.available !== false).map((tpl) => (
           <li key={tpl.key} className="flex flex-col rounded-xl border border-slate-200 bg-white p-4 shadow-sm" data-testid="template">
@@ -373,12 +379,17 @@ function HistoryTab({ t, readOnly }: { t: T; readOnly: boolean }) {
           {error}
         </p>
       )}
+      {!rows && !error && (
+        <p role="status" className="text-sm text-slate-500">
+          {t('common.loading')}
+        </p>
+      )}
       {rows && rows.length === 0 && <p className="text-sm text-slate-500">{t('designer.history.empty')}</p>}
       <ul className="space-y-2">
         {(rows ?? []).map((r) => (
           <li key={r.id} className="flex flex-wrap items-center gap-2 rounded-lg border border-slate-200 bg-white p-3" data-testid="history-row" data-status={r.status}>
             <div className="min-w-0 flex-1">
-              <p className="truncate text-sm font-medium text-slate-800">{r.summary ?? r.prompt}</p>
+              <p className="truncate text-sm font-medium text-slate-800">{plainWords(r.summary ?? r.prompt)}</p>
               <p className="text-xs text-slate-500">
                 {new Date(r.created_at).toLocaleString()} · {t(`designer.author.${r.author_kind}`)}
               </p>

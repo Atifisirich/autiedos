@@ -29,7 +29,7 @@ export interface Changeset {
   credits: number;
   created_at: string;
   plan: { summary: string; ops: unknown[]; unsupported: { product: string; request: string; note: string }[]; questions: string[] };
-  preview: { summary: string; ops: OpView[]; unsupported: { product: string; request: string; note: string }[]; questions: string[]; totals: { ops: number; roles: string[]; people: number; families: number } };
+  preview: { summary: string; ops: OpView[]; unsupported: { product: string; request: string; note: string }[]; questions: string[]; totals: { ops: number; roles: string[]; people: number; families: number }; role_names?: Record<string, string> };
   issues: { op: number | null; code: string; detail?: string }[];
 }
 
