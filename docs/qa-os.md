@@ -29,7 +29,7 @@ landing page in a real browser, the way a school would use them on a phone. Scre
   * **Principal**: leave screen, new task assigned to Deepa, approvals, substitution, new circular, timetable versions,
     reports, exams and question papers.
 
-## Fixed (25)
+## Fixed (26)
 
 | # | Where | Before | After |
 |---|---|---|---|
@@ -58,6 +58,7 @@ landing page in a real browser, the way a school would use them on a phone. Scre
 | 23 | Every OS screen, phone | The floating help button covered the last row (settings' "Receive" column, buttons at the end of forms) | Bottom padding |
 | 24 | Designer header, registers list | "All products" and "New register" links under 44 px | 44 px on phones |
 | 25 | `apps/web/e2e/smoke.mjs` | The Hindi and Telugu passes looked at English screens: the app applies the profile language from `/me`, not localStorage | Sets the profile language for each pass and puts it back |
+| 26 | Inbox (all languages) | After real use (task accepted / verified, request approved, question paper approved) the inbox showed `notif.task.accept`, `notif.approval.approved`, `notif.paper.approved`: 19 notification titles built as `notif.<area>.<action>` had no text | Texts for task (complete, accept, decline, block, not done, verify, reopen, cancel), approval (approved, not approved, sent back), helpdesk (assigned, resolved, reopened), question paper (approved, sent back, for your review) and syllabus (behind, far behind) in en / hi / te. Titles are translated when the notification is written, so rows written before the fix keep the raw key |
 
 Server: `packages/server/src/designer/service.ts` (role names in the preview and sample run); test
 `packages/server/test/designer.test.ts` and `apps/web/e2e/designer.mjs` now expect role names instead of keys.
@@ -86,4 +87,15 @@ Server: `packages/server/src/designer/service.ts` (role names in the preview and
 
 ## Check results
 
-See the final report of this pass (branch `qa-os-phone`).
+Branch `qa-os-phone`, database `qaos`:
+
+* `pnpm i18n:build && pnpm db:reset`: OK. `pnpm lint`: OK (1400 keys, 2868 catalogue entries x 3 languages).
+  `pnpm typecheck`: OK. `pnpm --filter @autoed/web build`: OK (3 warnings, none in the files of this pass).
+* `pnpm --filter @autoed/server test`: 7 of 8 files pass (138 tests, 6 skipped, including the designer tests);
+  `test/gemini.test.ts` fails on the branch as it was before this pass (it expects the seeded `ai_models` row to hold
+  `PLACEHOLDER` ids, which the "real model ids" commit replaced). Not touched here.
+* `apps/web/e2e/smoke.mjs` against the production build: `smoke OK: 2 users x 3 languages x 47 screens`, now really in
+  Hindi and Telugu. Run it on a freshly reset database: the server tests leave inbox rows written before fix 26.
+* Crawls at 390 and 1280 px after the fixes: no page errors, no console errors, no 5xx, no raw keys, no sideways
+  scroll; the only 4xx are a teacher opening Setup or a management report by URL (403, shown as "You do not have
+  permission"). `apps/web/e2e/designer.mjs` not run (needs the CRM and ERP demo schools).
