@@ -12,6 +12,7 @@ import { assignmentRuleServer, escalationRuleServer, recurringTaskServer, taskCa
 import { notificationRuleServer, reportScheduleServer } from './os/notifications';
 import { attendanceRuleServer, customFieldServer, leaveTypeServer, moduleFlagServer, rolePermissionServer, roleServer } from './os/people';
 import { dutyTypeServer, eventTemplateServer, planReviewServer } from './os/planning';
+import { planningPolicyServer } from './os/planning-policy';
 import { customObjectServer } from './core/custom-object';
 import { CRM_SERVER_BLOCKS } from './crm';
 import { ERP_SERVER_BLOCKS } from './erp';
@@ -51,6 +52,7 @@ registerServerBlocks([
   eventTemplateServer,
   dutyTypeServer,
   planReviewServer,
+  planningPolicyServer,
 ]);
 // CRM blocks run as crm_server, ERP blocks as erp_server (x.tx(product)); the custom records engine in the designer's own transaction.
 registerServerBlocks(CRM_SERVER_BLOCKS);

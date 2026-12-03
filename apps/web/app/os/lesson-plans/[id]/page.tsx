@@ -7,6 +7,8 @@ import { useLookups, sectionLabel } from '@/lib/lookups';
 import { ValueEditor, ValueView } from '@/components/value-editor';
 import { Badge, Button, Card, DateText, ErrorBox, Field, Input, Loading, Modal, PageHeader, Select, StatusBadge, Textarea, useAction } from '@/components/ui';
 import { localToday } from '@/lib/today';
+import Link from 'next/link';
+import { PlanSpecialty } from '@/components/lesson2/plan-panel';
 
 const SECTION_ACTIONS = ['regenerate', 'more_hands_on', 'simplify', 'add_unplugged_activity', 'shorten', 'add_questions', 'translate'] as const;
 const COMPANIONS = ['worksheet', 'quiz', 'exit_ticket', 'homework', 'slides', 'activities', 'rubric', 'remedial', 'enrichment', 'cover_plan'] as const;
@@ -43,6 +45,11 @@ export default function PlanDetail({ params }: { params: Promise<{ id: string }>
         subtitle={<span className="flex flex-wrap items-center gap-2"><StatusBadge status={p.status} />{p.section_name} · <DateText value={p.plan_date} /> · {p.period_count} × {p.period_minutes} {t('common.min')} · {p.teacher_name}{p.generation && <Badge>{t('ai.creditsUsed', { n: p.generation.credits })}</Badge>}</span>}
         actions={<Button variant="secondary" onClick={() => download(`/lesson-plans/${id}/docx`)}>{t('common.exportWord')}</Button>}
       />
+      {p.cover_substitution_id && (
+        <p className="mb-3 rounded-md border border-purple-200 bg-purple-50 p-3 text-sm">
+          {t('lesson2.cover.readOnly')} <Link className="font-medium text-brand-700 underline" href={`/os/lesson-plans/cover/${p.cover_substitution_id}`}>{t('lesson2.cover.open')}</Link>
+        </p>
+      )}
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
         <div className="space-y-3 lg:col-span-2">
           {sections.map((s) => (
@@ -64,6 +71,7 @@ export default function PlanDetail({ params }: { params: Promise<{ id: string }>
               {p.can_review && <Input className="mt-2" placeholder={t('plans.sectionComment')} aria-label={t('plans.sectionComment')} value={secComments[s.key] ?? ''} onChange={(e) => setSecComments({ ...secComments, [s.key]: e.target.value })} />}
             </Card>
           ))}
+          {!p.cover_substitution_id && ['daily', 'cover'].includes(p.level) && <PlanSpecialty plan={p} sections={sections} />}
           {companion && (
             <Card title={t(`companion.${companion.kind}`)} actions={<Button size="sm" variant="ghost" onClick={() => setCompanion(null)}>{t('common.close')}</Button>}>
               <div className="text-sm"><ValueView value={companion.companion} /></div>

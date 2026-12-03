@@ -8,6 +8,7 @@ import { useLookups, sectionLabel } from '@/lib/lookups';
 import { useCurriculum } from '@/lib/curriculum';
 import { Button, Card, Checkbox, ErrorBox, Field, Grid, Input, PageHeader, Select, Textarea, useAction } from '@/components/ui';
 import { localToday } from '@/lib/today';
+import { ClassProfileEditor, type ProfileV } from '@/components/lesson2/profile';
 
 const MODELS = ['5E', 'gradual_release', 'experiential', 'inquiry', 'direct', 'flipped', 'school'] as const;
 const RESOURCES = ['smart_board', 'lab', 'projector'] as const;
@@ -23,6 +24,9 @@ export default function NewPlan() {
   const quote = useApi<{ credits: number; balance: number }>(`/lesson-plans/quote?action=daily_plan&units=${f.period_count}`);
   const secName = (id: string) => { const s = lk?.sections.find((x) => x.id === id); return s ? sectionLabel(lk, s) : ''; };
   const first = lk?.sections.find((s) => s.id === f.section_ids[0]);
+  // Specialty generator (default): class profile (numbers only), reflection signal, pacing context, quality checks.
+  const [specialty, setSpecialty] = useState(true);
+  const [profile, setProfile] = useState<ProfileV | null>(null);
   return (
     <div>
       <PageHeader title={t('plans.new')} />
@@ -51,7 +55,7 @@ export default function NewPlan() {
             <Field label={t('plans.periods')}><Select value={String(f.period_count)} onChange={(e) => setF({ ...f, period_count: Number(e.target.value) })} options={[1, 2, 3].map((n) => ({ value: String(n), label: String(n) }))} /></Field>
             <Field label={t('plans.minutes')}><Input type="number" min={20} max={120} value={f.period_minutes} onChange={(e) => setF({ ...f, period_minutes: Number(e.target.value) })} /></Field>
             <Field label={t('plans.model')}><Select value={f.teaching_model} onChange={(e) => setF({ ...f, teaching_model: e.target.value })} options={MODELS.map((m) => ({ value: m, label: t(`teachingModel.${m}`) }))} /></Field>
-            <Field label={t('plans.abilityMix')}><Select value={f.ability_mix} onChange={(e) => setF({ ...f, ability_mix: e.target.value })} options={['mixed', 'mostly_strong', 'mostly_support'].map((m) => ({ value: m, label: t(`abilityMix.${m}`) }))} /></Field>
+            {!specialty && <Field label={t('plans.abilityMix')}><Select value={f.ability_mix} onChange={(e) => setF({ ...f, ability_mix: e.target.value })} options={['mixed', 'mostly_strong', 'mostly_support'].map((m) => ({ value: m, label: t(`abilityMix.${m}`) }))} /></Field>}
           </Grid>
           <div className="flex flex-wrap gap-4">
             {RESOURCES.map((r) => <Checkbox key={r} label={t(`resource.${r}`)} checked={f.resources.includes(r)} onChange={(e) => setF({ ...f, resources: e.target.checked ? [...f.resources, r] : f.resources.filter((x) => x !== r) })} />)}
@@ -59,12 +63,16 @@ export default function NewPlan() {
           <Grid cols={2}>
             <Field label={t('plans.language')}><Select value={f.language} onChange={(e) => setF({ ...f, language: e.target.value as typeof lang })} options={['en', 'hi', 'te'].map((l) => ({ value: l, label: t(`lang.${l}`) }))} /></Field>
           </Grid>
+          <Checkbox label={t('lesson2.new.specialty')} checked={specialty} onChange={(e) => setSpecialty(e.target.checked)} />
+          {specialty && f.section_ids[0] && <ClassProfileEditor sectionId={f.section_ids[0]} subjectId={f.subject_id} onChange={setProfile} />}
           <Field label={t('plans.notes')}><Textarea value={f.notes} onChange={(e) => setF({ ...f, notes: e.target.value })} placeholder={t('plans.notesHint')} /></Field>
           {quote.data && <p className="text-sm text-slate-600">{t('ai.quote', { credits: quote.data.credits, balance: quote.data.balance })}</p>}
           <p className="text-xs text-slate-500">{t('ai.privacyNote')}</p>
           <ErrorBox error={a.error} />
           <Button disabled={a.busy || !f.section_ids.length || !f.subject_id || !f.topic_id} onClick={async () => {
-            const r = await a.run(() => post<{ id: string }>('/lesson-plans/generate', { section_ids: f.section_ids, subject_id: f.subject_id, topic_id: f.topic_id, plan_date: f.plan_date, period_count: f.period_count, period_minutes: f.period_minutes, teaching_model: f.teaching_model, resources: f.resources.length ? f.resources : ['none'], class_profile: { ability_mix: f.ability_mix }, notes: f.notes || undefined, language: f.language }));
+            const r = specialty
+              ? await a.run(() => post<{ id: string }>('/planning/generate', { section_ids: f.section_ids, subject_id: f.subject_id, topic_id: f.topic_id, plan_date: f.plan_date, period_count: f.period_count, period_minutes: f.period_minutes, teaching_model: f.teaching_model, resources: f.resources, class_profile: profile ?? undefined, notes: f.notes || undefined, language: f.language, use_reflections: true }))
+              : await a.run(() => post<{ id: string }>('/lesson-plans/generate', { section_ids: f.section_ids, subject_id: f.subject_id, topic_id: f.topic_id, plan_date: f.plan_date, period_count: f.period_count, period_minutes: f.period_minutes, teaching_model: f.teaching_model, resources: f.resources.length ? f.resources : ['none'], class_profile: { ability_mix: f.ability_mix }, notes: f.notes || undefined, language: f.language }));
             if (r) router.push(`/os/lesson-plans/${r.id}`);
           }}>{a.busy ? t('plans.generating') : t('plans.generate')}</Button>
         </div>

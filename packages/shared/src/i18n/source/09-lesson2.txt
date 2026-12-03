@@ -1,0 +1,371 @@
+# key | English | Hindi | Telugu
+# Lesson planning specialty (docs/lesson-planning-specialty.md): pacing engine and coverage forecast, teach -> reflect ->
+# adapt, materials, differentiation by class profile, substitute-ready, review and bank, coordinator dashboard.
+# Hindi and Telugu are a first translation that NEEDS REVIEW BY A NATIVE SPEAKER.
+lesson2.saved | Saved | सहेजा गया | సేవ్ అయింది
+lesson2.reteach | Reteach | पुनः पढ़ाएँ | మళ్లీ బోధించాలి
+lesson2.print | Print | प्रिंट करें | ప్రింట్ చేయండి
+lesson2.printAll | Print all materials | सभी सामग्री प्रिंट करें | అన్ని సామగ్రి ప్రింట్ చేయండి
+lesson2.printKey | Add the answer key on a separate page | उत्तर कुंजी अलग पृष्ठ पर जोड़ें | జవాబు కీని వేరే పేజీలో చేర్చండి
+lesson2.printName | Name: ____________________   Roll no: ______   Date: __________ | नाम: ____________________   क्रमांक: ______   तिथि: __________ | పేరు: ____________________   రోల్ నం: ______   తేదీ: __________
+lesson2.answerKey | Answer key: {title} | उत्तर कुंजी: {title} | జవాబు కీ: {title}
+lesson2.panel.title | Quality, materials and review | गुणवत्ता, सामग्री और समीक्षा | నాణ్యత, సామగ్రి, సమీక్ష
+lesson2.tab.quality | Quality and alignment | गुणवत्ता और संरेखण | నాణ్యత, అనుసంధానం
+lesson2.tab.materials | Materials | सामग्री | సామగ్రి
+lesson2.tab.comments | Comments | टिप्पणियाँ | వ్యాఖ్యలు
+lesson2.tab.bank | Plan bank | योजना बैंक | ప్రణాళిక బ్యాంక్
+lesson2.status.none | No guide yet | अभी गाइड नहीं | ఇంకా గైడ్ లేదు
+# Bloom
+bloom.remember | Remember | स्मरण | జ్ఞాపకం
+bloom.understand | Understand | समझ | అవగాహన
+bloom.apply | Apply | अनुप्रयोग | అనువర్తనం
+bloom.analyse | Analyse | विश्लेषण | విశ్లేషణ
+bloom.evaluate | Evaluate | मूल्यांकन | మూల్యాంకనం
+bloom.create | Create | सृजन | సృజన
+lesson2.bloom.title | Bloom's levels | ब्लूम के स्तर | బ్లూమ్ స్థాయిలు
+lesson2.bloom.plan | Bloom's levels in the plan | योजना में ब्लूम के स्तर | ప్రణాళికలో బ్లూమ్ స్థాయిలు
+lesson2.bloom.materials | Bloom's levels in the materials | सामग्री में ब्लूम के स्तर | సామగ్రిలో బ్లూమ్ స్థాయిలు
+lesson2.bloom.aria | Higher-order share {pct}% (target {target}%) | उच्च स्तरीय हिस्सा {pct}% (लक्ष्य {target}%) | ఉన్నత స్థాయి వాటా {pct}% (లక్ష్యం {target}%)
+lesson2.bloom.higher | Higher-order (analyse, evaluate, create): {pct}% · school target at least {target}% | उच्च स्तरीय (विश्लेषण, मूल्यांकन, सृजन): {pct}% · विद्यालय लक्ष्य कम से कम {target}% | ఉన్నత స్థాయి (విశ్లేషణ, మూల్యాంకనం, సృజన): {pct}% · పాఠశాల లక్ష్యం కనీసం {target}%
+lesson2.bloom.verdict.balanced | Balanced | संतुलित | సమతుల్యం
+lesson2.bloom.verdict.too_low | Too little higher-order thinking | उच्च स्तरीय चिंतन बहुत कम | ఉన్నత స్థాయి ఆలోచన చాలా తక్కువ
+lesson2.bloom.verdict.too_high | Little foundation work | आधारभूत काम कम | ప్రాథమిక పని తక్కువ
+lesson2.bloom.verdict.empty | No levels yet | अभी कोई स्तर नहीं | ఇంకా స్థాయిలు లేవు
+# Quality rubric
+lesson2.quality.alignment | Alignment | संरेखण | అనుసంధానం
+lesson2.quality.timing | Timing | समय | సమయం
+lesson2.quality.differentiation | Differentiation | विभेदन | విభేదీకరణ
+lesson2.quality.assessment | Assessment | आकलन | మూల్యాంకనం
+lesson2.quality.outOf | out of 100 | 100 में से | 100లో
+lesson2.quality.score | {n} of 4 | 4 में से {n} | 4లో {n}
+lesson2.quality.auto | Automatic quality score | स्वचालित गुणवत्ता अंक | స్వయంచాలక నాణ్యత స్కోరు
+lesson2.quality.yourScore | Your rubric score | आपका रूब्रिक अंक | మీ రూబ్రిక్ స్కోరు
+lesson2.quality.save | Save score | अंक सहेजें | స్కోరు సేవ్ చేయండి
+lesson2.quality.byReviewer | {who} scored {total} | {who} ने {total} अंक दिए | {who} {total} స్కోరు ఇచ్చారు
+lesson2.quality.notDaily | Quality checks apply to daily plans. | गुणवत्ता जाँच दैनिक योजनाओं पर लागू होती है। | నాణ్యత తనిఖీలు రోజువారీ ప్రణాళికలకు వర్తిస్తాయి.
+lesson2.qnote.unassessed | An objective is not checked by any exit-ticket item or question | एक उद्देश्य किसी निकास प्रश्न या प्रश्न से जाँचा नहीं गया | ఒక లక్ష్యం ఏ ఎగ్జిట్ ప్రశ్నతోనూ తనిఖీ కాలేదు
+lesson2.qnote.unmapped | An objective is not mapped to a curriculum outcome | एक उद्देश्य पाठ्यक्रम परिणाम से जुड़ा नहीं है | ఒక లక్ష్యం పాఠ్యప్రణాళిక ఫలితంతో అనుసంధానం కాలేదు
+lesson2.qnote.timing | Lesson-flow minutes do not add up to the period | पाठ प्रवाह के मिनट पीरियड के बराबर नहीं हैं | పాఠ ప్రవాహ నిమిషాలు పీరియడ్‌కు సరిపోలలేదు
+lesson2.qnote.fewPhases | Fewer than three phases in the lesson flow | पाठ प्रवाह में तीन से कम चरण | పాఠ ప్రవాహంలో మూడు కంటే తక్కువ దశలు
+lesson2.qnote.longPhase | One phase takes more than 60% of the time | एक चरण 60% से अधिक समय लेता है | ఒక దశ 60% కంటే ఎక్కువ సమయం తీసుకుంటుంది
+lesson2.qnote.noClosure | No closure phase | समापन चरण नहीं है | ముగింపు దశ లేదు
+lesson2.qnote.thinTiers | Support, core and extension need distinct, concrete activities | सहायता, मुख्य और विस्तार में अलग, ठोस गतिविधियाँ चाहिए | సహాయ, ప్రధాన, విస్తరణ స్థాయిలకు వేర్వేరు స్పష్టమైన కార్యకలాపాలు కావాలి
+lesson2.qnote.bloom | Bloom's balance is off target | ब्लूम संतुलन लक्ष्य से बाहर है | బ్లూమ్ సమతుల్యం లక్ష్యానికి దూరంగా ఉంది
+lesson2.qnote.noExit | No exit ticket | निकास प्रश्न नहीं है | ఎగ్జిట్ టికెట్ లేదు
+lesson2.align.title | Objective-to-assessment alignment | उद्देश्य और आकलन का संरेखण | లక్ష్యం-మూల్యాంకన అనుసంధానం
+lesson2.align.assessed | Assessed | आकलित | మూల్యాంకనం అయింది
+lesson2.align.inMaterials | In materials only | केवल सामग्री में | సామగ్రిలో మాత్రమే
+lesson2.align.notAssessed | Not assessed | आकलन नहीं | మూల్యాంకనం కాలేదు
+lesson2.tags.title | Curriculum tags | पाठ्यक्रम टैग | పాఠ్యప్రణాళిక ట్యాగ్‌లు
+lesson2.tag.outcome_codes | Outcome | परिणाम | ఫలితం
+lesson2.tag.competencies | Competency | दक्षता | సామర్థ్యం
+lesson2.tag.nep | NEP | एनईपी | NEP
+lesson2.tag.command_words | Command word | निर्देश शब्द | ఆదేశ పదం
+lesson2.tag.assessment_objectives | AO | आकलन उद्देश्य | మూల్యాంకన లక్ష్యం
+lesson2.warmUp.reteach | Reteach warm-up from the last reflection | पिछले चिंतन से पुनः शिक्षण वार्म-अप | గత ప్రతిబింబం నుండి పునర్బోధన వార్మ్-అప్
+lesson2.warmUp.retrieval | Retrieval warm-up | स्मरण वार्म-अप | జ్ఞాపక వార్మ్-అప్
+lesson2.groups.title | Suggested groups (from the class profile) | सुझाए गए समूह (कक्षा प्रोफ़ाइल से) | సూచించిన సమూహాలు (తరగతి ప్రొఫైల్ నుండి)
+lesson2.groups.students | {n} students | {n} विद्यार्थी | {n} విద్యార్థులు
+lesson2.bilingual.title | Teacher notes in {lang} | {lang} में शिक्षक नोट्स | {lang}లో ఉపాధ్యాయ గమనికలు
+lesson2.tier.support | Support | सहायता | సహాయ
+lesson2.tier.core | Core | मुख्य | ప్రధాన
+lesson2.tier.extension | Extension | विस्तार | విస్తరణ
+lesson2.tier.all | Everyone | सभी | అందరూ
+# Materials
+lesson2.kind.worksheet | Tiered worksheet | स्तरीय वर्कशीट | స్థాయిల వర్క్‌షీట్
+lesson2.kind.quiz | Quiz | प्रश्नोत्तरी | క్విజ్
+lesson2.kind.exit_ticket | Exit ticket | निकास प्रश्न | ఎగ్జిట్ టికెట్
+lesson2.kind.rubric | Rubric | रूब्रिक | రూబ్రిక్
+lesson2.kind.homework | Homework | गृहकार्य | హోంవర్క్
+lesson2.kind.vocabulary | Vocabulary list | शब्दावली सूची | పదజాల జాబితా
+lesson2.kind.board_layout | Board-work layout | श्यामपट्ट योजना | బోర్డు పని అమరిక
+lesson2.kind.discussion | Discussion questions | चर्चा प्रश्न | చర్చా ప్రశ్నలు
+lesson2.kind.cover_lesson | Cover lesson | कवर पाठ | కవర్ పాఠం
+lesson2.material.none | No materials yet. | अभी कोई सामग्री नहीं। | ఇంకా సామగ్రి లేదు.
+lesson2.material.regenerate | {kind} (again) | {kind} (फिर से) | {kind} (మళ్లీ)
+lesson2.material.version | Version {n} | संस्करण {n} | వెర్షన్ {n}
+lesson2.material.inBank | {n} in question bank | प्रश्न बैंक में {n} | ప్రశ్న బ్యాంక్‌లో {n}
+lesson2.material.showAnswers | Show answers (teacher copy) | उत्तर दिखाएँ (शिक्षक प्रति) | జవాబులు చూపు (ఉపాధ్యాయ ప్రతి)
+lesson2.material.answer | Answer | उत्तर | జవాబు
+lesson2.material.marks | {n} mark(s) | {n} अंक | {n} మార్కులు
+lesson2.material.minutes | {n} min | {n} मिनट | {n} నిమి
+lesson2.material.objective | Objective {n} | उद्देश्य {n} | లక్ష్యం {n}
+lesson2.material.criterion | Criterion | मानदंड | ప్రమాణం
+lesson2.rubricLevel.1 | Beginning | आरंभिक | ప్రారంభ
+lesson2.rubricLevel.2 | Approaching | निकट | సమీపిస్తోంది
+lesson2.rubricLevel.3 | Meets | पूर्ण | చేరింది
+lesson2.rubricLevel.4 | Exceeds | उत्कृष्ट | మించింది
+# Comments and bank
+lesson2.comment.section | Plan section | योजना भाग | ప్రణాళిక విభాగం
+lesson2.comment.body | Comment | टिप्पणी | వ్యాఖ్య
+lesson2.comment.add | Add comment | टिप्पणी जोड़ें | వ్యాఖ్య జోడించండి
+lesson2.comment.resolve | Resolve | हल करें | పరిష్కరించండి
+lesson2.comment.none | No comments yet. | अभी कोई टिप्पणी नहीं। | ఇంకా వ్యాఖ్యలు లేవు.
+lesson2.section.objectives | Learning objectives | अधिगम उद्देश्य | అభ్యసన లక్ష్యాలు
+lesson2.section.board_elements | Board elements | बोर्ड तत्व | బోర్డు అంశాలు
+lesson2.section.prior_knowledge | Prior knowledge check | पूर्व ज्ञान जाँच | ముందస్తు జ్ఞాన తనిఖీ
+lesson2.section.materials | Teaching aids and materials | शिक्षण सामग्री | బోధనా సామగ్రి
+lesson2.section.flow | Lesson flow | पाठ प्रवाह | పాఠ ప్రవాహం
+lesson2.section.differentiation | Differentiation | विभेदन | విభేదీకరణ
+lesson2.section.questions | Questions to ask | पूछने के प्रश्न | అడగవలసిన ప్రశ్నలు
+lesson2.section.exit_ticket | Exit ticket | निकास प्रश्न | ఎగ్జిట్ టికెట్
+lesson2.section.homework | Homework | गृहकार्य | హోంవర్క్
+lesson2.section.links | Cross-curricular links | अंतर-विषयी संबंध | అంతర్విషయ అనుసంధానాలు
+lesson2.section.board_work | Board-work summary | श्यामपट्ट सारांश | బోర్డు పని సారాంశం
+lesson2.section.reflection | Teacher reflection | शिक्षक चिंतन | ఉపాధ్యాయ ప్రతిబింబం
+lesson2.bank.subtitle | Approved plans to reuse, with ratings, quality and what worked | पुनः उपयोग के लिए स्वीकृत योजनाएँ, रेटिंग, गुणवत्ता और क्या काम आया सहित | రేటింగ్, నాణ్యత, ఏది పనిచేసిందో సహా తిరిగి వాడగల ఆమోదించిన ప్రణాళికలు
+lesson2.bank.branch | This branch | यह शाखा | ఈ శాఖ
+lesson2.bank.group | Other branches (shared) | अन्य शाखाएँ (साझा) | ఇతర శాఖలు (పంచుకున్నవి)
+lesson2.bank.pick | Pick | चुनें | ఎంచుకోండి
+lesson2.bank.class | Class | कक्षा | తరగతి
+lesson2.bank.shareGroup | Share this plan with every branch of the group | इस योजना को समूह की सभी शाखाओं से साझा करें | ఈ ప్రణాళికను సమూహంలోని అన్ని శాఖలతో పంచుకోండి
+lesson2.bank.noFeedback | No ratings yet. | अभी कोई रेटिंग नहीं। | ఇంకా రేటింగ్‌లు లేవు.
+lesson2.bank.whatWorked | What worked when you used it | उपयोग करते समय क्या काम आया | వాడినప్పుడు ఏది పనిచేసింది
+lesson2.bank.rate | Rate | रेटिंग दें | రేటింగ్ ఇవ్వండి
+lesson2.bank.copyForward | Copy forward to the new year | नए वर्ष में आगे कॉपी करें | కొత్త సంవత్సరానికి కాపీ చేయండి
+lesson2.bank.copyForwardHint | Copies the plans you pick as drafts onto the latest curriculum map and shows what changed in the curriculum. | चुनी गई योजनाओं को नवीनतम पाठ्यक्रम मानचित्र पर मसौदे के रूप में कॉपी करता है और पाठ्यक्रम में बदलाव दिखाता है। | ఎంచుకున్న ప్రణాళికలను తాజా పాఠ్యప్రణాళిక మ్యాప్‌పై డ్రాఫ్ట్‌లుగా కాపీ చేసి, మార్పులను చూపిస్తుంది.
+lesson2.bank.copyN | Copy {n} plan(s) forward | {n} योजना(एँ) आगे कॉपी करें | {n} ప్రణాళిక(లు) కాపీ చేయండి
+lesson2.bank.copied | {n} draft(s) created | {n} मसौदे बने | {n} డ్రాఫ్ట్‌లు తయారయ్యాయి
+lesson2.bank.notMapped | Topic not found in the new map | नए मानचित्र में विषय-वस्तु नहीं मिली | కొత్త మ్యాప్‌లో అంశం దొరకలేదు
+lesson2.bank.sameMap | The curriculum map has not changed. | पाठ्यक्रम मानचित्र नहीं बदला। | పాఠ్యప్రణాళిక మ్యాప్ మారలేదు.
+lesson2.bank.diffTitle | Curriculum changes (syllabus {year}) | पाठ्यक्रम बदलाव (पाठ्यक्रम {year}) | పాఠ్యప్రణాళిక మార్పులు (సిలబస్ {year})
+lesson2.diff.added | New chapter: {name} | नया अध्याय: {name} | కొత్త అధ్యాయం: {name}
+lesson2.diff.removed | Chapter removed: {name} | अध्याय हटाया: {name} | అధ్యాయం తొలగించబడింది: {name}
+lesson2.diff.periods | {name}: {from} → {to} periods | {name}: {from} → {to} पीरियड | {name}: {from} → {to} పీరియడ్‌లు
+lesson2.diff.topicAdded | {chapter}: new topic {topic} | {chapter}: नई विषय-वस्तु {topic} | {chapter}: కొత్త అంశం {topic}
+lesson2.diff.topicRemoved | {chapter}: topic removed {topic} | {chapter}: विषय-वस्तु हटाई {topic} | {chapter}: అంశం తొలగించబడింది {topic}
+lesson2.diff.outcomes | {topic}: {added} outcome(s) added, {removed} removed | {topic}: {added} परिणाम जुड़े, {removed} हटे | {topic}: {added} ఫలితాలు జోడించబడ్డాయి, {removed} తొలగించబడ్డాయి
+lesson2.diff.unchanged | {n} chapter(s) unchanged | {n} अध्याय अपरिवर्तित | {n} అధ్యాయాలు మారలేదు
+# Pacing and forecast
+lesson2.pacing.title | Pacing and coverage forecast | गति और पाठ्यक्रम पूर्वानुमान | వేగం, సిలబస్ అంచనా
+lesson2.pacing.short | Pacing | गति | వేగం
+lesson2.pacing.subtitle | Chapters on the real teaching calendar: timetable periods, holidays, exams and events | वास्तविक शिक्षण कैलेंडर पर अध्याय: समय-सारणी पीरियड, छुट्टियाँ, परीक्षाएँ और कार्यक्रम | నిజమైన బోధనా క్యాలెండర్‌పై అధ్యాయాలు: టైమ్‌టేబుల్ పీరియడ్‌లు, సెలవులు, పరీక్షలు, కార్యక్రమాలు
+lesson2.pacing.classes | Classes | कक्षाएँ | తరగతులు
+lesson2.pacing.empty | No pacing guides yet: they are built from the annual plan or the curriculum map. | अभी कोई गति गाइड नहीं: ये वार्षिक योजना या पाठ्यक्रम मानचित्र से बनती हैं। | ఇంకా వేగం గైడ్‌లు లేవు: ఇవి వార్షిక ప్రణాళిక లేదా పాఠ్యప్రణాళిక మ్యాప్ నుండి తయారవుతాయి.
+lesson2.pacing.daysBehind | Teaching days behind | शिक्षण दिन पीछे | వెనుకబడిన బోధనా రోజులు
+lesson2.pacing.behindN | {n} days behind | {n} दिन पीछे | {n} రోజులు వెనుక
+lesson2.pacing.aheadN | {n} days ahead | {n} दिन आगे | {n} రోజులు ముందు
+lesson2.pacing.onPace | On pace | गति पर | వేగంలో ఉంది
+lesson2.pacing.firstSlip | First chapter at risk | पहला जोखिम वाला अध्याय | మొదటి ప్రమాద అధ్యాయం
+lesson2.pacing.slipShort | {chapter} after {exam} | {exam} के बाद {chapter} | {exam} తర్వాత {chapter}
+lesson2.pacing.noMap | No curriculum map or annual plan for this class and subject yet. | इस कक्षा और विषय के लिए अभी पाठ्यक्रम मानचित्र या वार्षिक योजना नहीं है। | ఈ తరగతి, సబ్జెక్టుకు ఇంకా పాఠ్యప్రణాళిక మ్యాప్ లేదా వార్షిక ప్రణాళిక లేదు.
+lesson2.pacing.taughtPlanned | Taught / planned periods | पढ़ाए / नियोजित पीरियड | బోధించిన / ప్రణాళిక పీరియడ్‌లు
+lesson2.pacing.pace | Current pace | वर्तमान गति | ప్రస్తుత వేగం
+lesson2.pacing.guide | Pacing guide | गति गाइड | వేగం గైడ్
+lesson2.pacing.optional | Optional | वैकल्पिक | ఐచ్ఛికం
+lesson2.pacing.done | Done | पूर्ण | పూర్తయింది
+lesson2.pacing.missesExam | Finishes after {exam} | {exam} के बाद पूरा होगा | {exam} తర్వాత పూర్తవుతుంది
+lesson2.pacing.planned | Planned | नियोजित | ప్రణాళిక
+lesson2.pacing.projected | At the current pace | वर्तमान गति से | ప్రస్తుత వేగంతో
+lesson2.pacing.before | Due before {exam} | {exam} से पहले | {exam} ముందు
+lesson2.pacing.calendar | Teaching calendar | शिक्षण कैलेंडर | బోధనా క్యాలెండర్
+lesson2.pacing.totalPeriods | {n} teaching periods this year; the chapters need {need} | इस वर्ष {n} शिक्षण पीरियड; अध्यायों को {need} चाहिए | ఈ సంవత్సరం {n} బోధనా పీరియడ్‌లు; అధ్యాయాలకు {need} కావాలి
+lesson2.pacing.shortBy | Short by {n} periods | {n} पीरियड कम | {n} పీరియడ్‌లు తక్కువ
+lesson2.pacing.compressed | {n} chapter(s) compressed to fit | {n} अध्याय फिट करने हेतु संक्षिप्त | {n} అధ్యాయాలు సరిపోయేలా కుదించబడ్డాయి
+lesson2.pacing.exams | Exams | परीक्षाएँ | పరీక్షలు
+lesson2.pacing.rebuild | Rebuild the guide | गाइड फिर बनाएँ | గైడ్ మళ్లీ తయారుచేయండి
+lesson2.pacing.rebuildHint | After a timetable or calendar change. Taught periods are kept. | समय-सारणी या कैलेंडर बदलने के बाद। पढ़ाए गए पीरियड बने रहते हैं। | టైమ్‌టేబుల్ లేదా క్యాలెండర్ మార్పు తర్వాత. బోధించిన పీరియడ్‌లు అలాగే ఉంటాయి.
+lesson2.pacing.rebuildNow | Rebuild now | अभी फिर बनाएँ | ఇప్పుడే మళ్లీ తయారుచేయండి
+lesson2.lost.holiday | {n} periods lost to holidays | छुट्टियों में {n} पीरियड गए | సెలవుల వల్ల {n} పీరియడ్‌లు పోయాయి
+lesson2.lost.exam | {n} periods in exam windows | परीक्षा अवधि में {n} पीरियड | పరీక్షల కాలంలో {n} పీరియడ్‌లు
+lesson2.lost.revision | {n} periods kept for revision before exams | परीक्षा से पहले दोहराई हेतु {n} पीरियड | పరీక్షలకు ముందు పునశ్చరణకు {n} పీరియడ్‌లు
+lesson2.lost.event | {n} periods taken by events | कार्यक्रमों में {n} पीरियड गए | కార్యక్రమాల వల్ల {n} పీరియడ్‌లు పోయాయి
+lesson2.lost.short_day | {n} periods lost to short days | छोटे दिनों में {n} पीरियड गए | తక్కువ రోజుల వల్ల {n} పీరియడ్‌లు పోయాయి
+lesson2.forecast.behind | {subject} {section} is {days} teaching days behind. | {subject} {section} {days} शिक्षण दिन पीछे है। | {subject} {section} {days} బోధనా రోజులు వెనుకబడి ఉంది.
+lesson2.forecast.ahead | {subject} {section} is {days} teaching days ahead. | {subject} {section} {days} शिक्षण दिन आगे है। | {subject} {section} {days} బోధనా రోజులు ముందుంది.
+lesson2.forecast.onPace | {subject} {section} is on pace. | {subject} {section} गति पर है। | {subject} {section} వేగంలో ఉంది.
+lesson2.forecast.slip | At the current pace "{chapter}" finishes after {exam}. | वर्तमान गति से "{chapter}" {exam} के बाद पूरा होगा। | ప్రస్తుత వేగంతో "{chapter}" {exam} తర్వాత పూర్తవుతుంది.
+lesson2.forecast.noSlip | Every chapter is projected to finish before its exam. | हर अध्याय अपनी परीक्षा से पहले पूरा होने का अनुमान है। | ప్రతి అధ్యాయం తన పరీక్షకు ముందే పూర్తవుతుందని అంచనా.
+lesson2.catchUp.button | Catch-up plan | पूर्ति योजना | క్యాచ్-అప్ ప్రణాళిక
+lesson2.catchUp.title | Catch-up plan: options and trade-offs | पूर्ति योजना: विकल्प और समझौते | క్యాచ్-అప్ ప్రణాళిక: ఎంపికలు, రాజీలు
+lesson2.catchUp.gap | {gap} periods short: {needed} needed, {available} available before the deadline | {gap} पीरियड कम: {needed} चाहिए, समय-सीमा से पहले {available} उपलब्ध | {gap} పీరియడ్‌లు తక్కువ: {needed} కావాలి, గడువుకు ముందు {available} ఉన్నాయి
+lesson2.catchUp.deadline | Deadline | समय-सीमा | గడువు
+lesson2.catchUp.nextExam | Before the next exam | अगली परीक्षा से पहले | తదుపరి పరీక్షకు ముందు
+lesson2.catchUp.yearEnd | By the end of the year | वर्ष के अंत तक | సంవత్సరం చివరికి
+lesson2.catchUp.recalc | Recalculate | फिर गणना करें | మళ్లీ లెక్కించండి
+lesson2.catchUp.noGap | No gap: the remaining chapters fit before the deadline. | कोई कमी नहीं: शेष अध्याय समय-सीमा से पहले हो जाएँगे। | లోటు లేదు: మిగిలిన అధ్యాయాలు గడువుకు ముందే సరిపోతాయి.
+lesson2.catchUp.recommended | Recommended | सुझाया गया | సిఫార్సు
+lesson2.catchUp.closes | Closes the gap | कमी पूरी करता है | లోటును పూడుస్తుంది
+lesson2.catchUp.partial | Partly closes the gap | आंशिक रूप से पूरी करता है | కొంత పూడుస్తుంది
+lesson2.catchUp.saves | Saves {n} periods | {n} पीरियड बचाता है | {n} పీరియడ్‌లు ఆదా
+lesson2.catchUp.explain | Write this up for me (AI) | इसे मेरे लिए लिखें (एआई) | నా కోసం రాయండి (AI)
+lesson2.catchUp.kind.compress | Compress chapters | अध्याय संक्षिप्त करें | అధ్యాయాలు కుదించండి
+lesson2.catchUp.kind.merge | Merge short chapters | छोटे अध्याय मिलाएँ | చిన్న అధ్యాయాలు కలపండి
+lesson2.catchUp.kind.drop_optional | Drop optional chapters | वैकल्पिक अध्याय छोड़ें | ఐచ్ఛిక అధ్యాయాలు వదిలేయండి
+lesson2.catchUp.kind.homework_shift | Move practice to homework | अभ्यास गृहकार्य में ले जाएँ | అభ్యాసాన్ని హోంవర్క్‌కు మార్చండి
+lesson2.catchUp.kind.extra_periods | Extra periods | अतिरिक्त पीरियड | అదనపు పీరియడ్‌లు
+lesson2.risk.low | Low risk | कम जोखिम | తక్కువ ప్రమాదం
+lesson2.risk.medium | Medium risk | मध्यम जोखिम | మధ్యస్థ ప్రమాదం
+lesson2.risk.high | High risk | उच्च जोखिम | అధిక ప్రమాదం
+lesson2.change.merged | merged | मिलाया | కలిపారు
+lesson2.change.compressed | compressed | संक्षिप्त | కుదించారు
+lesson2.change.dropped | self-study | स्व-अध्ययन | స్వయం అధ్యయనం
+lesson2.change.homework | practice as homework | अभ्यास गृहकार्य में | అభ్యాసం హోంవర్క్‌గా
+lesson2.change.unchanged | unchanged | अपरिवर्तित | మారలేదు
+lesson2.change.extra | extra periods | अतिरिक्त पीरियड | అదనపు పీరియడ్‌లు
+lesson2.tradeoff.merge | {n} shared introduction(s) and consolidation(s): fewer checkpoints between chapters | {n} साझा परिचय और समेकन: अध्यायों के बीच कम जाँच बिंदु | {n} ఉమ్మడి పరిచయాలు, ఏకీకరణలు: అధ్యాయాల మధ్య తక్కువ తనిఖీలు
+lesson2.tradeoff.dropOptional | Not taught in class (self-study with a worksheet): {chapters} | कक्षा में नहीं पढ़ाया जाएगा (वर्कशीट से स्व-अध्ययन): {chapters} | తరగతిలో బోధించరు (వర్క్‌షీట్‌తో స్వయం అధ్యయనం): {chapters}
+lesson2.tradeoff.homework | {n} periods of practice move to homework, about {minutes} extra minutes for students across the weeks | {n} पीरियड का अभ्यास गृहकार्य में, सप्ताहों में लगभग {minutes} अतिरिक्त मिनट | {n} పీరియడ్‌ల అభ్యాసం హోంవర్క్‌కు, వారాల్లో సుమారు {minutes} అదనపు నిమిషాలు
+lesson2.tradeoff.compress | Every remaining chapter loses about {pct}% of its class time: less practice and discussion | हर शेष अध्याय का लगभग {pct}% कक्षा समय कम: कम अभ्यास और चर्चा | ప్రతి మిగిలిన అధ్యాయం సుమారు {pct}% తరగతి సమయం కోల్పోతుంది: తక్కువ అభ్యాసం, చర్చ
+lesson2.tradeoff.extra | {n} extra period(s) a week for {weeks} week(s): taken from zero periods or other subjects | {weeks} सप्ताह तक हर सप्ताह {n} अतिरिक्त पीरियड: खाली या अन्य विषयों के पीरियड से | {weeks} వారాల పాటు వారానికి {n} అదనపు పీరియడ్‌లు: ఖాళీ లేదా ఇతర సబ్జెక్టుల నుండి
+# Reflection (phone)
+lesson2.reflect.title | After the lesson | पाठ के बाद | పాఠం తర్వాత
+lesson2.reflect.short | Reflect | चिंतन | ప్రతిబింబం
+lesson2.reflect.subtitle | 20 seconds per lesson; the next plan adapts to it | हर पाठ के लिए 20 सेकंड; अगली योजना इसके अनुसार बदलती है | ప్రతి పాఠానికి 20 సెకన్లు; తదుపరి ప్రణాళిక దీనికి అనుగుణంగా మారుతుంది
+lesson2.reflect.noPeriods | No lessons today. | आज कोई पाठ नहीं। | ఈరోజు పాఠాలు లేవు.
+lesson2.reflect.period | P{n} | पी{n} | పి{n}
+lesson2.reflect.noPlan | No plan for this period | इस पीरियड की योजना नहीं | ఈ పీరియడ్‌కు ప్రణాళిక లేదు
+lesson2.reflect.done | Done | पूर्ण | పూర్తి
+lesson2.reflect.todo | To do | बाकी | చేయాలి
+lesson2.reflect.howWent | How did the timing go? | समय कैसा रहा? | సమయం ఎలా సాగింది?
+lesson2.reflect.byMinutes | By how many minutes? | कितने मिनट? | ఎన్ని నిమిషాలు?
+lesson2.reflect.exitTicket | Exit ticket: % of the class correct | निकास प्रश्न: कक्षा के कितने % सही | ఎగ్జిట్ టికెట్: తరగతిలో ఎంత % సరైనవి
+lesson2.reflect.understoodQ | How much of the class understood? | कक्षा के कितने ने समझा? | తరగతిలో ఎంతమంది అర్థం చేసుకున్నారు?
+lesson2.reflect.understood | Understood today's lesson | आज का पाठ समझा | నేటి పాఠం అర్థమైంది
+lesson2.reflect.pctFor | Percent correct for question {n} | प्रश्न {n} के लिए सही प्रतिशत | ప్రశ్న {n}కు సరైన శాతం
+lesson2.reflect.reteachQ | Anything to reteach? | कुछ फिर से पढ़ाना है? | ఏదైనా మళ్లీ బోధించాలా?
+lesson2.reflect.reteachHint | e.g. balancing with brackets | जैसे कोष्ठक वाले समीकरण | ఉదా. బ్రాకెట్లతో సమతుల్యం
+lesson2.reflect.workedQ | What worked well? (one line) | क्या अच्छा रहा? (एक पंक्ति) | ఏది బాగా పనిచేసింది? (ఒక వాక్యం)
+lesson2.reflect.save | Save reflection | चिंतन सहेजें | ప్రతిబింబం సేవ్ చేయండి
+lesson2.reflect.saved | Saved for {section}. Coverage is updated. | {section} के लिए सहेजा गया। पाठ्यक्रम प्रगति अद्यतन हुई। | {section} కోసం సేవ్ అయింది. సిలబస్ పురోగతి నవీకరించబడింది.
+lesson2.reflect.nextReteach | The next plan will open with a reteach of: {what} | अगली योजना इसके पुनः शिक्षण से शुरू होगी: {what} | తదుపరి ప్రణాళిక దీని పునర్బోధనతో మొదలవుతుంది: {what}
+lesson2.reflect.nextRetrieval | The next plan will open with a quick retrieval warm-up. | अगली योजना एक त्वरित स्मरण वार्म-अप से शुरू होगी। | తదుపరి ప్రణాళిక త్వరిత జ్ఞాపక వార్మ్-అప్‌తో మొదలవుతుంది.
+lesson2.reflect.privacy | Class level only: never write students' names. Names, phone numbers and e-mails are removed. | केवल कक्षा स्तर: विद्यार्थियों के नाम न लिखें। नाम, फ़ोन नंबर और ई-मेल हटा दिए जाते हैं। | తరగతి స్థాయి మాత్రమే: విద్యార్థుల పేర్లు రాయవద్దు. పేర్లు, ఫోన్ నంబర్లు, ఈ-మెయిల్‌లు తొలగించబడతాయి.
+lesson2.pace.as_planned | As planned | योजना अनुसार | ప్రణాళిక ప్రకారం
+lesson2.pace.ran_over | Ran over | समय से अधिक | సమయం మించింది
+lesson2.pace.ran_short | Ran short | समय से पहले | ముందే ముగిసింది
+# Class profile
+lesson2.profile.title | Class profile | कक्षा प्रोफ़ाइल | తరగతి ప్రొఫైల్
+lesson2.profile.default | Not saved yet | अभी सहेजा नहीं | ఇంకా సేవ్ కాలేదు
+lesson2.profile.numbersOnly | Numbers only, never names | केवल संख्याएँ, नाम कभी नहीं | సంఖ్యలు మాత్రమే, పేర్లు ఎప్పుడూ కాదు
+lesson2.profile.size | Students | विद्यार्थी | విద్యార్థులు
+lesson2.profile.below | Below level | स्तर से नीचे | స్థాయి కంటే తక్కువ
+lesson2.profile.at | At level | स्तर पर | స్థాయిలో
+lesson2.profile.above | Above level | स्तर से ऊपर | స్థాయి కంటే ఎక్కువ
+lesson2.profile.eal | Learning the language | भाषा सीख रहे | భాష నేర్చుకుంటున్నవారు
+lesson2.profile.sen | Special needs | विशेष आवश्यकता | ప్రత్యేక అవసరాలు
+lesson2.profile.medium | Medium of instruction | शिक्षण माध्यम | బోధనా మాధ్యమం
+lesson2.profile.notesLanguage | Bilingual teacher notes | द्विभाषी शिक्षक नोट्स | ద్విభాషా ఉపాధ్యాయ గమనికలు
+lesson2.profile.noNotes | None | कोई नहीं | ఏదీ లేదు
+lesson2.profile.save | Save profile | प्रोफ़ाइल सहेजें | ప్రొఫైల్ సేవ్ చేయండి
+lesson2.profile.groups | Suggested groups: support {support}, core {core}, extension {extension} | सुझाए समूह: सहायता {support}, मुख्य {core}, विस्तार {extension} | సూచించిన సమూహాలు: సహాయ {support}, ప్రధాన {core}, విస్తరణ {extension}
+lesson2.profile.lastExit | last exit tickets {pct}% correct | पिछले निकास प्रश्न {pct}% सही | గత ఎగ్జిట్ టికెట్లు {pct}% సరైనవి
+lesson2.new.specialty | Use the class profile, last reflections and pacing (recommended) | कक्षा प्रोफ़ाइल, पिछले चिंतन और गति का उपयोग करें (अनुशंसित) | తరగతి ప్రొఫైల్, గత ప్రతిబింబాలు, వేగాన్ని ఉపయోగించండి (సిఫార్సు)
+# Substitute-ready
+lesson2.cover.title | Cover lesson | कवर पाठ | కవర్ పాఠం
+lesson2.cover.badge | Cover | कवर | కవర్
+lesson2.cover.mine | My cover periods | मेरे कवर पीरियड | నా కవర్ పీరియడ్‌లు
+lesson2.cover.none | No cover periods. | कोई कवर पीरियड नहीं। | కవర్ పీరియడ్‌లు లేవు.
+lesson2.cover.for | You are covering for {who}. | आप {who} के स्थान पर पढ़ा रहे हैं। | మీరు {who} స్థానంలో బోధిస్తున్నారు.
+lesson2.cover.recent | The class did recently | कक्षा ने हाल में पढ़ा | తరగతి ఇటీవల చదివింది
+lesson2.cover.noPlan | No plan or cover lesson could be prepared. Revise recent work with the class. | कोई योजना या कवर पाठ तैयार नहीं हो सका। कक्षा के साथ हाल का काम दोहराएँ। | ప్రణాళిక లేదా కవర్ పాఠం తయారు కాలేదు. తరగతితో ఇటీవలి పనిని పునశ్చరణ చేయండి.
+lesson2.cover.lessonTitle | Cover lesson (no preparation needed) | कवर पाठ (तैयारी की आवश्यकता नहीं) | కవర్ పాఠం (సిద్ధత అవసరం లేదు)
+lesson2.cover.teacherPlan | The teacher's plan | शिक्षक की योजना | ఉపాధ్యాయుడి ప్రణాళిక
+lesson2.cover.questions | Questions | प्रश्न | ప్రశ్నలు
+lesson2.cover.ifTime | If there is time | समय बचे तो | సమయం ఉంటే
+lesson2.cover.handoff | After the period | पीरियड के बाद | పీరియడ్ తర్వాత
+lesson2.cover.covered | How far did you get? | आप कहाँ तक पहुँचे? | మీరు ఎంత వరకు చేశారు?
+lesson2.cover.coveredHint | How far did you get? (optional) | आप कहाँ तक पहुँचे? (वैकल्पिक) | మీరు ఎంత వరకు చేశారు? (ఐచ్ఛికం)
+lesson2.cover.note | Note for the teacher | शिक्षक के लिए नोट | ఉపాధ్యాయుడికి గమనిక
+lesson2.cover.noteHint | Note for the teacher (optional, no names) | शिक्षक के लिए नोट (वैकल्पिक, नाम नहीं) | ఉపాధ్యాయుడికి గమనిక (ఐచ్ఛికం, పేర్లు వద్దు)
+lesson2.cover.delivered | Lesson delivered | पाठ पढ़ाया | పాఠం బోధించాను
+lesson2.cover.notDelivered | Could not | नहीं हो सका | కుదరలేదు
+lesson2.cover.deliveredAt | Delivered | पढ़ाया गया | బోధించారు
+lesson2.cover.notDeliveredAt | Not delivered | नहीं पढ़ाया | బోధించలేదు
+lesson2.cover.deliveredShort | Delivered | पढ़ाया | బోధించారు
+lesson2.cover.opened | Opened | खोला | తెరిచారు
+lesson2.cover.new | New | नया | కొత్తది
+lesson2.cover.waiting | Waiting for the covering teacher. | कवर करने वाले शिक्षक की प्रतीक्षा। | కవర్ చేసే ఉపాధ్యాయుడి కోసం ఎదురుచూస్తోంది.
+lesson2.cover.readOnly | You are covering this period: the plan is read only. | आप यह पीरियड कवर कर रहे हैं: योजना केवल पढ़ने के लिए है। | మీరు ఈ పీరియడ్ కవర్ చేస్తున్నారు: ప్రణాళిక చదవడానికి మాత్రమే.
+lesson2.cover.open | Open the cover view | कवर दृश्य खोलें | కవర్ వీక్షణ తెరవండి
+# Coordinator dashboard
+lesson2.dash.title | Planning dashboard | योजना डैशबोर्ड | ప్రణాళిక డాష్‌బోర్డ్
+lesson2.dash.short | Dashboard | डैशबोर्ड | డాష్‌బోర్డ్
+lesson2.dash.subtitle | Plans, reviews, coverage and what teachers report after class | योजनाएँ, समीक्षाएँ, पाठ्यक्रम प्रगति और कक्षा के बाद शिक्षकों की रिपोर्ट | ప్రణాళికలు, సమీక్షలు, సిలబస్ పురోగతి, తరగతి తర్వాత ఉపాధ్యాయుల నివేదికలు
+lesson2.dash.refresh | Refresh forecasts | पूर्वानुमान ताज़ा करें | అంచనాలు రిఫ్రెష్ చేయండి
+lesson2.dash.due | Plans due | देय योजनाएँ | గడువు ప్రణాళికలు
+lesson2.dash.lateMissing | Late / missing | देर / लापता | ఆలస్యం / లేనివి
+lesson2.dash.inReview | In review | समीक्षा में | సమీక్షలో
+lesson2.dash.slaValue | {n} ({late} past SLA) | {n} ({late} समय-सीमा पार) | {n} ({late} SLA దాటినవి)
+lesson2.dash.quality | Quality | गुणवत्ता | నాణ్యత
+lesson2.dash.classesBehind | Classes behind | पिछड़ी कक्षाएँ | వెనుకబడిన తరగతులు
+lesson2.dash.weakSignals | Weak exit tickets | कमज़ोर निकास प्रश्न | బలహీన ఎగ్జిట్ టికెట్లు
+lesson2.dash.covers | Covers delivered | कवर पढ़ाए गए | బోధించిన కవర్‌లు
+lesson2.dash.coversValue | {delivered} of {assigned} | {assigned} में से {delivered} | {assigned}లో {delivered}
+lesson2.dash.plansByTeacher | Plans by teacher | शिक्षकवार योजनाएँ | ఉపాధ్యాయుల వారీగా ప్రణాళికలు
+lesson2.dash.onTime | On time | समय पर | సమయానికి
+lesson2.dash.late | Late | देर से | ఆలస్యం
+lesson2.dash.missing | Missing | लापता | లేనివి
+lesson2.dash.queue | Review queue (SLA {hours} h) | समीक्षा कतार (सीमा {hours} घंटे) | సమీక్ష క్యూ (SLA {hours} గం)
+lesson2.dash.waiting | Waiting | प्रतीक्षा | ఎదురుచూపు
+lesson2.dash.hours | {n} h | {n} घंटे | {n} గం
+lesson2.dash.coverageBySubject | Coverage by subject | विषयवार प्रगति | సబ్జెక్టు వారీగా పురోగతి
+lesson2.dash.coverageByTeacher | Coverage by teacher | शिक्षकवार प्रगति | ఉపాధ్యాయుల వారీగా పురోగతి
+lesson2.dash.behind | Behind | पीछे | వెనుక
+lesson2.dash.atRisk | At risk | जोखिम में | ప్రమాదంలో
+lesson2.dash.classes | Classes most behind | सबसे पिछड़ी कक्षाएँ | అత్యంత వెనుకబడిన తరగతులు
+lesson2.dash.signals | Reflection signals (last 14 days; weak below {pct}%) | चिंतन संकेत (पिछले 14 दिन; {pct}% से कम कमज़ोर) | ప్రతిబింబ సంకేతాలు (గత 14 రోజులు; {pct}% కంటే తక్కువ బలహీనం)
+lesson2.dash.lessons | Lessons | पाठ | పాఠాలు
+lesson2.dash.avgCorrect | Exit tickets correct | निकास प्रश्न सही | ఎగ్జిట్ టికెట్ సరైనవి
+lesson2.dash.ranOver | Ran over | समय से अधिक | సమయం మించింది
+lesson2.dash.reteach | Reteach notes | पुनः शिक्षण नोट | పునర్బోధన గమనికలు
+# Policy
+lesson2.policy.title | Planning policy | योजना नीति | ప్రణాళిక విధానం
+lesson2.policy.subtitle | Pacing thresholds, review SLA, quality and reflection settings for the school | विद्यालय के लिए गति सीमा, समीक्षा समय-सीमा, गुणवत्ता और चिंतन सेटिंग | పాఠశాలకు వేగ పరిమితులు, సమీక్ష SLA, నాణ్యత, ప్రతిబింబ సెట్టింగ్‌లు
+lesson2.policy.at_risk_days | At risk after (teaching days behind) | जोखिम में (शिक्षण दिन पीछे होने पर) | ప్రమాదంలో (వెనుకబడిన బోధనా రోజులు)
+lesson2.policy.critical_days | Critical after (teaching days behind) | गंभीर (शिक्षण दिन पीछे होने पर) | తీవ్రం (వెనుకబడిన బోధనా రోజులు)
+lesson2.policy.exam_buffer_days | Revision days before each exam | हर परीक्षा से पहले दोहराई के दिन | ప్రతి పరీక్షకు ముందు పునశ్చరణ రోజులు
+lesson2.policy.event_periods_lost | Periods an event day takes | कार्यक्रम दिवस में जाने वाले पीरियड | కార్యక్రమ రోజున పోయే పీరియడ్‌లు
+lesson2.policy.review_sla_hours | Review SLA (hours) | समीक्षा समय-सीमा (घंटे) | సమీక్ష SLA (గంటలు)
+lesson2.policy.bloom_higher_min | Minimum higher-order share (%) | न्यूनतम उच्च स्तरीय हिस्सा (%) | కనీస ఉన్నత స్థాయి వాటా (%)
+lesson2.policy.reflection_low_pct | Exit ticket weak below (%) | निकास प्रश्न कमज़ोर (% से कम) | ఎగ్జిట్ టికెట్ బలహీనం (% కంటే తక్కువ)
+lesson2.policy.weight | Weight: {name} | भार: {name} | బరువు: {name}
+lesson2.policy.prompts | Extra reflection prompts for teachers | शिक्षकों के लिए अतिरिक्त चिंतन प्रश्न | ఉపాధ్యాయులకు అదనపు ప్రతిబింబ ప్రశ్నలు
+lesson2.policy.alertRoles | Slip alerts go to (role keys) | पिछड़ने की सूचना इन्हें (भूमिका कुंजी) | వెనుకబడిన హెచ్చరికలు వీరికి (పాత్ర కీలు)
+lesson2.policy.alertRolesHint | For example: hod, academic_coordinator | उदाहरण: hod, academic_coordinator | ఉదాహరణ: hod, academic_coordinator
+lesson2.policy.designerHint | You can also change this in plain words in the AI school designer. | आप इसे एआई विद्यालय डिज़ाइनर में सरल शब्दों में भी बदल सकते हैं। | దీన్ని AI పాఠశాల డిజైనర్‌లో సాధారణ మాటల్లో కూడా మార్చవచ్చు.
+# My Day
+lesson2.myDay.title | Lessons | पाठ | పాఠాలు
+lesson2.myDay.reflect | Reflect on today's lessons ({n}) | आज के पाठों पर चिंतन ({n}) | నేటి పాఠాలపై ప్రతిబింబం ({n})
+lesson2.myDay.covers | My cover periods | मेरे कवर पीरियड | నా కవర్ పీరియడ్‌లు
+lesson2.myDay.pacing | Pacing of my classes | मेरी कक्षाओं की गति | నా తరగతుల వేగం
+# Notifications
+notif.lesson2.slip | Behind the pacing guide: {subject} {section} is {days} teaching days behind | गति गाइड से पीछे: {subject} {section} {days} शिक्षण दिन पीछे | వేగం గైడ్ కంటే వెనుక: {subject} {section} {days} బోధనా రోజులు వెనుక
+notif.lesson2.slipExam | {subject} {section}: {days} teaching days behind; at this pace "{chapter}" finishes after {exam} | {subject} {section}: {days} शिक्षण दिन पीछे; इस गति से "{chapter}" {exam} के बाद पूरा होगा | {subject} {section}: {days} బోధనా రోజులు వెనుక; ఈ వేగంతో "{chapter}" {exam} తర్వాత పూర్తవుతుంది
+notif.lesson2.comment | {who} commented on "{section}" of a lesson plan | {who} ने पाठ योजना के "{section}" पर टिप्पणी की | {who} పాఠ ప్రణాళికలోని "{section}"పై వ్యాఖ్యానించారు
+notif.lesson2.sla | A lesson plan by {who} has waited {hours} hours for your review | {who} की पाठ योजना {hours} घंटे से आपकी समीक्षा की प्रतीक्षा में है | {who} పాఠ ప్రణాళిక {hours} గంటలుగా మీ సమీక్ష కోసం ఎదురుచూస్తోంది
+notif.lesson2.slaLate | Review overdue: a lesson plan by {who} has waited {hours} hours | समीक्षा में देर: {who} की पाठ योजना {hours} घंटे से प्रतीक्षा में | సమీక్ష ఆలస్యం: {who} పాఠ ప్రణాళిక {hours} గంటలుగా ఎదురుచూస్తోంది
+notif.lesson2.coverDelivered | {who} delivered your lesson in {section} (P{period}, {date}) | {who} ने {section} में आपका पाठ पढ़ाया (पी{period}, {date}) | {who} {section}లో మీ పాఠం బోధించారు (పి{period}, {date})
+notif.lesson2.coverNotDelivered | {who} could not deliver your lesson in {section} (P{period}, {date}) | {who} {section} में आपका पाठ नहीं पढ़ा सके (पी{period}, {date}) | {who} {section}లో మీ పాఠం బోధించలేకపోయారు (పి{period}, {date})
+# Plan content fields shown by the generic plan view
+planField.groups | Groups | समूह | సమూహాలు
+planField.eal | Learners of the language | भाषा सीखने वाले | భాష నేర్చుకునేవారు
+planField.sen | Special needs | विशेष आवश्यकता | ప్రత్యేక అవసరాలు
+planField.command_words | Command words | निर्देश शब्द | ఆదేశ పదాలు
+planField.learning_objective_codes | Learning objective codes | अधिगम उद्देश्य कोड | అభ్యసన లక్ష్య కోడ్‌లు
+planField.bilingual | Bilingual teacher notes | द्विभाषी शिक्षक नोट्स | ద్విభాషా ఉపాధ్యాయ గమనికలు
+planField.warm_up | Warm-up | वार्म-अप | వార్మ్-అప్
+planField.kind | Kind | प्रकार | రకం
+planField.because | Because | कारण | కారణం
+planField.activity | Activity | गतिविधि | కార్యకలాపం
+planField.language | Language | भाषा | భాష
+planField.size | Size | संख्या | సంఖ్య
+planField.key | Group | समूह | సమూహం
+planField.cover | Cover plan | कवर योजना | కవర్ ప్రణాళిక
+planField.cover_lesson | Cover lesson | कवर पाठ | కవర్ పాఠం
+planField.do | Do | करें | చేయండి
+planField.if_time | If there is time | समय बचे तो | సమయం ఉంటే
+# Designer block (os.planning_policy)
+designer.block.os.planning_policy.title | Lesson planning policy | पाठ योजना नीति | పాఠ ప్రణాళిక విధానం
+designer.preview.planningPolicy.pacing | Classes are at risk at {risk} and critical at {critical} teaching days behind; {buffer} revision day(s) before each exam | {risk} शिक्षण दिन पीछे होने पर जोखिम, {critical} पर गंभीर; हर परीक्षा से पहले {buffer} दोहराई दिन | {risk} బోధనా రోజులు వెనుకబడితే ప్రమాదం, {critical} వద్ద తీవ్రం; ప్రతి పరీక్షకు ముందు {buffer} పునశ్చరణ రోజులు
+designer.preview.planningPolicy.review | Reviews within {hours} hours; at least {bloom}% higher-order thinking; reteach when exit tickets fall below {low}% | {hours} घंटे में समीक्षा; कम से कम {bloom}% उच्च स्तरीय चिंतन; निकास प्रश्न {low}% से कम पर पुनः शिक्षण | {hours} గంటల్లో సమీక్ష; కనీసం {bloom}% ఉన్నత స్థాయి ఆలోచన; ఎగ్జిట్ టికెట్లు {low}% కంటే తక్కువైతే పునర్బోధన
+designer.preview.planningPolicy.prompts | Teachers also answer after class: {prompts} | शिक्षक कक्षा के बाद यह भी बताएँगे: {prompts} | ఉపాధ్యాయులు తరగతి తర్వాత ఇవి కూడా చెబుతారు: {prompts}
+# Errors
+error.not_your_class | This is not one of your classes. | यह आपकी कक्षा नहीं है। | ఇది మీ తరగతి కాదు.
+error.not_your_cover | This cover period is not yours. | यह कवर पीरियड आपका नहीं है। | ఈ కవర్ పీరియడ్ మీది కాదు.
+error.no_curriculum_map | No curriculum map found for this class and subject. | इस कक्षा और विषय का पाठ्यक्रम मानचित्र नहीं मिला। | ఈ తరగతి, సబ్జెక్టుకు పాఠ్యప్రణాళిక మ్యాప్ దొరకలేదు.
+error.no_pacing_guide | No pacing guide for this class yet. | इस कक्षा की गति गाइड अभी नहीं है। | ఈ తరగతికి ఇంకా వేగం గైడ్ లేదు.
+error.cannot_rate_own_plan | You cannot rate your own plan. | आप अपनी योजना को रेटिंग नहीं दे सकते। | మీ సొంత ప్రణాళికకు రేటింగ్ ఇవ్వలేరు.
+error.not_in_bank | This plan is not in the plan bank. | यह योजना योजना बैंक में नहीं है। | ఈ ప్రణాళిక ప్రణాళిక బ్యాంక్‌లో లేదు.
+error.counts_exceed_size | The counts add up to more than the class size. | संख्याएँ कक्षा के आकार से अधिक हैं। | సంఖ్యలు తరగతి పరిమాణం కంటే ఎక్కువ.
+error.not_a_daily_plan | Materials are made from daily plans. | सामग्री दैनिक योजनाओं से बनती है। | సామగ్రి రోజువారీ ప్రణాళికల నుండి తయారవుతుంది.

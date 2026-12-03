@@ -26,6 +26,7 @@ import * as designer from '../designer';
 import { tick } from '../scheduler';
 import { readLocalFile, verifyLocalSignature, writeLocalFile } from '../adapters/channels';
 import { plansDocx, tableXlsx } from '../exports';
+import { registerPlanningSpecialty } from '../services/planning2/routes';
 
 export interface ApiRequest {
   method: string;
@@ -301,6 +302,8 @@ r('GET', '/class-log', ({ ctx, q }) => plan.sectionLog(ctx, q.section_id!, range
 r('GET', '/class-log/homework-load', ({ ctx, q }) => plan.homeworkLoadView(ctx, q.from ?? new Date().toISOString().slice(0, 10), q.to ?? S.addDays(new Date().toISOString().slice(0, 10), 7)));
 r('GET', '/class-log/notebooks', ({ ctx, q }) => plan.notebookChecks(ctx, q.section_id));
 r('POST', '/class-log/notebooks', ({ ctx, b }) => plan.addNotebookCheck(ctx, b), S.notebookCheckSchema);
+// lesson planning specialty: pacing, reflections, materials, review, bank, substitute-ready (docs/lesson-planning-specialty.md)
+registerPlanningSpecialty(r);
 
 // ---------------------------------------------------------------- exams, papers, observation
 r('GET', '/exams', ({ ctx }) => exams.listExams(ctx));

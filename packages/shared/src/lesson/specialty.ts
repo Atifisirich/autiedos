@@ -19,8 +19,8 @@ export const planningPolicySchema = z.object({
   exam_buffer_days: z.number().int().min(0).max(15).default(2),
   /** Periods an event day takes from each subject (0 = events do not change pacing). */
   event_periods_lost: z.number().int().min(0).max(10).default(1),
-  /** Calendar layers that count as events eating periods. */
-  event_layers: z.array(z.enum(['event', 'ptm', 'training', 'meeting', 'other'])).default(['event', 'ptm']),
+  /** Calendar layers that count as events eating periods (an event titled "half day" / "short day" halves the day instead). */
+  event_layers: z.array(z.enum(['event', 'ptm', 'activity', 'training', 'staff_meeting'])).default(['event', 'activity']),
   /** Hours a reviewer has before an SLA reminder (and again at twice the time, to the next level). */
   review_sla_hours: z.number().int().min(1).max(336).default(24),
   /** Minimum share of higher-order (analyse / evaluate / create) items in a plan, percent. */

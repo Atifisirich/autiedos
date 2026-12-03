@@ -20,6 +20,7 @@ import { checklistSweep, circularSweep, complianceSweep, dutySweep } from './ser
 import { coverageAlertSweep, missingLogSweep, planDeadlineSweep, embedDocument } from './services/planning';
 import { sendDigest, reportScheduleSweep, weeklyInsight } from './services/reports';
 import { ensureAllowance } from './services/ai';
+import './services/planning2/routes'; // registers the pacing_refresh and plan_review_sla jobs
 
 /** Runs fn as the org's OS system actor. */
 const svc = <T>(orgId: string, fn: (c: Tx) => Promise<T>) => asSystem(orgId, fn);
@@ -160,6 +161,7 @@ export async function tick(at: Date = now()): Promise<{ enqueued: number; ran: A
           }
           if (on('lesson_planner')) await e('plan_deadlines', `pd:${b.id}:${local.date}`, { date: local.date }, b.id);
           if (on('syllabus_coverage')) await e('coverage_alerts', `cov:${b.id}:${local.date}`, { date: local.date }, b.id);
+          if (on('lesson_planner')) await e('pacing_refresh', `pace:${b.id}:${local.date}`, { date: local.date }, b.id);
         }
         if (after('06:00') && on('tasks')) {
           let prev = addDays(local.date, -1);
@@ -168,6 +170,7 @@ export async function tick(at: Date = now()): Promise<{ enqueued: number; ran: A
         }
         if (!working) continue;
         if (on('checklists')) await e('checklists', `chk:${b.id}:${bucket(15)}`, {}, b.id);
+        if (on('lesson_planner') && after('09:00')) await e('plan_review_sla', `sla:${b.id}:${local.date}`, { date: local.date }, b.id);
         if (on('duty_roster')) await e('duties', `duty:${b.id}:${bucket(5)}`, {}, b.id);
         if (on('staff_attendance') && on('substitution')) await e('absence', `abs:${b.id}:${bucket(15)}`, {}, b.id);
         if (on('student_attendance')) await e('unmarked_attendance', `unm:${b.id}:${bucket(15)}`, {}, b.id);
