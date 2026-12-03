@@ -100,6 +100,9 @@ cd apps/web && npx tsx e2e/crm-seed.mts                      # Greenfield Demo S
 BASE_URL=http://localhost:3217 node e2e/crm-e2e.mjs                                   # quick add, duplicates, 360, tasks, visits, stages, public form, walk-in, admin, import, reports, API key
 BASE_URL=http://localhost:3217 DATABASE_URL=… node e2e/crm-e2e-admissions.mjs         # application to confirmed admission (core student), parent pages, payments, inbox, campaign, Kanban, rollover, masking
 BASE_URL=http://localhost:3217 node e2e/crm-shots.mjs                                 # every screen at 1280 and 390 px: screenshots in OUT_DIR (/tmp/crm-shots), name, landmark and overflow checks
+WIDTH=390 BASE_URL=… node e2e/crm-e2e.mjs                                             # any journey script at phone width (WIDTH, default 1280)
+BASE_URL=http://localhost:3217 node e2e/crm-e2e-phone.mjs                              # phone-only journeys: menu, sibling, Move to, check-in, accounts verify, payment amount
+BASE_URL=http://localhost:3217 node e2e/crm-qa.mjs                                     # audit every screen and role at 390 and 1280: 4xx/5xx, overlap, clipping, contrast, 44 px tap targets (docs/qa-crm.md)
 pnpm test:crm                                                                          # real Postgres: 117 server tests including api-staff and api-admin
 ```
 
