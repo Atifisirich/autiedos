@@ -1,7 +1,7 @@
 'use client';
 import Link from 'next/link';
 import { useState } from 'react';
-import { act, formObj } from '@/lib/crm/api';
+import { act, flash, formObj } from '@/lib/crm/api';
 import type { StageOpt } from './forms';
 import { TASK_OPTIONS } from './forms';
 
@@ -19,6 +19,7 @@ export function ActionBar(p: ActionBarProps) {
   const [tpl, setTpl] = useState('');
   const [channel, setChannel] = useState('whatsapp');
   const [busy, setBusy] = useState(false);
+  const [fee, setFee] = useState(p.fees.registration);
   const target = p.stages.find((s) => s.id === stageId);
   const close = () => setPanel('');
   const base = `/leads/${p.enquiryId}`;
@@ -235,7 +236,7 @@ export function ActionBar(p: ActionBarProps) {
                   setErr('');
                   close();
                   p.onDone();
-                } else if (r) setErr(r.missing?.includes('visit') ? 'This stage needs a booked visit. Use Book visit and the stage moves by itself.' : r.missing ? 'Choose a closure reason.' : (r.error ?? 'Could not move.'));
+                } else if (r) setErr(stageProblem(r));
               }}
               className="flex flex-wrap items-end gap-3"
             >
@@ -298,7 +299,10 @@ export function ActionBar(p: ActionBarProps) {
                       className="btn mt-2 block"
                       onClick={async () => {
                         const t = p.templates.find((x) => x.name === 'Application link' && x.channel === 'whatsapp');
-                        if (!t) return;
+                        if (!t) {
+                          flash('There is no approved WhatsApp template named "Application link". Add or approve it in Admin console, Templates.', 'error');
+                          return;
+                        }
                         if (await act(`${base}/message`, { templateId: t.id })) {
                           close();
                           p.onDone();
@@ -315,14 +319,14 @@ export function ActionBar(p: ActionBarProps) {
                   <p className="col-span-2 font-medium">Payment</p>
                   <label>
                     <span className="label">For</span>
-                    <select name="purpose" className="input">
+                    <select name="purpose" className="input" onChange={(e) => setFee(e.target.value === 'Admission fee' ? p.fees.admission : p.fees.registration)}>
                       <option>Registration fee</option>
                       <option>Admission fee</option>
                     </select>
                   </label>
                   <label>
                     <span className="label">Amount (₹)</span>
-                    <input name="amount" type="number" min={1} required defaultValue={p.fees.registration} className="input" />
+                    <input name="amount" type="number" min={1} required value={fee || ''} onChange={(e) => setFee(Number(e.target.value))} className="input" />
                   </label>
                   <label>
                     <span className="label">How</span>
@@ -373,4 +377,13 @@ export function ActionBar(p: ActionBarProps) {
       )}
     </div>
   );
+}
+
+/** What a refused stage move still needs, in words (the server names the missing pieces). */
+export function stageProblem(r: { missing?: string[]; error?: string }) {
+  const m = r.missing ?? [];
+  if (m.includes('visit')) return 'This stage needs a booked visit. Use Book visit and the stage moves by itself.';
+  if (m.includes('expected_decision')) return 'This stage needs an expected decision date. Set it in the details below first.';
+  if (m.includes('closure_reason')) return 'Choose a closure reason.';
+  return r.error ?? (m.length ? `This stage needs: ${m.join(', ').replace(/_/g, ' ')}.` : 'Could not move.');
 }

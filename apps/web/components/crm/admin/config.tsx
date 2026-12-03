@@ -5,6 +5,8 @@ import { useState } from 'react';
 import { act, formObj, post } from '@/lib/crm/api';
 import { fmtDateTime, inr } from '@/lib/crm/fmt';
 import { Badge, Empty, Field } from '../ui';
+
+const chan = (c: string) => ({ whatsapp: 'WhatsApp', sms: 'SMS', email: 'email' } as Record<string, string>)[c] ?? c;
 import { AForm, CardSection, multi, useAdmin, type Row } from './common';
 
 // ---------------------------------------------------------------- sources
@@ -101,7 +103,7 @@ export function Routing() {
         </select>
       </label>
       <label>
-        <span className="label">To (hold Ctrl to pick several)</span>
+        <span className="label">To (pick one or more; Ctrl or Cmd on a computer)</span>
         <select name="userIds" multiple defaultValue={r?.user_ids ?? []} className="input h-20">
           {d!.users.map((u: Row) => (
             <option key={u.id} value={u.id}>
@@ -395,7 +397,7 @@ export function Forms() {
 function describe(s: Row): string {
   const t = (m: number) => (m >= 1440 ? `${Math.round(m / 1440)} day(s)` : m >= 60 ? `${Math.round(m / 60)} hour(s)` : `${m} min`);
   switch (s.type) {
-    case 'send': return `Send “${s.template}” on ${s.channel}${s.fallback?.length ? `, falling back to ${s.fallback.join(' then ')}` : ''}`;
+    case 'send': return `Send “${s.template}” on ${chan(s.channel)}${s.fallback?.length ? `, falling back to ${s.fallback.map(chan).join(' then ')}` : ''}`;
     case 'task': return `Create task “${s.title}” for the owner, due in ${t(s.dueMins)}`;
     case 'wait': return `Wait ${t(s.mins)} (stops if the parent replies or the stage changes)`;
     case 'notify': return `Notify the ${s.who === 'head' ? 'admission head' : 'owner'}: “${s.title}”`;

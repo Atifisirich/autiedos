@@ -203,7 +203,7 @@ describe('workflows', () => {
     const msgs = (await ownerQ('select count(*)::int n from crm.messages where org_id = $1', [org.orgId]))[0].n;
     const test = await sys((db) => testRun(db, wf.id, r.enquiryId));
     expect(test.status).toBe('tested');
-    expect(JSON.stringify(test.log)).toMatch(/Would send/);
+    expect(JSON.stringify(test.log)).toMatch(/Would send on WhatsApp/);
     expect((await ownerQ('select count(*)::int n from crm.messages where org_id = $1', [org.orgId]))[0].n).toBe(msgs);
   });
 });

@@ -2,7 +2,7 @@
 // Ported from autoedcrm lib/workflows.ts. Waiting steps are rows in private.jobs (kind crm.workflow_resume, product
 // crm) queued with app.enqueue_job; the job runner (jobs.ts) resumes them only for orgs that still have the CRM.
 import { type Db, type Row } from './db';
-import { publicUrl } from './util';
+import { channelName, publicUrl } from './util';
 import { addTask, assignOwner, changeStage, getEnquiry, headsFor, logActivity, notify, renderTemplate, sendMessage, stageByName } from './core';
 
 export type Step =
@@ -142,7 +142,7 @@ export async function runSteps(db: Db, run: Row, wf: Row, from: number) {
           if (!tpl) { say(i, `Skipped: no approved template named "${s.template}".`, false); continue; }
           const vars = await mergeVars(db, e);
           const body = renderTemplate(tpl.body, vars);
-          if (test) { say(i, `Would send on ${s.channel}: "${body}"`); continue; }
+          if (test) { say(i, `Would send on ${channelName(s.channel)}: "${body}"`); continue; }
           let res = await sendMessage(db, { householdId: e.household_id, enquiryId: e.id, channel: s.channel, body, template: tpl, vars });
           let used: string = s.channel;
           for (const fb of s.fallback ?? []) {

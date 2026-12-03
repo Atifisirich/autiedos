@@ -25,6 +25,9 @@ export function parseCsv(text: string): string[][] {
   return rows;
 }
 
+/** A channel key as people write it in a sentence. */
+export const channelName = (c: string) => ({ whatsapp: "WhatsApp", sms: "SMS", email: "email", call: "call" } as Record<string, string>)[c] ?? c;
+
 export const isUuid = (s: unknown): s is string => typeof s === "string" && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(s);
 
 /** Parent-facing links. In the unified web app the public pages live under /crm (decision 35); override with CRM_PUBLIC_PREFIX. */
