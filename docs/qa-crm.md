@@ -73,7 +73,7 @@ new `crm-e2e-phone.mjs` and `crm-qa.mjs`.
   Admission Head. The round-robin counsellors have a daily capacity of 25, so after a few e2e runs new enquiries fall back to the
   Group Admin (the admissions script then fails its routing check; raise `crm.counsellor_settings.daily_capacity` on a reused demo).
 * Tap targets still under 44 px at 390: Kanban/table checkboxes are 24 px (WCAG 2.2 AA minimum, not the 44 px AAA size);
-  task calendar entries (26 px, dense month grid); the score "why?" popover.
+  task calendar entries (26 px, dense month grid).
 * Wide tables (roles matrix, seats, sources, team) scroll sideways inside their card on a phone; the page itself never does.
   On the application page the decision, documents and payments come after the long answer form on a phone.
 * Routing rule "To" multi-select clips long names at 1280 (native list box, 97 px wide in its grid cell).
@@ -82,4 +82,7 @@ new `crm-e2e-phone.mjs` and `crm-qa.mjs`.
 * Campaign results show "Delivered 0" for email sends: the simulated email provider reports sent, never delivered.
 * The public form drops a submission made within 2 seconds of the page loading (bot check) without telling the parent; a fast
   autofill on a phone could hit it.
-* `crm-e2e-admissions.mjs` timed out once at 1280 while the machine was short of memory (other builds running); three reruns passed.
+* `crm-e2e-admissions.mjs` timed out on a `waitForSelector` twice at 1280 (once while the shared machine ran out of memory);
+  it could not be reproduced in five reruns. Its Kanban step also failed once when the reused demo had no Connected card left;
+  it now takes a New card then.
+* Visits "Coming up" chips are 36 px tall on a phone.
