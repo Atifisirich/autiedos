@@ -1,0 +1,36 @@
+# key | English | Hindi | Telugu
+# Timetable specialty (docs/timetable-specialty.md): quality engine, options, what-if, version diff, workload, substitution offers.
+# Hindi and Telugu are a first translation that NEEDS REVIEW BY A NATIVE SPEAKER.
+ttq.core_early.title | Core subjects early | मुख्य विषय सुबह | ముఖ్య సబ్జెక్టులు ఉదయమే
+ttq.core_early.explain | {issues} of {total} core lessons are after the morning periods. | {total} में से {issues} मुख्य पाठ सुबह के पीरियड के बाद हैं। | {total}లో {issues} ముఖ్య పాఠాలు ఉదయపు పీరియడ్ల తర్వాత ఉన్నాయి.
+ttq.core_early.unit | core lessons after the morning | सुबह के बाद मुख्य पाठ | ఉదయం తర్వాత ముఖ్య పాఠాలు
+ttq.heavy_last.title | No heavy subject last | आख़िरी पीरियड में भारी विषय नहीं | చివరి పీరియడ్‌లో భారమైన సబ్జెక్టు వద్దు
+ttq.heavy_last.explain | {issues} of {total} school days end with a heavy subject. | {total} में से {issues} स्कूल दिन भारी विषय से ख़त्म होते हैं। | {total}లో {issues} పాఠశాల రోజులు భారమైన సబ్జెక్టుతో ముగుస్తాయి.
+ttq.heavy_last.unit | days ending with a heavy subject | भारी विषय से ख़त्म होने वाले दिन | భారమైన సబ్జెక్టుతో ముగిసే రోజులు
+ttq.lab_double.title | Labs as double periods | लैब डबल पीरियड में | ల్యాబ్ డబుల్ పీరియడ్‌గా
+ttq.lab_double.explain | {issues} of {total} lab periods are single periods. | {total} में से {issues} लैब पीरियड अकेले हैं। | {total}లో {issues} ల్యాబ్ పీరియడ్లు ఒంటరిగా ఉన్నాయి.
+ttq.lab_double.unit | single lab periods | अकेले लैब पीरियड | ఒంటరి ల్యాబ్ పీరియడ్లు
+ttq.spread.title | Subjects spread over the week | विषय पूरे सप्ताह में फैले | సబ్జెక్టులు వారమంతా విస్తరించి
+ttq.spread.explain | {issues} lessons fall on a day that already has the same subject ({total} days possible). | {issues} पाठ ऐसे दिन पड़ते हैं जिसमें वही विषय पहले से है ({total} दिन संभव)। | {issues} పాఠాలు అదే సబ్జెక్టు ఉన్న రోజునే పడుతున్నాయి ({total} రోజులు సాధ్యం).
+ttq.spread.unit | repeats of a subject on one day | एक दिन में विषय की पुनरावृत्ति | ఒకే రోజున సబ్జెక్టు పునరావృతం
+ttq.teacher_gaps.title | Few idle gaps for teachers | शिक्षकों के लिए कम खाली अंतराल | ఉపాధ్యాయులకు తక్కువ ఖాళీ విరామాలు
+ttq.teacher_gaps.explain | Teachers have {issues} idle periods between lessons ({total} periods taught). | शिक्षकों के पाठों के बीच {issues} खाली पीरियड हैं ({total} पीरियड पढ़ाए)। | ఉపాధ్యాయులకు పాఠాల మధ్య {issues} ఖాళీ పీరియడ్లు ఉన్నాయి ({total} పీరియడ్లు బోధించారు).
+ttq.teacher_gaps.unit | idle periods between lessons | पाठों के बीच खाली पीरियड | పాఠాల మధ్య ఖాళీ పీరియడ్లు
+ttq.pe_after_lunch.title | PE not right after lunch | खाने के तुरंत बाद खेल नहीं | భోజనం తర్వాత వెంటనే పీఈ వద్దు
+ttq.pe_after_lunch.explain | {issues} of {total} PE / activity periods come right after lunch. | {total} में से {issues} खेल / गतिविधि पीरियड खाने के तुरंत बाद हैं। | {total}లో {issues} పీఈ / కార్యకలాప పీరియడ్లు భోజనం తర్వాత వెంటనే ఉన్నాయి.
+ttq.pe_after_lunch.unit | PE periods right after lunch | खाने के बाद खेल पीरियड | భోజనం తర్వాత పీఈ పీరియడ్లు
+ttq.consecutive.title | Teachers not overloaded in a row | लगातार अधिक पीरियड नहीं | వరుసగా ఎక్కువ పీరియడ్లు వద్దు
+ttq.consecutive.explain | On {issues} of {total} teacher-days someone teaches more periods in a row than the limit. | {total} में से {issues} शिक्षक-दिनों में कोई सीमा से अधिक लगातार पढ़ाता है। | {total}లో {issues} ఉపాధ్యాయ-రోజుల్లో ఎవరో పరిమితికి మించి వరుసగా బోధిస్తున్నారు.
+ttq.consecutive.unit | days over the in-a-row limit | लगातार सीमा से अधिक दिन | వరుస పరిమితి దాటిన రోజులు
+ttq.continuity.title | Same teacher for a class | कक्षा के लिए वही शिक्षक | తరగతికి అదే ఉపాధ్యాయుడు
+ttq.continuity.explain | {issues} of {total} lessons are not taught by the class's usual teacher of that subject. | {total} में से {issues} पाठ उस विषय के सामान्य शिक्षक नहीं पढ़ाते। | {total}లో {issues} పాఠాలను ఆ సబ్జెక్టు సాధారణ ఉపాధ్యాయుడు బోధించడం లేదు.
+ttq.continuity.unit | lessons with another teacher | दूसरे शिक्षक के पाठ | వేరే ఉపాధ్యాయుడి పాఠాలు
+ttq.travel.title | Little travel between branches | शाखाओं के बीच कम आना-जाना | శాఖల మధ్య తక్కువ ప్రయాణం
+ttq.travel.explain | Shared teachers travel between branches on {issues} of {total} days. | साझा शिक्षक {total} में से {issues} दिनों शाखाओं के बीच जाते हैं। | పంచుకున్న ఉపాధ్యాయులు {total}లో {issues} రోజులు శాఖల మధ్య ప్రయాణిస్తారు.
+ttq.travel.unit | travel days | आने-जाने के दिन | ప్రయాణ రోజులు
+ttq.balanced_days.title | Balanced teacher days | शिक्षकों के संतुलित दिन | ఉపాధ్యాయులకు సమతుల్య రోజులు
+ttq.balanced_days.explain | {issues} of {total} teachers have a much heavier day than another. | {total} में से {issues} शिक्षकों का एक दिन दूसरे से बहुत भारी है। | {total}లో {issues} ఉపాధ్యాయులకు ఒక రోజు మరో రోజు కంటే చాలా భారంగా ఉంది.
+ttq.balanced_days.unit | teachers with uneven days | असमान दिनों वाले शिक्षक | అసమాన రోజులున్న ఉపాధ్యాయులు
+ttq.class_teacher_first.title | Class teacher takes period 1 | पहला पीरियड कक्षा शिक्षक का | మొదటి పీరియడ్ తరగతి ఉపాధ్యాయుడిది
+ttq.class_teacher_first.explain | On {issues} of {total} class-days the class teacher does not take period 1. | {total} में से {issues} कक्षा-दिनों में पहला पीरियड कक्षा शिक्षक नहीं लेते। | {total}లో {issues} తరగతి-రోజుల్లో మొదటి పీరియడ్ తరగతి ఉపాధ్యాయుడు తీసుకోవడం లేదు.
+ttq.class_teacher_first.unit | days without the class teacher first | पहले पीरियड में कक्षा शिक्षक बिना दिन | మొదట తరగతి ఉపాధ్యాయుడు లేని రోజులు
