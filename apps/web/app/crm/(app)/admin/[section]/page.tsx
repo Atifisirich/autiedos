@@ -27,12 +27,19 @@ function Inner() {
   };
   return (
     <div className="grid gap-5 lg:grid-cols-[13rem_1fr]">
-      <nav aria-label="Admin sections" className="space-y-0.5">
-        <Link href="/crm/admin" className="muted mb-2 block text-xs hover:underline">
+      {/* Phones: one scrolling row above the page (the section's own heading stays on the first screen); desktop: a side list. */}
+      <nav aria-label="Admin sections" className="-mx-3 flex gap-1 overflow-x-auto border-b border-slate-200 px-3 pb-2 lg:mx-0 lg:block lg:space-y-0.5 lg:overflow-visible lg:border-0 lg:px-0 lg:pb-0">
+        <Link href="/crm/admin" className="muted tap flex shrink-0 items-center whitespace-nowrap rounded-md px-2.5 text-xs hover:underline lg:mb-2 lg:!min-h-0 lg:px-0">
           ← Admin console
         </Link>
         {shell.adminCatalogue.map((s) => (
-          <Link key={s.key} href={`/crm/admin/${s.key}`} aria-current={s.key === section ? 'page' : undefined} className={`block rounded-md px-2.5 py-1.5 ${s.key === section ? 'bg-teal-50 font-semibold text-teal-900' : 'text-slate-700 hover:bg-slate-100'}`}>
+          <Link
+            key={s.key}
+            href={`/crm/admin/${s.key}`}
+            aria-current={s.key === section ? 'page' : undefined}
+            ref={s.key === section ? (el) => el?.scrollIntoView({ block: 'nearest', inline: 'center' }) : undefined}
+            className={`flex min-h-[44px] shrink-0 items-center whitespace-nowrap rounded-md px-2.5 py-1.5 lg:min-h-0 lg:whitespace-normal ${s.key === section ? 'bg-teal-50 font-semibold text-teal-900' : 'text-slate-700 hover:bg-slate-100'}`}
+          >
             {s.label}
           </Link>
         ))}

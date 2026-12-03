@@ -97,7 +97,7 @@ export default function Home() {
           <section className="card" aria-label="New leads awaiting first response">
             <div className="card-h">
               <h2>New leads awaiting first response</h2>
-              <Link href="/crm/leads?chip=untouched" className="link text-xs">
+              <Link href="/crm/leads?chip=untouched" className="link tap text-xs">
                 See all
               </Link>
             </div>
@@ -130,7 +130,7 @@ export default function Home() {
           <section className="card" aria-label="Visits today">
             <div className="card-h">
               <h2>Visits today</h2>
-              <Link href="/crm/visits" className="link text-xs">
+              <Link href="/crm/visits" className="link tap text-xs">
                 Visit calendar
               </Link>
             </div>
@@ -156,7 +156,7 @@ export default function Home() {
           <section className="card" aria-label="Unread parent replies">
             <div className="card-h">
               <h2>Unread parent replies</h2>
-              <Link href="/crm/inbox" className="link text-xs">
+              <Link href="/crm/inbox" className="link tap text-xs">
                 Team inbox
               </Link>
             </div>

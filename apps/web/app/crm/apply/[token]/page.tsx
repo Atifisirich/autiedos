@@ -121,7 +121,7 @@ function Doc({ d, token, onDone }: { d: Page['documents'][number]; token: string
             if (file && (await act(`/apply/${token}/document`, { docId: d.id, fileName: file }, { quiet: true }))) onDone();
           }}
         >
-          <input type="file" required accept="image/*,.pdf" capture="environment" aria-label={`File for ${d.type}`} onChange={(e) => setFile(e.target.files?.[0]?.name ?? '')} className="w-full text-sm" />
+          <input type="file" required accept="image/*,.pdf" aria-label={`File for ${d.type}`} onChange={(e) => setFile(e.target.files?.[0]?.name ?? '')} className="w-full text-sm" />
           <button className="btn btn-sm">Send</button>
         </form>
       )}
