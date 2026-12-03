@@ -138,9 +138,10 @@ describe('gemini through the generation pipeline', () => {
     const r = await asOwner((c) => one<{ org_id: string; id: string }>(c, `select b.org_id, b.id from core.branches b join core.organizations o on o.id = b.org_id where o.slug = 'demo' and b.code = 'GACH'`));
     org = r.org_id;
     branch = r.id;
-    // The seeded ai_models row holds named placeholders until real IDs are set (migration 20261124100000).
+    // The seeded ai_models row holds real Gemini ids since migration 20261128000001 (decision 60); never a placeholder.
     const s = await asOwner((c) => one<{ value: AiModels }>(c, `select value from core.platform_settings where org_id is null and key = 'ai_models'`));
-    expect(s.value.strong).toMatch(/PLACEHOLDER/);
+    expect(s.value.strong).toMatch(/^gemini-/);
+    expect(s.value.strong).not.toMatch(/PLACEHOLDER/);
     original = s.value;
     await asOwner((c) => c.query(`update core.platform_settings set value = $1 where org_id is null and key = 'ai_models'`, [JSON.stringify(MODELS)]));
   });
