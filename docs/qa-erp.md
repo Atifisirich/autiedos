@@ -91,8 +91,16 @@ for them (`packages/server/test-platform` is outside this pass); the journeys ab
 
 ## Check results
 
-See the final report of this pass for `pnpm lint`, `pnpm typecheck`, `pnpm test:platform`, `pnpm --filter @autoed/web build`,
-`erp-smoke.mjs` and `portal-all.mjs`.
+* `pnpm lint`: i18n OK (1392 keys, 2834 entries x 3 languages).
+* `pnpm typecheck`: all six packages Done, no errors.
+* `POSTGREST_PORT=4411 pnpm test:platform` (database `qaerp_t`): 20 files, 309 passed, 1 skipped.
+* `pnpm --filter @autoed/web build`: succeeds (three pre-existing lint warnings: roll.tsx unused disable, layout font, files.tsx img).
+* `erp-smoke.mjs` (database `qaerp_s`, `next dev`): 310 page loads, admit / attendance / fee / payroll flows passed.
+* `portal-all.mjs` (database `qaerp_p`, ports 44xx via the new variables, fresh production build): all portal e2e scripts passed.
+* QA journeys: fees 7/7, cheque 3/3, staff leave/check-in/register 4/4, other staff journeys 13/16 on the last run (the 3 misses are
+  re-runs blocked by state the first run created: marks locked after publish, nothing left to pay; all passed on their first run),
+  designer 5/5, automations 1/1, portal flows 6/8 on the last run (fees paid off; the pickup DB check read an older request, the pass
+  itself was handed over), IDOR 3/3.
 
 ## Remaining (not fixed)
 
