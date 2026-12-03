@@ -26,7 +26,10 @@ export default async function RollPage({ params, searchParams }: { params: Promi
   const prev = new Map(((att ?? []) as { student_id: string; status: string }[]).filter((a) => inSection.has(a.student_id)).map((a) => [a.student_id, a.status]));
   const allergy = new Map(((sens ?? []) as { student_id: string; allergies: string }[]).map((s) => [s.student_id, s.allergies]));
   const stat = (s?: string) => (s === 'absent' ? 'A' : s === 'late' ? 'L' : s === 'on_leave' ? 'LV' : 'P') as 'P' | 'A' | 'L' | 'LV';
-  const students = list.map((s) => ({ id: s.id, name: fullNameOf(s), roll_no: s.roll_no, status: stat(prev.get(s.id)), alert: allergy.get(s.id) ? `Allergy: ${allergy.get(s.id)}` : null }));
+  // Approved leave from the parent app: shown as on leave unless the day was already marked.
+  const { data: lv } = list.length ? await core(ctx.sb).from('student_leave_requests').select('student_id').eq('status', 'approved').lte('start_date', date).gte('end_date', date).in('student_id', list.map((s) => s.id)).is('deleted_at', null) : { data: [] };
+  const onLeave = new Set(((lv ?? []) as { student_id: string }[]).map((l) => l.student_id));
+  const students = list.map((s) => ({ id: s.id, name: fullNameOf(s), roll_no: s.roll_no, status: prev.has(s.id) ? stat(prev.get(s.id)) : onLeave.has(s.id) ? ('LV' as const) : stat(undefined), alert: allergy.get(s.id) ? `Allergy: ${allergy.get(s.id)}` : null }));
   return (
     <Page title={`Roll call · ${sec.name}`} sub={<>{fdate(date)} · {session === 'day' ? 'Daily' : session} · <Link className="link" href="/erp/attendance">Back to board</Link></>}
       actions={<form className="flex gap-2"><input type="date" name="date" defaultValue={date} max={today()} className="input !w-auto" aria-label="Date" /><select name="session" defaultValue={session} className="input !w-auto" aria-label="Session">{SESSIONS.map((s) => <option key={s} value={s}>{s === 'day' ? 'Daily' : s}</option>)}</select><button className="btn-ghost">Go</button></form>}>

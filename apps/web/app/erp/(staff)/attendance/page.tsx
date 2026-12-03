@@ -6,6 +6,7 @@ import { lookup } from '@/lib/erp/lookup';
 import { Page, Card, Empty, Badge, Stat } from '@/components/erp/ui';
 import { today, fdate, ftime, pct } from '@/lib/erp/fmt';
 import { workingDay } from '@/lib/erp/calendar';
+import { decideStudentLeave } from './actions';
 
 export const metadata = { title: 'Attendance' };
 /** Live "not marked" board for coordinators; teachers see their own sections first (ATT-06). */
@@ -37,6 +38,13 @@ export default async function Board({ searchParams }: { searchParams: Promise<{ 
   const sum = (k: 'present' | 'absent' | 'late') => subRows.reduce((t, s) => t + (tally.get(s.id)?.[k] ?? 0), 0);
   const tp = sum('present') + sum('late'), ta = sum('absent');
   const canMark = ctx.can('attendance', 'write');
+  // Leave requests that parents sent from the app (core.student_leave_requests): pending ones, and approved ones that are still ahead.
+  const { data: lv } = await core(ctx.sb).from('student_leave_requests').select('id, student_id, start_date, end_date, half_day, reason, status').or(`status.eq.pending,and(status.eq.approved,end_date.gte.${today()})`).is('deleted_at', null).order('start_date').limit(200);
+  const LV = (lv ?? []) as { id: string; student_id: string; start_date: string; end_date: string; half_day: string; reason: string | null; status: string }[];
+  const { data: lvs } = LV.length ? await core(ctx.sb).from('students').select('id, first_name, last_name, section_id').in('id', LV.map((l) => l.student_id)) : { data: [] };
+  const LS = new Map(((lvs ?? []) as { id: string; first_name: string; last_name: string | null; section_id: string | null }[]).map((x) => [x.id, x]));
+  const secName = new Map(sections.map((x) => [x.id, x]));
+  const canDecide = (sid: string) => { const sec = secName.get(LS.get(sid)?.section_id ?? ''); return ctx.can('leave', 'write') || (!!mine && sec?.class_teacher_id === mine); };
   return (
     <Page title="Attendance" sub={`${fdate(date)}${wd.working ? '' : ` · ${wd.reason}`}`} actions={<>
       <form className="flex gap-2"><input type="date" name="date" defaultValue={date} max={today()} className="input !w-auto" aria-label="Date" /><button className="btn-ghost">Go</button></form>
@@ -55,6 +63,16 @@ export default async function Board({ searchParams }: { searchParams: Promise<{ 
               <td>{t?.present ?? ''}</td><td>{t?.absent ?? ''}</td><td>{t?.late ?? ''}</td>
               <td className="text-right">{canMark && <Link className="btn-ghost btn-sm" href={`/erp/attendance/roll/${r.id}?date=${date}`}>{s ? 'Edit' : 'Mark'}</Link>}</td></tr>); })}</tbody></table>)}
       </Card>
+      {LV.length > 0 && <Card title={`Leave requests from parents (${LV.filter((l) => l.status === 'pending').length} waiting)`} className="mt-4">
+        <ul className="divide-y divide-line text-sm">{LV.map((l) => { const st = LS.get(l.student_id); return (
+          <li key={l.id} className="flex flex-wrap items-center justify-between gap-2 px-4 py-3">
+            <div><div className="font-medium">{st ? `${st.first_name} ${st.last_name ?? ''}` : 'Student'} <span className="text-muted">· {secName.get(st?.section_id ?? '')?.name ?? ''}</span></div>
+              <div className="text-muted">{fdate(l.start_date)}{l.end_date !== l.start_date ? ` to ${fdate(l.end_date)}` : ''}{l.half_day !== 'none' ? ' (half day)' : ''}{l.reason ? ` · ${l.reason}` : ''}</div></div>
+            {l.status === 'pending' && canDecide(l.student_id) ? <form action={decideStudentLeave} className="flex gap-2"><input type="hidden" name="id" value={l.id} />
+              <button name="decision" value="approve" className="btn btn-sm">Approve</button><button name="decision" value="reject" className="btn-ghost btn-sm">Reject</button></form>
+              : <Badge>{l.status}</Badge>}
+          </li>); })}</ul>
+      </Card>}
     </Page>
   );
 }

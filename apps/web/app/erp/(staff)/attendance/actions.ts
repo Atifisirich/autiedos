@@ -65,3 +65,12 @@ export async function markStaff(fd: FormData) {
   const { error } = await erp(ctx.sb).rpc('mark_staff_attendance', { p_date: date, p_rows: rows });
   go(`/erp/attendance/staff?date=${date}`, error ? error.message : 'Staff attendance saved.', error ? 'err' : 'ok');
 }
+
+/** A parent's leave request for their child (portal): the class teacher or the leave approver decides (erp.decide_student_leave). */
+export async function decideStudentLeave(fd: FormData) {
+  const ctx = await getCtx();
+  const decision = str(fd, 'decision');
+  if (decision !== 'approve' && decision !== 'reject') go('/erp/attendance', 'Choose Approve or Reject.', 'err');
+  const { error } = await erp(ctx.sb).rpc('decide_student_leave', { p_request: str(fd, 'id'), p_ok: decision === 'approve', p_note: str(fd, 'note') });
+  go('/erp/attendance', error ? error.message : decision === 'approve' ? 'Leave approved. The family has been told, and roll call will show the days as on leave.' : 'Leave not approved. The family has been told.', error ? 'err' : 'ok');
+}
