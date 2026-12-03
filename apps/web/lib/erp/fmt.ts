@@ -1,4 +1,5 @@
 import { redirect } from 'next/navigation';
+import { csvSafeCell } from '@autoed/shared/security';
 
 /** Indian number format: 1,25,000 */
 export const inr = (n: number | string | null | undefined) => 'Rs ' + Number(n ?? 0).toLocaleString('en-IN', { maximumFractionDigits: 0 });
@@ -30,6 +31,6 @@ export const numv = (fd: FormData, k: string) => { const v = str(fd, k); return 
 export const csv = (rows: Record<string, unknown>[]) => {
   if (!rows.length) return '';
   const cols = Object.keys(rows[0]!);
-  const esc = (v: unknown) => { const s = v === null || v === undefined ? '' : typeof v === 'object' ? JSON.stringify(v) : String(v); return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; };
-  return [cols.join(','), ...rows.map((r) => cols.map((c) => esc(r[c])).join(','))].join('\n');
+  // formula-safe cells (SEC-09): text starting with = + - @ is prefixed with an apostrophe
+  return [cols.map(csvSafeCell).join(','), ...rows.map((r) => cols.map((c) => csvSafeCell(r[c])).join(','))].join('\n');
 };

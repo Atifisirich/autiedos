@@ -2,6 +2,7 @@
 import { useEffect, useState } from 'react';
 import { LANGUAGES, LANGUAGE_NAMES, isLang, makeT, type Lang, type SignInResult } from '@autoed/shared';
 import { authErrorText, shellApi } from '@/components/shell';
+import { safeNextPath } from '@autoed/shared/security';
 
 /**
  * Unified staff sign-in for CRM, OS and ERP (decisions 35-37): a one-time code by SMS or e-mail, or a password.
@@ -16,7 +17,7 @@ const field = 'block w-full min-h-[44px] rounded-md border border-slate-300 px-3
 
 function safeNext(): string | null {
   const next = new URLSearchParams(window.location.search).get('next');
-  return next && next.startsWith('/') && !next.startsWith('//') && !next.startsWith('/login') ? next : null;
+  return safeNextPath(next, { forbid: ['/login'] }); // refuses //host and /\host (SEC-07)
 }
 
 export default function LoginPage() {

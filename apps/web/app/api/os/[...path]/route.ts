@@ -2,6 +2,7 @@
  * Catch-all for the AutoEd OS API. Web (cookie) and mobile (bearer) call the same handler.
  */
 import { NextRequest, NextResponse } from 'next/server';
+import { crossSiteRefusal } from '@/lib/same-site';
 import { dispatch } from '@autoed/server/api';
 
 export const runtime = 'nodejs';
@@ -11,6 +12,8 @@ const COOKIE = 'os_session';
 
 async function handle(req: NextRequest, { params }: { params: Promise<{ path: string[] }> }) {
   const { path } = await params;
+  const refused = crossSiteRefusal(req, COOKIE);
+  if (refused) return refused;
   const headers: Record<string, string> = {};
   req.headers.forEach((v, k) => (headers[k] = v));
   const cookie = req.cookies.get(COOKIE)?.value;

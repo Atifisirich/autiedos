@@ -5,11 +5,14 @@
  */
 import { NextRequest, NextResponse } from 'next/server';
 import { TOKEN_COOKIE, jwtPayload } from '@/lib/erp/db';
+import { crossSiteRefusal } from '@/lib/same-site';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
 
 export async function POST(req: NextRequest) {
+  const refused = crossSiteRefusal(req, null); // login CSRF (SEC-08)
+  if (refused) return refused;
   const { accessToken } = (await req.json().catch(() => ({}))) as { accessToken?: string };
   const p = accessToken ? jwtPayload(accessToken) : null;
   if (!accessToken || !p?.sub || !p.exp || p.exp * 1000 < Date.now()) return NextResponse.json({ error: 'invalid_token' }, { status: 401 });
