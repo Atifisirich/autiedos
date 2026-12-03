@@ -206,6 +206,16 @@ describe('workflows', () => {
     expect(JSON.stringify(test.log)).toMatch(/Would send on WhatsApp/);
     expect((await ownerQ('select count(*)::int n from crm.messages where org_id = $1', [org.orgId]))[0].n).toBe(msgs);
   });
+
+  it('an alert to a role nobody holds (no admission head) still reaches the branch heads, and says so', async () => {
+    const r = must(await lead({ studentName: 'Nobody Holds It' }));
+    const wf = await sys((db) => db.insert('crm.workflows', { name: 'Escalate to head role', trigger: 'manual', conditions: [], steps: [{ type: 'notify', who: 'role', role_key: 'admission_head', title: 'Role escalation check' }], status: 'published' }));
+    const test = await sys((db) => testRun(db, wf.id, r.enquiryId));
+    const line = JSON.stringify(test.log);
+    expect(line).toMatch(/Would notify [^"]*Admin Head/);
+    expect(line).toMatch(/nobody holds the role admission head here/);
+    expect(line).not.toMatch(/nobody \(no head set\)/);
+  });
 });
 
 describe('admission', () => {

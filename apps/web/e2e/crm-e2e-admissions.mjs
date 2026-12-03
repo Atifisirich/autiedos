@@ -8,7 +8,7 @@
  * With DATABASE_URL set (an owner connection used only to LOOK, never to change anything) it also checks the core student row.
  */
 import { createRequire } from 'node:module';
-import { BASE, finish, go, launch, ok, session, settle, shot, stamp, text } from './crm-lib.mjs';
+import { BASE, WIDTH, finish, go, launch, ok, session, settle, shot, stamp, text } from './crm-lib.mjs';
 
 const browser = await launch();
 const problems = [];
@@ -171,9 +171,11 @@ try {
   await go(a, '/crm/leads?view=kanban&phase=enquiry');
   const card = a.locator("section[aria-label='Connected'] article").first();
   const name = await card.locator('a').innerText();
-  await card.dragTo(a.locator("section[aria-label='Interested']"));
+  // touch screens cannot drag: at phone width the card's "Move to" select does the same move
+  if (WIDTH < 500) await card.locator('select').selectOption({ label: 'Interested' });
+  else await card.dragTo(a.locator("section[aria-label='Interested']"));
   await a.waitForFunction((n) => [...document.querySelectorAll("section[aria-label='Interested'] article a")].some((x) => x.textContent === n), name, { timeout: 30000 }).catch(() => undefined);
-  ok('Kanban: dragging a card changes its stage', (await a.locator("section[aria-label='Interested']").innerText()).includes(name));
+  ok(WIDTH < 500 ? 'Kanban: Move to changes the stage' : 'Kanban: dragging a card changes its stage', (await a.locator("section[aria-label='Interested']").innerText()).includes(name));
   await shot(a, 'e2e-kanban');
 
   // Rollover: new year, carried-forward prospects, one pipeline.

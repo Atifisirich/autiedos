@@ -157,10 +157,18 @@ export async function runSteps(db: Db, run: Row, wf: Row, from: number) {
           await addTask(db, { enquiryId: e.id, title: s.title, type: s.taskType, dueAt: new Date(Date.now() + s.dueMins * 60000), priority: s.priority });
           say(i, `Created task "${s.title}" for ${e.owner_name}.`);
         } else if (s.type === 'notify') {
-          const targets = s.who === 'owner' ? [{ id: e.owner_id, name: e.owner_name }] : s.who === 'role' ? await roleHolders(db, String(s.role_key ?? ''), e.branch_id) : await headsFor(db, e.branch_id);
-          if (test) { say(i, `Would notify ${targets.map((t) => t.name).join(', ') || 'nobody (no head set)'}: "${s.title}".`); continue; }
+          let targets = s.who === 'owner' ? [{ id: e.owner_id, name: e.owner_name }] : s.who === 'role' ? await roleHolders(db, String(s.role_key ?? ''), e.branch_id) : await headsFor(db, e.branch_id);
+          // Nobody holds the named role in this branch (a small school runs admissions from the Group Admin): an escalation must
+          // still reach someone, so it goes to the people who may reassign there, and the log says so.
+          let fellBack = false;
+          if (s.who === 'role' && !targets.length) {
+            targets = await headsFor(db, e.branch_id);
+            fellBack = targets.length > 0;
+          }
+          const note = fellBack ? ` (nobody holds the role ${String(s.role_key).replace(/_/g, ' ')} here, so the branch heads)` : '';
+          if (test) { say(i, `Would notify ${targets.map((t) => t.name).join(', ') || 'nobody (no head set)'}${note}: "${s.title}".`); continue; }
           for (const t of targets) await notify(db, t.id, s.who === 'owner' ? 'assigned' : 'escalation', `${s.title}: ${e.student_name}`, `/households/${e.household_id}?e=${e.id}`);
-          say(i, `Notified ${targets.map((t) => t.name).join(', ') || 'nobody'}.`);
+          say(i, `Notified ${targets.map((t) => t.name).join(', ') || 'nobody'}${note}.`);
         } else if (s.type === 'stage') {
           const st = await stageByName(db, s.stage);
           if (!st) { say(i, `Skipped: stage "${s.stage}" does not exist.`, false); continue; }
