@@ -612,3 +612,23 @@ col.programme_id | Class | कक्षा | తరగతి
 col.academic_year_id | Academic year | शैक्षणिक वर्ष | విద్యా సంవత్సరం
 plan.osNotIncluded | AutoEd OS is not part of your plan | AutoEd OS आपकी योजना में शामिल नहीं है | AutoEd OS మీ ప్లాన్‌లో భాగం కాదు
 plan.osNotIncludedBody | {org} does not have AutoEd OS, or you have not been given access to it. Please contact your school administrator. | {org} के पास AutoEd OS नहीं है, या आपको इसकी पहुँच नहीं दी गई है। कृपया अपने विद्यालय प्रशासक से संपर्क करें। | {org} వద్ద AutoEd OS లేదు, లేదా మీకు దానికి ప్రవేశం ఇవ్వలేదు. దయచేసి మీ పాఠశాల నిర్వాహకుడిని సంప్రదించండి.
+# Inbox titles for task, approval, helpdesk, question paper and syllabus events (keys built as notif.<area>.<action>).
+notif.task.complete | {who} finished "{title}" | {who} ने "{title}" पूरा किया | {who} "{title}" పూర్తి చేశారు
+notif.task.accept | {who} accepted "{title}" | {who} ने "{title}" स्वीकार किया | {who} "{title}"ను అంగీకరించారు
+notif.task.decline | {who} declined "{title}" | {who} ने "{title}" अस्वीकार किया | {who} "{title}"ను తిరస్కరించారు
+notif.task.block | {who} is blocked on "{title}" | {who} "{title}" पर अटके हैं | {who} "{title}"పై ఆగిపోయారు
+notif.task.not_done | {who} could not do "{title}" | {who} "{title}" नहीं कर पाए | {who} "{title}" చేయలేకపోయారు
+notif.task.verify | {who} verified "{title}" | {who} ने "{title}" की पुष्टि की | {who} "{title}"ను ధృవీకరించారు
+notif.task.reopen | {who} reopened "{title}" | {who} ने "{title}" फिर से खोला | {who} "{title}"ను మళ్లీ తెరిచారు
+notif.task.cancel | {who} cancelled "{title}" | {who} ने "{title}" रद्द किया | {who} "{title}"ను రద్దు చేశారు
+notif.approval.approved | Approved: {title} | स्वीकृत: {title} | ఆమోదించారు: {title}
+notif.approval.rejected | Not approved: {title} | स्वीकृत नहीं: {title} | ఆమోదించలేదు: {title}
+notif.approval.returned | Sent back for changes: {title} | बदलाव के लिए लौटाया गया: {title} | మార్పుల కోసం తిరిగి పంపారు: {title}
+notif.ticket.assign | Helpdesk ticket assigned to you: {title} | हेल्पडेस्क टिकट आपको सौंपा गया: {title} | హెల్ప్‌డెస్క్ టికెట్ మీకు అప్పగించారు: {title}
+notif.ticket.resolve | Your helpdesk ticket is resolved: {title} | आपका हेल्पडेस्क टिकट हल हुआ: {title} | మీ హెల్ప్‌డెస్క్ టికెట్ పరిష్కారమైంది: {title}
+notif.ticket.reopen | Helpdesk ticket reopened: {title} | हेल्पडेस्क टिकट फिर से खुला: {title} | హెల్ప్‌డెస్క్ టికెట్ మళ్లీ తెరిచారు: {title}
+notif.paper.approved | {who} approved your question paper | {who} ने आपका प्रश्न पत्र स्वीकृत किया | {who} మీ ప్రశ్నాపత్రాన్ని ఆమోదించారు
+notif.paper.returned | {who} sent your question paper back for changes | {who} ने आपका प्रश्न पत्र बदलाव के लिए लौटाया | {who} మీ ప్రశ్నాపత్రాన్ని మార్పుల కోసం తిరిగి పంపారు
+notif.paper.coordinator_review | {who} sent a question paper for your review | {who} ने प्रश्न पत्र आपकी समीक्षा के लिए भेजा | {who} ప్రశ్నాపత్రాన్ని మీ సమీక్షకు పంపారు
+notif.coverage.at_risk | Syllabus behind in {section} {subject}: {behind} periods | {section} {subject} में पाठ्यक्रम पीछे: {behind} पीरियड | {section} {subject}లో సిలబస్ వెనుకబడింది: {behind} పీరియడ్‌లు
+notif.coverage.critical | Syllabus far behind in {section} {subject}: {behind} periods | {section} {subject} में पाठ्यक्रम बहुत पीछे: {behind} पीरियड | {section} {subject}లో సిలబస్ చాలా వెనుకబడింది: {behind} పీరియడ్‌లు

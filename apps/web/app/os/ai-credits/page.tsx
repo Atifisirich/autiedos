@@ -24,7 +24,7 @@ export default function AiCredits() {
             <Stat label={t('ai.myUse')} value={d.teacher_cap ? `${d.my_used} / ${d.teacher_cap}` : d.my_used} />
           </div>
           {d.by_action && (
-            <div className="grid gap-4 lg:grid-cols-2">
+            <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
               <Card title={t('ai.byFeature')}><Table rows={d.by_action} rowKey={(r) => r.action} columns={[{ key: 'action', header: t('ai.feature'), render: (r) => t(`aiAction.${r.action}`) }, { key: 'uses', header: t('ai.uses') }, { key: 'credits', header: t('ai.credits') }]} /></Card>
               <Card title={t('ai.byTeacher')}><Table rows={d.by_teacher} rowKey={(r) => r.full_name} columns={[{ key: 'full_name', header: t('common.person') }, { key: 'credits', header: t('ai.credits') }]} /></Card>
               <Card title={t('ai.ledger')}><Table rows={d.ledger} columns={[{ key: 'created_at', header: t('common.when'), render: (r) => <DateText value={r.created_at} withTime /> }, { key: 'kind', header: t('common.type'), render: (r) => t(`ledgerKind.${r.kind}`) }, { key: 'action', header: t('ai.feature'), render: (r) => (r.action ? t(`aiAction.${r.action}`) : '—') }, { key: 'full_name', header: t('common.person') }, { key: 'credits', header: t('ai.credits') }]} /></Card>

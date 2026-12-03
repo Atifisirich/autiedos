@@ -70,7 +70,7 @@ export default function MyDay() {
           </>
         }
       />
-      <div className="grid gap-4 lg:grid-cols-3">
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
         <div className="space-y-2 lg:col-span-2">
           {!items.length && <Card>{t('myDay.empty')}</Card>}
           {items.map((i, k) => {
@@ -102,17 +102,17 @@ export default function MyDay() {
             );
           })}
         </div>
-        <div className="space-y-4">
+        <div className="order-first space-y-4 lg:order-none">
           {on('staff_attendance') && !simplified && <CheckInCard attendance={d.attendance} onDone={day.reload} />}
           <Card title={t('myDay.atAGlance')}>
-            <ul className="space-y-2 text-sm">
+            <ul className="space-y-1 md:space-y-2 text-sm">
               <li>
-                <Link href="/os/approvals" className="text-brand-700">
+                <Link href="/os/approvals" className="flex min-h-[44px] items-center text-brand-700 md:min-h-0">
                   {t('myDay.pendingApprovals', { count: d.pending_approvals })}
                 </Link>
               </li>
               <li>
-                <Link href="/os/inbox" className="text-brand-700">
+                <Link href="/os/inbox" className="flex min-h-[44px] items-center text-brand-700 md:min-h-0">
                   {t('myDay.unread', { count: d.unread })}
                 </Link>
               </li>

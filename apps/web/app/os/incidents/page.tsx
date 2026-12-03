@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { useApp } from '@/lib/app';
 import { post, useApi } from '@/lib/api';
-import { useLookups, opts } from '@/lib/lookups';
+import { useLookups, opts, sectionLabel } from '@/lib/lookups';
 import { Badge, Button, Card, Checkbox, DateText, ErrorBox, Field, Grid, Input, Modal, PageHeader, Select, StatusBadge, Table, Tabs, Textarea, useAction } from '@/components/ui';
 
 const TYPES = ['discipline', 'injury', 'parent_complaint', 'safety', 'property', 'ptm_note'] as const;
@@ -33,7 +33,7 @@ export default function Incidents() {
         </Card>
       )}
       {tab === 'reports' && rep.data && (
-        <div className="grid gap-4 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
           <Card title={t('incidents.byType')}><Table rows={rep.data.by_type} rowKey={(r) => r.type} columns={[{ key: 'type', header: t('common.type'), render: (r) => t(`incidentType.${r.type}`) }, { key: 'n', header: t('incidents.count') }]} /></Card>
           <Card title={t('incidents.byHour')}><Table rows={rep.data.by_hour} rowKey={(r) => String(r.hour)} columns={[{ key: 'hour', header: t('incidents.hour'), render: (r) => `${String(r.hour).padStart(2, '0')}:00` }, { key: 'n', header: t('incidents.count') }]} /></Card>
           <Card title={t('helpdesk.byLocation')}><Table rows={rep.data.by_location} rowKey={(r) => r.location} columns={[{ key: 'location', header: t('helpdesk.location') }, { key: 'n', header: t('incidents.count') }]} /></Card>
@@ -47,7 +47,7 @@ export default function Incidents() {
             <Field label={t('common.type')}><Select value={f.type} onChange={(e) => setF({ ...f, type: e.target.value })} options={TYPES.map((x) => ({ value: x, label: t(`incidentType.${x}`) }))} /></Field>
             <Field label={t('incidents.severity')}><Select value={f.severity} onChange={(e) => setF({ ...f, severity: e.target.value })} options={SEV.map((x) => ({ value: x, label: t(`severity.${x}`) }))} /></Field>
             <Field label={t('common.when')}><Input type="datetime-local" value={f.occurred_at} onChange={(e) => setF({ ...f, occurred_at: e.target.value })} /></Field>
-            <Field label={t('common.section')}><Select value={f.section} onChange={(e) => setF({ ...f, section: e.target.value })} placeholder={t('common.optional')} options={opts(lk?.sections, (s) => `${lk!.classes.find((c) => c.id === s.programme_id)?.name} ${s.name}`)} /></Field>
+            <Field label={t('common.section')}><Select value={f.section} onChange={(e) => setF({ ...f, section: e.target.value })} placeholder={t('common.optional')} options={opts(lk?.sections, (s) => sectionLabel(lk, s))} /></Field>
             <Field label={t('exams.room')}><Select value={f.room_id} onChange={(e) => setF({ ...f, room_id: e.target.value })} placeholder={t('common.optional')} options={opts(lk?.rooms, (r) => r.name)} /></Field>
             <Field label={t('helpdesk.location')}><Input value={f.location_text} onChange={(e) => setF({ ...f, location_text: e.target.value })} /></Field>
           </Grid>

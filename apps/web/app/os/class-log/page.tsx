@@ -3,15 +3,16 @@
 import { useState } from 'react';
 import { useApp } from '@/lib/app';
 import { post, useApi } from '@/lib/api';
-import { useLookups, opts } from '@/lib/lookups';
+import { useLookups, opts, sectionLabel } from '@/lib/lookups';
 import { useCurriculum } from '@/lib/curriculum';
 import { Badge, Button, Card, Checkbox, DateText, ErrorBox, Field, Grid, Input, PageHeader, Select, Table, Tabs, Textarea, useAction } from '@/components/ui';
+import { localToday } from '@/lib/today';
 
 export default function ClassLog() {
   const { t, can } = useApp();
   const lk = useLookups();
   const [tab, setTab] = useState('log');
-  const today = new Date().toISOString().slice(0, 10);
+  const today = localToday();
   const [f, setF] = useState({ section_id: '', subject_id: '', date: today, period_seq: 1, topic_id: '', taught_as_planned: true, topic_text: '', classwork: '', remarks: '', hw: false, hw_desc: '', hw_due: today, hw_min: 20 });
   const { chapters } = useCurriculum(lk, f.section_id, f.subject_id);
   const log = useApi<any>(f.section_id && tab === 'log' ? `/class-log?section_id=${f.section_id}` : null);
@@ -20,13 +21,13 @@ export default function ClassLog() {
   const [n, setN] = useState({ section_id: '', subject_id: '', staff_id: '', kind: 'cycle', checked_on: today, neatness: 3, completion: 3, correction: 3, remarks: '' });
   const a = useAction();
   const [saved, setSaved] = useState<string | null>(null);
-  const secOpts = opts(lk?.sections, (s) => `${lk!.classes.find((c) => c.id === s.programme_id)?.name} ${s.name}`);
+  const secOpts = opts(lk?.sections, (s) => sectionLabel(lk, s));
   return (
     <div>
       <PageHeader title={t('nav.classLog')} />
       <Tabs value={tab} onChange={setTab} tabs={[{ value: 'log', label: t('classLog.log') }, { value: 'homework', label: t('classLog.homeworkLoad') }, { value: 'notebooks', label: t('classLog.notebooks') }]} />
       {tab === 'log' && (
-        <div className="grid gap-4 lg:grid-cols-2">
+        <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
           <Card title={t('classLog.add')}>
             <div className="space-y-3">
               <Grid cols={2}>

@@ -31,7 +31,7 @@ import { ConflictError, ForbiddenError, NotFoundError, ValidationError, asPlatfo
 import { localToday, now } from '../core';
 import { asActor, designerActor, needWrite, ROLE_OF, type DesignerActor } from './actor';
 import { captureOf, restoreTo, serverBlock, type ApplyCtx, type Settings } from './blocks';
-import { explain as explainSchool, familyCount, knownConfig, roleHolders, usableBlocks } from './config';
+import { explain as explainSchool, familyCount, knownConfig, productRoles, roleHolders, usableBlocks } from './config';
 import { planWithAi } from './planner';
 
 export interface ChangesetRow {
@@ -64,6 +64,8 @@ export interface Preview {
   unsupported: Changeset['unsupported'];
   questions: string[];
   totals: { ops: number; roles: string[]; people: number; families: number };
+  /** role key (and "product:key") -> the school's own name for it, so the preview never shows raw keys */
+  role_names?: Record<string, string>;
 }
 
 /** 409 with details (which item changed, which versions must be undone first). */
@@ -150,6 +152,18 @@ async function peopleIn(x: ApplyCtx, byProduct: Map<string, Set<string>>): Promi
   return n;
 }
 
+/** The school's role names by key (and by "product:key", as registers name them); configuration only, no personal data. */
+async function roleNames(x: ApplyCtx): Promise<Record<string, string>> {
+  const out: Record<string, string> = {};
+  for (const [product, rs] of Object.entries(await productRoles(x))) {
+    for (const r of rs) {
+      out[`${product}:${r.key}`] = r.name;
+      out[r.key] ??= r.name;
+    }
+  }
+  return out;
+}
+
 /** Plain-language preview with who is affected (counts of role holders and families; never names). */
 async function buildPreview(x: ApplyCtx, cs: Changeset, known: KnownConfig): Promise<{ preview: Preview; issues: Issues; ok: boolean; scope: string[] }> {
   const v = validateChangeset(cs, known);
@@ -175,6 +189,7 @@ async function buildPreview(x: ApplyCtx, cs: Changeset, known: KnownConfig): Pro
     unsupported: cs.unsupported,
     questions: cs.questions,
     totals: { ops: ops.length, roles, people: await peopleIn(x, byProduct), families: ops.some((o) => o.families) ? families : 0 },
+    role_names: await roleNames(x),
   };
   return { preview, issues: v.issues, ok: v.ok, scope: [...new Set(v.ops.map((o) => o.product))] };
 }
@@ -400,21 +415,32 @@ async function samples(x: ApplyCtx, a: Applied): Promise<PreviewLine[]> {
           no[cd.field] = cd.op === '!=' ? v : `not ${v}`;
         }
       }
-      const chain = (data: Record<string, unknown>) =>
+      // Plain words for the principal: field labels instead of keys, the school's role names, "no" for "not yes".
+      const names = await roleNames(x);
+      const labels = Object.fromEntries(((s.fields as { key: string; label: string }[] | undefined) ?? []).map((f) => [f.key, f.label]));
+      const data = (d: Record<string, unknown>) =>
+        Object.entries(d)
+          .map(([k, v]) => `${labels[k] ?? k.replace(/_+/g, ' ')}: ${v === 'not yes' ? 'no' : v === 'not no' ? 'yes' : String(v)}`)
+          .join(', ');
+      const chain = (d: Record<string, unknown>) =>
         steps
-          .filter((st) => conditionHolds(st.condition ?? null, data))
+          .filter((st) => conditionHolds(st.condition ?? null, d))
           .sort((p, q2) => p.seq - q2.seq)
-          .map((st) => (st.approver === 'role' ? String(st.role_key) : 'manager'))
-          .join(' → ') || '-';
-      const lines: PreviewLine[] = [{ messageKey: 'designer.sample.approval', vars: { data: JSON.stringify(yes), chain: chain(yes) } }];
-      if (conds.length) lines.push({ messageKey: 'designer.sample.approval', vars: { data: JSON.stringify(no), chain: chain(no) } });
+          .map((st) => (st.approver === 'role' ? names[String(st.role_key)] ?? String(st.role_key) : 'manager'))
+          .join(' → ');
+      const line = (d: Record<string, unknown>): PreviewLine => {
+        const c = chain(d);
+        return c ? { messageKey: 'designer.sample.approval', vars: { data: data(d) || '-', chain: c } } : { messageKey: 'designer.sample.approvalNone', vars: { data: data(d) || '-' } };
+      };
+      const lines: PreviewLine[] = [line(yes)];
+      if (conds.length) lines.push(line(no));
       return lines;
     }
     case 'os.checklist':
     case 'os.recurring_task': {
       const role = String(s.owner_role_key ?? s.role_key);
       const dates = nextDates(today, String(s.frequency), (s.weekdays as number[]) ?? [], s.month_day as number | null);
-      return [{ messageKey: 'designer.sample.schedule', vars: { dates: dates.join(', '), time: String(s.time ?? s.due_time), people: await roleHolders(x, [role]), role } }];
+      return [{ messageKey: 'designer.sample.schedule', vars: { dates: dates.join(', '), time: String(s.time ?? s.due_time), people: await roleHolders(x, [role]), role: (await roleNames(x))[role] ?? role } }];
     }
     case 'os.notification_rule':
       return [{ messageKey: 'designer.sample.notify', vars: { event: String(s.event_key), people: await roleHolders(x, (s.role_keys as string[]) ?? []), families: s.audience === 'family' ? await familyCount(x) : 0 } }];

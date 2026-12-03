@@ -37,7 +37,7 @@ export function ProductSwitcher({ current, lang, className }: { current?: Produc
         aria-haspopup="true"
         aria-expanded={open}
         onClick={() => setOpen((o) => !o)}
-        className="flex min-h-[36px] items-center gap-1 rounded-md border border-slate-300 bg-white px-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
+        className="flex min-h-[44px] items-center gap-1 rounded-md border border-slate-300 bg-white px-2 text-sm font-medium text-slate-700 hover:bg-slate-50 md:min-h-[36px]"
       >
         <span className="sr-only">{t('shell.switcher.label')}</span>
         <span aria-hidden>▦</span>
@@ -58,7 +58,7 @@ export function ProductSwitcher({ current, lang, className }: { current?: Produc
                     data-product={p.key}
                     aria-current={p.key === current ? 'page' : undefined}
                     onClick={() => setOpen(false)}
-                    className={`flex min-h-[40px] flex-col justify-center rounded px-2 py-1 text-sm ${p.key === current ? 'bg-brand-50 font-medium text-brand-700' : 'text-slate-700 hover:bg-slate-50'}`}
+                    className={`flex min-h-[44px] flex-col justify-center rounded px-2 py-1 text-sm ${p.key === current ? 'bg-brand-50 font-medium text-brand-700' : 'text-slate-700 hover:bg-slate-50'}`}
                   >
                     <span>{t(`shell.product.${p.key}.name`)}</span>
                     <span className="text-xs font-normal text-slate-500">{t(`shell.product.${p.key}.blurb`)}</span>
@@ -67,10 +67,10 @@ export function ProductSwitcher({ current, lang, className }: { current?: Produc
               ))}
             </ul>
           </nav>
-          <Link href="/records" onClick={() => setOpen(false)} data-testid="switcher-records" className="mt-1 flex min-h-[36px] items-center border-t border-slate-100 px-2 text-xs text-slate-600 hover:bg-slate-50">
+          <Link href="/records" onClick={() => setOpen(false)} data-testid="switcher-records" className="mt-1 flex min-h-[44px] items-center border-t border-slate-100 px-2 text-xs text-slate-600 hover:bg-slate-50">
             {t('shell.switcher.records')}
           </Link>
-          <Link href="/" onClick={() => setOpen(false)} className="flex min-h-[36px] items-center border-t border-slate-100 px-2 text-xs text-slate-600 hover:bg-slate-50">
+          <Link href="/" onClick={() => setOpen(false)} className="flex min-h-[44px] items-center border-t border-slate-100 px-2 text-xs text-slate-600 hover:bg-slate-50">
             {t('shell.switcher.allProducts')}
           </Link>
         </div>

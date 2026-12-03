@@ -102,7 +102,7 @@ describe('designer: plan, preview, dry run, publish, undo (school management)', 
   it('try on sample data runs the plan for real and keeps nothing', async () => {
     const r = await ok(CHAIRMAN, 'POST', `/designer/changesets/${csId}/dry-run`);
     expect(r.ok).toBe(true);
-    expect(r.ops[0].text.join(' ')).toMatch(/academic_coordinator → principal/);
+    expect(r.ops[0].text.join(' ')).toMatch(/Academic Coordinator → Principal/);
     expect(await approvalLive(demoOrg, 'extended_absence')).toBeNull();
   });
 

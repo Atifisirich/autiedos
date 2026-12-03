@@ -5,11 +5,12 @@ import { useApp } from '@/lib/app';
 import { post, useApi } from '@/lib/api';
 import { useLookups, opts } from '@/lib/lookups';
 import { Badge, Button, Card, DateText, ErrorBox, Field, Input, Modal, PageHeader, Select, StatusBadge, Table, useAction } from '@/components/ui';
+import { localToday } from '@/lib/today';
 
 export default function Duty() {
   const { t, label, can, me } = useApp();
   const lk = useLookups();
-  const today = new Date().toISOString().slice(0, 10);
+  const today = localToday();
   const [from, setFrom] = useState(today);
   const to = new Date(new Date(from).getTime() + 6 * 864e5).toISOString().slice(0, 10);
   const list = useApi<any[]>(`/duty?from=${from}&to=${to}`);

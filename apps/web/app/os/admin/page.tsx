@@ -63,7 +63,7 @@ export default function Admin() {
         </div>
       )}
       {d && tab === 'pricing' && (
-        <div className="grid gap-4 lg:grid-cols-2">
+        <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
           <Card title={t('admin.plans')}><AutoTable rows={d.plans} /></Card>
           <Card title={t('admin.costs')}>
             <Table rows={d.costs} rowKey={(r) => r.action} columns={[{ key: 'action', header: t('ai.feature'), render: (r) => t(`aiAction.${r.action}`) }, { key: 'credits', header: t('ai.credits'), render: (r) => <Input type="number" step="0.5" aria-label={t('ai.credits')} defaultValue={r.credits} onBlur={async (e) => Number(e.target.value) !== Number(r.credits) && (await a.run(() => post('/admin/costs', { action: r.action, credits: Number(e.target.value), daily_fair_use: r.daily_fair_use }))) && o.reload()} className="w-24" /> }, { key: 'daily_fair_use', header: t('admin.fairUse') }]} />
@@ -71,7 +71,7 @@ export default function Admin() {
         </div>
       )}
       {d && tab === 'content' && (
-        <div className="grid gap-4 lg:grid-cols-2">
+        <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
           <Card title={t('admin.curriculum')} actions={<Button size="sm" disabled={a.busy} onClick={async () => (await a.run(() => post('/admin/curriculum'))) && o.reload()}>{t('admin.pushCurriculum')}</Button>}><AutoTable rows={d.curriculum} /></Card>
           <Card title={t('admin.kb')}><AutoTable rows={d.kb} /></Card>
         </div>

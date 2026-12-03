@@ -89,6 +89,13 @@ designer.preview.approval.fields | The form asks for: {fields} | फ़ॉर्
 designer.preview.approval.step | Step {seq}: {who} approves (within {hours} hours) | चरण {seq}: {who} स्वीकृत करें ({hours} घंटे में) | దశ {seq}: {who} ఆమోదిస్తారు ({hours} గంటల్లో)
 designer.preview.approval.stepIf | Step {seq}: {who} approves when {field} {cmp} {value} (within {hours} hours) | चरण {seq}: जब {field} {cmp} {value} हो तब {who} स्वीकृत करें ({hours} घंटे में) | దశ {seq}: {field} {cmp} {value} అయితే {who} ఆమోదిస్తారు ({hours} గంటల్లో)
 designer.preview.approval.task | When approved: task "{title}" for {who} (after {days} days) | स्वीकृति पर: {who} के लिए कार्य "{title}" ({days} दिन बाद) | ఆమోదం తర్వాత: {who} కోసం పని "{title}" ({days} రోజుల తర్వాత)
+designer.preview.approval.taskNow | When approved: task "{title}" for {who} (straight away) | स्वीकृति पर: {who} के लिए कार्य "{title}" (तुरंत) | ఆమోదం తర్వాత: {who} కోసం పని "{title}" (వెంటనే)
+designer.who.manager | the applicant's manager | आवेदक के प्रबंधक | దరఖాస్తుదారు మేనేజర్
+designer.who.applicant | the person who asked | अनुरोध करने वाला व्यक्ति | అభ్యర్థించిన వ్యక్తి
+designer.who.concerned | the people concerned | संबंधित लोग | సంబంధిత వ్యక్తులు
+designer.audience.staff | staff | स्टाफ़ | సిబ్బంది
+designer.audience.family | parents | अभिभावक | తల్లిదండ్రులు
+designer.audience.student | students | छात्र | విద్యార్థులు
 designer.preview.checklist.daily | Every day at {time}, filled in by {role} | हर दिन {time} बजे, {role} भरेंगे | ప్రతి రోజు {time}కి, {role} నింపుతారు
 designer.preview.checklist.weekly | Every week on {days} at {time}, filled in by {role} | हर सप्ताह {days} को {time} बजे, {role} भरेंगे | ప్రతి వారం {days} రోజున {time}కి, {role} నింపుతారు
 designer.preview.checklist.monthly | Every month on day {day} at {time}, filled in by {role} | हर महीने {day} तारीख को {time} बजे, {role} भरेंगे | ప్రతి నెల {day}వ తేదీన {time}కి, {role} నింపుతారు
@@ -124,6 +131,7 @@ designer.preview.planReview | {level} plans due {days} day(s) before at {time}; 
 designer.preview.stub | Not available yet | अभी उपलब्ध नहीं | ఇంకా అందుబాటులో లేదు
 designer.sample.removed | Will be removed. | हटा दिया जाएगा। | తొలగించబడుతుంది.
 designer.sample.approval | A request with {data} goes to: {chain} | {data} वाला अनुरोध जाएगा: {chain} | {data}తో అభ్యర్థన వెళ్తుంది: {chain}
+designer.sample.approvalNone | A request with {data} needs no approval | {data} वाले अनुरोध को अनुमोदन की ज़रूरत नहीं | {data}తో అభ్యర్థనకు ఆమోదం అవసరం లేదు
 designer.sample.schedule | Next runs: {dates} at {time}, for {people} {role} | अगली बार: {dates} को {time} बजे, {people} {role} के लिए | తదుపరి: {dates} తేదీల్లో {time}కి, {people} మంది {role} కోసం
 designer.sample.notify | On {event}: {people} staff and {families} families would be told | {event} पर: {people} स्टाफ़ और {families} परिवारों को सूचना जाएगी | {event}పై: {people} మంది సిబ్బందికి, {families} కుటుంబాలకు సమాచారం వెళ్తుంది
 designer.sample.saved | Saved and accepted by the same checks as the settings screen. | सेटिंग स्क्रीन जैसी जाँच से सहेजा और स्वीकार किया गया। | సెట్టింగ్‌ల స్క్రీన్ తనిఖీలతో సేవ్ చేసి అంగీకరించారు.

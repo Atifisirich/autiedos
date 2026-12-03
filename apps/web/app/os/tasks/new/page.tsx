@@ -5,6 +5,7 @@ import { useApp } from '@/lib/app';
 import { post } from '@/lib/api';
 import { useLookups, opts } from '@/lib/lookups';
 import { Button, Card, Checkbox, ErrorBox, Field, Grid, Input, PageHeader, Select, Textarea, useAction } from '@/components/ui';
+import { localToday } from '@/lib/today';
 
 export default function NewTask() {
   const { t, label } = useApp();
@@ -33,7 +34,7 @@ export default function NewTask() {
       proof_required: f.proof_required || undefined,
       verification_required: f.proof_required || f.verification_required ? f.verification_required : undefined,
       subtasks: f.subtasks.split('\n').map((s) => s.trim()).filter(Boolean),
-      recurrence: f.recurring ? { frequency: f.frequency, interval_n: 1, weekdays: f.weekdays, custom_dates: [], due_time: f.due_time, starts_on: new Date().toISOString().slice(0, 10) } : null,
+      recurrence: f.recurring ? { frequency: f.frequency, interval_n: 1, weekdays: f.weekdays, custom_dates: [], due_time: f.due_time, starts_on: localToday() } : null,
     };
     const r = await a.run(() => post<{ id: string; recurrence_id?: string }>('/tasks', body));
     if (r) router.push(r.recurrence_id ? '/os/tasks' : `/os/tasks/${r.id}`);
@@ -118,7 +119,9 @@ export default function NewTask() {
             </Grid>
           )}
           <ErrorBox error={a.error} />
-          <Button disabled={a.busy}>{t('common.save')}</Button>
+          <div>
+            <Button disabled={a.busy}>{t('common.save')}</Button>
+          </div>
         </div>
       </Card>
     </form>

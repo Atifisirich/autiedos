@@ -7,7 +7,7 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { LANGUAGES, LANGUAGE_NAMES, type Lang } from '@autoed/shared';
-import { SchoolBrand, brandColor, signOut, usePlatformSession, useShellLang } from '@/components/shell';
+import { SchoolBrand, TOUCH_TARGETS, brandColor, signOut, usePlatformSession, useShellLang } from '@/components/shell';
 
 const ICON: Record<string, string> = { os: '☀', crm: '✉', erp: '▤' };
 
@@ -34,7 +34,7 @@ export default function ProductLanding() {
   }
   const products = session.products;
   return (
-    <div className="mx-auto max-w-4xl px-4 py-6 sm:py-10">
+    <div className={`mx-auto max-w-4xl px-4 py-6 sm:py-10 ${TOUCH_TARGETS}`}>
       <header className="mb-8 flex flex-wrap items-center gap-3">
         <SchoolBrand session={session} subtitle={t('shell.signedInAs', { name: session.user.name })} />
         <div className="flex-1" />
@@ -45,7 +45,7 @@ export default function ProductLanding() {
             </option>
           ))}
         </select>
-        <Link href="/account/password" className="min-h-[36px] rounded-md px-2 py-1.5 text-sm text-slate-700 hover:bg-slate-100">
+        <Link href="/account/password" className="inline-flex min-h-[36px] items-center rounded-md px-2 py-1.5 text-sm text-slate-700 hover:bg-slate-100">
           {session.password_set ? t('shell.password.changeLink') : t('shell.password.setLink')}
         </Link>
         <button type="button" onClick={() => void signOut()} className="min-h-[36px] rounded-md px-2 text-sm text-slate-600 hover:bg-slate-100">
@@ -85,7 +85,7 @@ export default function ProductLanding() {
       )}
       {products.length > 0 && (
         <p className="mt-6 text-sm">
-          <Link href="/records" data-testid="landing-records" className="text-brand-700 underline">
+          <Link href="/records" data-testid="landing-records" className="inline-flex min-h-[44px] items-center text-brand-700 underline">
             {t('shell.landing.records')}
           </Link>
         </p>

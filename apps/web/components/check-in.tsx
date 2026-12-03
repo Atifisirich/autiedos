@@ -81,6 +81,7 @@ export function CheckInCard({ attendance, onDone }: { attendance: { check_in_at:
           </Button>
         )}
       </div>
+      {!attendance?.check_in_at && <p className="mt-2 text-xs text-slate-500">{t('attendance.checkInHint')}</p>}
       <div className="mt-2">
         <ErrorBox error={a.error} />
       </div>

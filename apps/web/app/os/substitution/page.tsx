@@ -5,12 +5,13 @@ import { useApp } from '@/lib/app';
 import { post, useApi } from '@/lib/api';
 import { useLookups, opts } from '@/lib/lookups';
 import { Badge, Button, Card, DateText, ErrorBox, Field, Input, PageHeader, Select, StatusBadge, Table, Tabs, useAction } from '@/components/ui';
+import { localToday } from '@/lib/today';
 
 export default function Substitution() {
   const { t, can } = useApp();
   const lk = useLookups();
   const [tab, setTab] = useState(can('substitution', 'view', 3) ? 'board' : 'mine');
-  const [date, setDate] = useState(new Date().toISOString().slice(0, 10));
+  const [date, setDate] = useState(localToday());
   const board = useApi<any[]>(tab === 'board' ? `/substitution?date=${date}` : null);
   const mine = useApi<any[]>(tab === 'mine' ? '/substitution/mine' : null);
   const reports = useApi<any>(tab === 'reports' ? '/substitution/reports' : null);
@@ -62,7 +63,7 @@ export default function Substitution() {
         </Card>
       )}
       {tab === 'reports' && reports.data && (
-        <div className="grid gap-4 lg:grid-cols-2">
+        <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
           <Card title={t('substitution.fairness')}><Table rows={reports.data.fairness} rowKey={(r) => r.id} columns={[{ key: 'full_name', header: t('common.person') }, { key: 'substitutions', header: t('substitution.count') }]} /></Card>
           <Card title={t('substitution.register')}><Table rows={reports.data.register} columns={[{ key: 'date', header: t('common.date') }, { key: 'period_seq', header: t('timetable.period') }, { key: 'section', header: t('common.section') }, { key: 'absent', header: t('substitution.absent') }, { key: 'substitute', header: t('substitution.substitute') }, { key: 'status', header: t('common.status'), render: (r) => <StatusBadge status={r.status} /> }]} /></Card>
         </div>

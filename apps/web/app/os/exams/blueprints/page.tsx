@@ -25,7 +25,7 @@ export default function Blueprints() {
   return (
     <div>
       <PageHeader title={t('exams.blueprints')} actions={<Button variant="secondary" onClick={() => setF(empty())}>{t('exams.newBlueprint')}</Button>} />
-      <div className="grid gap-4 lg:grid-cols-3">
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
         <Card title={t('exams.blueprints')}>
           <Table rows={list.data} onRow={(r) => setF({ ...empty(), ...r, programme_id: r.programme_id ?? '', subject_id: r.subject_id ?? '', instructions: r.instructions ?? '' })} columns={[{ key: 'name', header: t('common.name') }, { key: 'class_name', header: t('common.class') }, { key: 'subject_name', header: t('common.subject') }, { key: 'total_marks', header: t('exams.marks') }]} />
         </Card>

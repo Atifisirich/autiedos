@@ -21,7 +21,7 @@ export default function Helpdesk() {
         </Card>
       ) : (
         rep.data && (
-          <div className="grid gap-4 lg:grid-cols-3">
+          <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
             <Card title={t('helpdesk.byCategory')}><Table rows={rep.data.by_category} rowKey={(r) => r.name} columns={[{ key: 'name', header: t('common.category') }, { key: 'tickets', header: t('helpdesk.tickets') }, { key: 'avg_hours', header: t('helpdesk.avgHours') }, { key: 'breaches', header: t('helpdesk.breaches') }]} /></Card>
             <Card title={t('helpdesk.byLocation')}><Table rows={rep.data.by_location} rowKey={(r) => r.location} columns={[{ key: 'location', header: t('helpdesk.location') }, { key: 'tickets', header: t('helpdesk.tickets') }]} /></Card>
             <Card title={t('helpdesk.repeats')}><Table rows={rep.data.repeats} rowKey={(r) => `${r.place}:${r.category}`} columns={[{ key: 'place', header: t('helpdesk.location') }, { key: 'category', header: t('common.category') }, { key: 'times', header: t('helpdesk.times') }]} /></Card>

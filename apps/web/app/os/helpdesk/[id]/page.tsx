@@ -23,7 +23,7 @@ export default function TicketDetail({ params }: { params: Promise<{ id: string 
   return (
     <div>
       <PageHeader title={tk.title} subtitle={<span className="flex items-center gap-2"><StatusBadge status={tk.status} />{tk.category} · {tk.room_name ?? tk.location_text ?? ''} · {t('tasks.due')} <DateText value={tk.due_at} withTime /></span>} />
-      <div className="grid gap-4 lg:grid-cols-3">
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
         <div className="space-y-4 lg:col-span-2">
           <Card title={t('common.description')}>
             <p className="whitespace-pre-wrap text-sm">{tk.description ?? '—'}</p>

@@ -5,4 +5,5 @@
 export { ProductSwitcher } from './product-switcher';
 export { ProductGate, NotInPlan } from './product-gate';
 export { SchoolBrand } from './brand';
+export { TOUCH_TARGETS } from './touch';
 export { usePlatformSession, useShellLang, signOut, hasProduct, brandColor, shellApi, ShellApiError, authErrorText, type PlatformSession, type ProductKeyName } from './session';

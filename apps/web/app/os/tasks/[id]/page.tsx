@@ -41,7 +41,7 @@ export default function TaskDetail({ params }: { params: Promise<{ id: string }>
     <div>
       <PageHeader title={x.title} subtitle={<span className="flex flex-wrap items-center gap-2"><StatusBadge status={x.status} />{x.overdue && <Badge tone="red">{t('tasks.overdue')}</Badge>}<Badge>{t(`priority.${x.priority}`)}</Badge><Badge>{t(`source.${x.source}`)}</Badge></span>} />
       <ErrorBox error={a.error} />
-      <div className="grid gap-4 lg:grid-cols-3">
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
         <div className="space-y-4 lg:col-span-2">
           <Card title={t('tasks.details')}>
             {x.description && <p className="mb-3 whitespace-pre-line text-sm">{x.description}</p>}

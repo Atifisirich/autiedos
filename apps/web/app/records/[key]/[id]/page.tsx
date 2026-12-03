@@ -57,7 +57,7 @@ export default function RecordDetailPage({ params }: { params: Promise<{ key: st
   };
 
   return (
-    <section aria-labelledby="rec-title" className="grid gap-4 lg:grid-cols-[1fr_20rem]">
+    <section aria-labelledby="rec-title" className="grid grid-cols-1 gap-4 lg:grid-cols-[1fr_20rem]">
       <div className="min-w-0">
         <Link href={`/records/${key}`} className="text-sm text-brand-700 underline">
           {o.label_plural}
@@ -104,7 +104,7 @@ export default function RecordDetailPage({ params }: { params: Promise<{ key: st
             {formSections(o).map((sec, i) => (
               <div key={i} className="rounded-xl border border-slate-200 bg-white p-4">
                 {sec.title && <h2 className="mb-2 text-sm font-semibold text-slate-700">{sec.title}</h2>}
-                <dl className="grid gap-x-4 gap-y-2 sm:grid-cols-[12rem_1fr]">
+                <dl className="grid grid-cols-1 gap-x-4 gap-y-2 sm:grid-cols-[12rem_1fr]">
                   {sec.fields.map((f) => (
                     <div key={f.key} className="contents">
                       <dt className="text-sm text-slate-500">{f.label}</dt>

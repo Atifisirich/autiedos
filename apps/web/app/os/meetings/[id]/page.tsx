@@ -26,7 +26,7 @@ export default function MeetingDetail({ params }: { params: Promise<{ id: string
   return (
     <div>
       <PageHeader title={x.title} subtitle={<span className="flex items-center gap-2"><StatusBadge status={x.status} /><DateText value={x.starts_at} withTime /> · {x.room_name ?? ''} · {x.organizer_name}</span>} />
-      <div className="grid gap-4 lg:grid-cols-3">
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
         <div className="space-y-4 lg:col-span-2">
           <Card title={t('meetings.agenda')}><p className="whitespace-pre-wrap text-sm">{x.agenda ?? '—'}</p></Card>
           {x.previous_actions.length > 0 && <Card title={t('meetings.previousActions')}>{actionTable(x.previous_actions)}</Card>}
