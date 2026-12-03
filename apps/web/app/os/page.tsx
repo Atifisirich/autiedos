@@ -102,7 +102,7 @@ export default function MyDay() {
             );
           })}
         </div>
-        <div className="space-y-4">
+        <div className="order-first space-y-4 lg:order-none">
           {on('staff_attendance') && !simplified && <CheckInCard attendance={d.attendance} onDone={day.reload} />}
           <Card title={t('myDay.atAGlance')}>
             <ul className="space-y-1 md:space-y-2 text-sm">

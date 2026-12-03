@@ -146,7 +146,7 @@ export function ObjectBuilder({ existing }: { existing?: RecordObject }) {
     try {
       if (existing) await recordsApi('PATCH', `/objects/${existing.key}`, def);
       else await recordsApi('POST', '/objects', def);
-      router.push(`/records/${def.key}`);
+      router.replace(`/records/${def.key}`);
     } catch (e) {
       setProblems([errorText(t, e)]);
       setSaving(false);

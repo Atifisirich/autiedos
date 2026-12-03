@@ -4,6 +4,7 @@ import { useApp } from '@/lib/app';
 import { download, fileToBase64, post, useApi } from '@/lib/api';
 import { Badge, Button, Card, DateText, ErrorBox, Field, Grid, Input, PageHeader, Select, StatusBadge, Table, Tabs, Textarea, useAction } from '@/components/ui';
 import { CheckInCard } from '@/components/check-in';
+import { localToday } from '@/lib/today';
 
 export default function Attendance() {
   const { t, can } = useApp();
@@ -11,7 +12,7 @@ export default function Attendance() {
   const [tab, setTab] = useState('mine');
   const month = new Date().toISOString().slice(0, 7);
   const mine = useApi<any[]>(tab === 'mine' ? `/attendance/mine?month=${month}` : null);
-  const today = mine.data?.find((r) => r.date === new Date().toISOString().slice(0, 10)) ?? null;
+  const today = mine.data?.find((r) => r.date === localToday()) ?? null;
   const exc = useApi<any>(tab === 'exceptions' ? '/attendance/exceptions' : null);
   const [regMonth, setRegMonth] = useState(month);
   const reg = useApi<any>(tab === 'register' ? `/attendance/register?month=${regMonth}` : null);

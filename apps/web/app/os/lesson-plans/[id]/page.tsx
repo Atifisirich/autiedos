@@ -6,6 +6,7 @@ import { download, post, useApi, api } from '@/lib/api';
 import { useLookups, sectionLabel } from '@/lib/lookups';
 import { ValueEditor, ValueView } from '@/components/value-editor';
 import { Badge, Button, Card, DateText, ErrorBox, Field, Input, Loading, Modal, PageHeader, Select, StatusBadge, Textarea, useAction } from '@/components/ui';
+import { localToday } from '@/lib/today';
 
 const SECTION_ACTIONS = ['regenerate', 'more_hands_on', 'simplify', 'add_unplugged_activity', 'shorten', 'add_questions', 'translate'] as const;
 const COMPANIONS = ['worksheet', 'quiz', 'exit_ticket', 'homework', 'slides', 'activities', 'rubric', 'remedial', 'enrichment', 'cover_plan'] as const;
@@ -23,7 +24,7 @@ export default function PlanDetail({ params }: { params: Promise<{ id: string }>
   const [reflection, setReflection] = useState('');
   const [rating, setRating] = useState('5');
   const [companion, setCompanion] = useState<{ kind: string; companion: unknown } | null>(null);
-  const [reuse, setReuse] = useState<{ open: boolean; sections: string[]; date: string }>({ open: false, sections: [], date: new Date().toISOString().slice(0, 10) });
+  const [reuse, setReuse] = useState<{ open: boolean; sections: string[]; date: string }>({ open: false, sections: [], date: localToday() });
   useEffect(() => { setContent(plan.data?.content ?? null); }, [plan.data]);
   if (!plan.data || !content) return plan.error ? <ErrorBox error={plan.error} /> : <Loading />;
   const p = plan.data;

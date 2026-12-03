@@ -106,7 +106,7 @@ export function Shell({ children }: { children: ReactNode }) {
           </button>
           <ProductSwitcher current="os" lang={lang} />
           {me.branches.length > 1 && (
-            <select aria-label={t('nav.branch')} value={me.branch_id} onChange={(e) => setBranch(e.target.value)} className="min-h-[36px] rounded-md border border-slate-300 px-2 text-sm">
+            <select aria-label={t('nav.branch')} value={me.branch_id} onChange={(e) => setBranch(e.target.value)} className="min-h-[36px] w-0 min-w-0 flex-1 truncate rounded-md border border-slate-300 bg-white px-2 text-sm md:w-auto md:max-w-xs md:flex-none">
               {me.branches.map((b) => (
                 <option key={b.id} value={b.id}>
                   {b.name}
@@ -114,8 +114,8 @@ export function Shell({ children }: { children: ReactNode }) {
               ))}
             </select>
           )}
-          <div className="flex-1" />
-          <select aria-label={t('settings.language')} value={lang} onChange={(e) => void setLang(e.target.value as Lang)} className="min-h-[44px] max-w-[7.5rem] rounded-md border border-slate-300 bg-white px-2 text-sm md:min-h-[36px]">
+          <div className={cx('flex-1', me.branches.length > 1 && 'hidden md:block')} />
+          <select aria-label={t('settings.language')} value={lang} onChange={(e) => void setLang(e.target.value as Lang)} className="min-h-[44px] max-w-[7.5rem] shrink-0 rounded-md border border-slate-300 bg-white px-2 text-sm md:min-h-[36px]">
             {LANGUAGES.map((l) => (
               <option key={l} value={l}>
                 {LANGUAGE_NAMES[l]}

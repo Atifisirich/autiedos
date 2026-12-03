@@ -5,6 +5,7 @@ import { useApp } from '@/lib/app';
 import { download, post, useApi } from '@/lib/api';
 import { useLookups, opts, sectionLabel } from '@/lib/lookups';
 import { Badge, Button, Card, ErrorBox, Field, Input, Modal, PageHeader, Select, StatusBadge, Table, Tabs, cx, useAction } from '@/components/ui';
+import { localToday } from '@/lib/today';
 
 const DAYS = [1, 2, 3, 4, 5, 6];
 
@@ -21,12 +22,12 @@ export default function Timetable() {
   }, [lk, by, id]);
   const grid = useApi<any>(id ? `/timetable/grid?by=${by}&id=${id}${version ? `&version_id=${version}` : ''}` : null);
   const workload = useApi<any[]>(tab === 'workload' ? `/timetable/workload${version ? `?version_id=${version}` : ''}` : null);
-  const [freeQ, setFreeQ] = useState({ date: new Date().toISOString().slice(0, 10), period_seq: '1' });
+  const [freeQ, setFreeQ] = useState({ date: localToday(), period_seq: '1' });
   const free = useApi<any[]>(tab === 'free' ? `/timetable/free-teachers?date=${freeQ.date}&period_seq=${freeQ.period_seq}` : null);
   const a = useAction();
   const [genName, setGenName] = useState('');
   const [publishOpen, setPublishOpen] = useState(false);
-  const [effective, setEffective] = useState(new Date().toISOString().slice(0, 10));
+  const [effective, setEffective] = useState(localToday());
   const [drag, setDrag] = useState<string | null>(null);
   const [clashes, setClashes] = useState<any[] | null>(null);
   const v = grid.data?.version;

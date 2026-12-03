@@ -32,7 +32,7 @@ export default function Settings() {
         </Card>
         <Card title={t('settings.notifications')}>
           <p className="mb-2 text-xs text-slate-500">{t('settings.notificationsHint')}</p>
-          <Table rows={prefs.data} rowKey={(r) => r.event_key} columns={[{ key: 'event_key', header: t('settings.event'), render: (r) => t(`event.${r.event_key}`) }, { key: 'channels', header: t('settings.channels'), render: (r) => (r.channels ?? []).map((c: string) => <Badge key={c}>{t(`channel.${c}`)}</Badge>) }, { key: 'muted', header: t('settings.receive'), render: (r) => (r.optional ? <Checkbox label="" aria-label={t(`event.${r.event_key}`)} checked={!r.muted} onChange={async (e) => (await a.run(() => post('/notification-prefs', { event_key: r.event_key, muted: !e.target.checked }))) && prefs.reload()} /> : <span className="text-xs text-slate-500">{t('settings.required')}</span>) }]} />
+          <Table rows={prefs.data} rowKey={(r) => r.event_key} columns={[{ key: 'event_key', header: t('settings.event'), render: (r) => eventName(t, r.event_key) }, { key: 'channels', header: t('settings.channels'), render: (r) => (r.channels ?? []).map((c: string) => <Badge key={c}>{t(`channel.${c}`)}</Badge>) }, { key: 'muted', header: t('settings.receive'), render: (r) => (r.optional ? <Checkbox label="" aria-label={eventName(t, r.event_key)} checked={!r.muted} onChange={async (e) => (await a.run(() => post('/notification-prefs', { event_key: r.event_key, muted: !e.target.checked }))) && prefs.reload()} /> : <span className="text-xs text-slate-500">{t('settings.required')}</span>) }]} />
         </Card>
         <Card title={t('settings.devices')}>
           <Table rows={devices.data} columns={[{ key: 'device_name', header: t('settings.device'), render: (r) => (r.device_name ? deviceLabel(r.device_name) : r.is_session ? t('settings.browserSession') : r.platform) }, { key: 'platform', header: t('settings.platform') }, { key: 'last_seen_at', header: t('settings.lastSeen'), render: (r) => <DateText value={r.last_seen_at} withTime /> }, { key: 'act', header: '', render: (r) => (r.revoked_at ? <Badge>{t('settings.signedOut')}</Badge> : <Button size="sm" variant="ghost" onClick={async () => (await a.run(() => post(`/devices/${r.id}/revoke`))) && devices.reload()}>{t('settings.signOutDevice')}</Button>) }]} />
@@ -46,6 +46,14 @@ export default function Settings() {
       <ErrorBox error={a.error} />
     </div>
   );
+}
+
+/** Name of a notification event; events added by the school designer (e.g. absence.extended) have no catalogue entry. */
+function eventName(t: (k: string) => string, key: string): string {
+  const v = t(`event.${key}`);
+  if (v !== `event.${key}`) return v;
+  const s = key.replace(/[._]+/g, ' ');
+  return s.charAt(0).toUpperCase() + s.slice(1);
 }
 
 /** "Chrome · Android" from a browser's user agent; names that are not user agents (a phone's model) are shown as they are. */

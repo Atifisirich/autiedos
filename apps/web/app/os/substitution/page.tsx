@@ -5,12 +5,13 @@ import { useApp } from '@/lib/app';
 import { post, useApi } from '@/lib/api';
 import { useLookups, opts } from '@/lib/lookups';
 import { Badge, Button, Card, DateText, ErrorBox, Field, Input, PageHeader, Select, StatusBadge, Table, Tabs, useAction } from '@/components/ui';
+import { localToday } from '@/lib/today';
 
 export default function Substitution() {
   const { t, can } = useApp();
   const lk = useLookups();
   const [tab, setTab] = useState(can('substitution', 'view', 3) ? 'board' : 'mine');
-  const [date, setDate] = useState(new Date().toISOString().slice(0, 10));
+  const [date, setDate] = useState(localToday());
   const board = useApi<any[]>(tab === 'board' ? `/substitution?date=${date}` : null);
   const mine = useApi<any[]>(tab === 'mine' ? '/substitution/mine' : null);
   const reports = useApi<any>(tab === 'reports' ? '/substitution/reports' : null);

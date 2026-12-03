@@ -264,6 +264,7 @@ aiAction.recovery_plan | Recovery plan | पुनर्प्राप्ति
 aiAction.weekly_insight | Weekly insight | साप्ताहिक जानकारी | వారపు సమాచారం
 aiAction.ask_question | Ask a question | प्रश्न पूछें | ప్రశ్న అడగండి
 aiAction.help_bot | Help bot | सहायता बॉट | సహాయ బాట్
+aiAction.designer_plan | AI school designer plan | AI स्कूल डिज़ाइनर योजना | AI పాఠశాల డిజైనర్ ప్రణాళిక
 ledgerKind.allowance | Monthly allowance | मासिक कोटा | నెలవారీ కోటా
 ledgerKind.usage | Used | उपयोग | వాడకం
 ledgerKind.topup | Top-up | टॉप-अप | టాప్-అప్

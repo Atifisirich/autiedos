@@ -6,6 +6,7 @@ import { STUDENT_MARKS } from '@autoed/shared';
 import { useApp } from '@/lib/app';
 import { post, useApi } from '@/lib/api';
 import { Badge, Button, Card, ErrorBox, Field, Input, Loading, PageHeader, Select, Table, Tabs, cx, useAction } from '@/components/ui';
+import { localToday } from '@/lib/today';
 
 const NEXT: Record<string, string> = { present: 'absent', absent: 'late', late: 'half_day', half_day: 'on_duty', on_duty: 'leave', leave: 'present' };
 const TONE: Record<string, string> = { present: 'bg-green-50 border-green-200', absent: 'bg-red-50 border-red-300', late: 'bg-amber-50 border-amber-300', half_day: 'bg-amber-50 border-amber-200', on_duty: 'bg-blue-50 border-blue-200', leave: 'bg-slate-100 border-slate-300' };
@@ -16,9 +17,11 @@ export default function StudentAttendance() {
   const [tab, setTab] = useState('mark');
   const sections = useApi<{ id: string; name: string; mode: string }[]>('/student-attendance/sections');
   const [section, setSection] = useState(sp.get('section') ?? '');
-  const today = new Date().toISOString().slice(0, 10);
+  const today = localToday();
   const [date, setDate] = useState(today);
   const sec = sections.data?.find((s) => s.id === section);
+  // a class teacher with one section does not have to pick it every morning
+  useEffect(() => { if (!section && sections.data?.length === 1) setSection(sections.data[0]!.id); }, [sections.data]); // eslint-disable-line react-hooks/exhaustive-deps
   const sessionKeys = sec?.mode === 'daily_twice' ? ['am', 'pm'] : sec?.mode === 'period' ? Array.from({ length: 8 }, (_, i) => `p${i + 1}`) : ['day'];
   const [session, setSession] = useState('day');
   useEffect(() => { setSession(sessionKeys[0]!); }, [section]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -45,7 +48,7 @@ export default function StudentAttendance() {
           </div>
           {section && !roster.data && <Loading />}
           {roster.data && (
-            <Card title={`${roster.data.section.class_name} ${roster.data.section.name}`} actions={<div className="flex flex-wrap gap-1">{STUDENT_MARKS.map((m) => <Badge key={m}>{t(`mark.${m}`)}: {counts[m] ?? 0}</Badge>)}</div>}>
+            <Card title={String(roster.data.section.name).toLowerCase().startsWith(String(roster.data.section.class_name ?? '').toLowerCase()) ? roster.data.section.name : `${roster.data.section.class_name} ${roster.data.section.name}`} actions={<div className="flex flex-wrap gap-1">{STUDENT_MARKS.map((m) => <Badge key={m}>{t(`mark.${m}`)}: {counts[m] ?? 0}</Badge>)}</div>}>
               <p className="mb-3 text-xs text-slate-500">{t('studentAtt.tapHint')}</p>
               <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5">
                 {roster.data.students.map((s: any) => (

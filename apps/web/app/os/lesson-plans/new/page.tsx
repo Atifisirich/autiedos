@@ -7,6 +7,7 @@ import { post, useApi } from '@/lib/api';
 import { useLookups, sectionLabel } from '@/lib/lookups';
 import { useCurriculum } from '@/lib/curriculum';
 import { Button, Card, Checkbox, ErrorBox, Field, Grid, Input, PageHeader, Select, Textarea, useAction } from '@/components/ui';
+import { localToday } from '@/lib/today';
 
 const MODELS = ['5E', 'gradual_release', 'experiential', 'inquiry', 'direct', 'flipped', 'school'] as const;
 const RESOURCES = ['smart_board', 'lab', 'projector'] as const;
@@ -17,7 +18,7 @@ export default function NewPlan() {
   const router = useRouter();
   const lk = useLookups();
   const a = useAction();
-  const [f, setF] = useState({ section_ids: sp.get('section') ? [sp.get('section')!] : ([] as string[]), subject_id: sp.get('subject') ?? '', topic_id: '', plan_date: sp.get('date') ?? new Date().toISOString().slice(0, 10), period_count: 1, period_minutes: 40, teaching_model: '5E' as string, resources: [] as string[], ability_mix: 'mixed', notes: '', language: lang });
+  const [f, setF] = useState({ section_ids: sp.get('section') ? [sp.get('section')!] : ([] as string[]), subject_id: sp.get('subject') ?? '', topic_id: '', plan_date: sp.get('date') ?? localToday(), period_count: 1, period_minutes: 40, teaching_model: '5E' as string, resources: [] as string[], ability_mix: 'mixed', notes: '', language: lang });
   const { chapters } = useCurriculum(lk, f.section_ids[0] ?? '', f.subject_id);
   const quote = useApi<{ credits: number; balance: number }>(`/lesson-plans/quote?action=daily_plan&units=${f.period_count}`);
   const secName = (id: string) => { const s = lk?.sections.find((x) => x.id === id); return s ? sectionLabel(lk, s) : ''; };

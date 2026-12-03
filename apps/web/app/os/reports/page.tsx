@@ -7,6 +7,7 @@ import { get, post, useApi } from '@/lib/api';
 import { AutoTable, cell } from '@/components/auto-table';
 import { ValueView } from '@/components/value-editor';
 import { Button, Card, ErrorBox, Field, Grid, Input, Modal, PageHeader, Select, Stat, Table, Tabs, useAction } from '@/components/ui';
+import { localToday } from '@/lib/today';
 
 export default function Reports() {
   const { t } = useApp();
@@ -76,7 +77,7 @@ function Builder() {
   const meta = useApi<{ datasets: Record<string, string[]> }>('/reports');
   const saved = useApi<any[]>('/reports/saved');
   const a = useAction();
-  const today = new Date().toISOString().slice(0, 10);
+  const today = localToday();
   const [cfg, setCfg] = useState({ dataset: '', columns: [] as string[], filters: [] as { column: string; op: string; value: string }[], group_by: '', chart: 'table' });
   const [range, setRange] = useState({ from: new Date(Date.now() - 30 * 864e5).toISOString().slice(0, 10), to: today });
   const [name, setName] = useState('');

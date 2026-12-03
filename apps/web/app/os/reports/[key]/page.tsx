@@ -5,12 +5,13 @@ import { download, post, useApi } from '@/lib/api';
 import { useLookups, opts } from '@/lib/lookups';
 import { AutoTable } from '@/components/auto-table';
 import { Button, Card, ErrorBox, Field, Grid, Input, Modal, PageHeader, Select, useAction } from '@/components/ui';
+import { localToday } from '@/lib/today';
 
 export default function ReportView({ params }: { params: Promise<{ key: string }> }) {
   const { key } = use(params);
   const { t, me } = useApp();
   const lk = useLookups();
-  const [f, setF] = useState({ from: new Date(Date.now() - 30 * 864e5).toISOString().slice(0, 10), to: new Date().toISOString().slice(0, 10), wing_id: '', department_id: '', branch_id: '' });
+  const [f, setF] = useState({ from: new Date(Date.now() - 30 * 864e5).toISOString().slice(0, 10), to: localToday(), wing_id: '', department_id: '', branch_id: '' });
   const qs = new URLSearchParams(Object.entries(f).filter(([, v]) => v)).toString();
   const r = useApi<{ columns: { key: string; header: string }[]; rows: any[] }>(`/reports/${key}?${qs}`);
   const a = useAction();
@@ -27,7 +28,7 @@ export default function ReportView({ params }: { params: Promise<{ key: string }
           {(me?.branches.length ?? 0) > 1 && <Select aria-label={t('common.branch')} value={f.branch_id} onChange={(e) => setF({ ...f, branch_id: e.target.value })} placeholder={t('common.thisBranch')} options={(me?.branches ?? []).map((b) => ({ value: b.id, label: b.name }))} className="w-44" />}
         </div>
         <ErrorBox error={r.error} />
-        <AutoTable rows={r.data?.rows} columns={r.data?.columns} />
+        {!r.error && <AutoTable rows={r.data?.rows} columns={r.data?.columns} />}
       </Card>
       <Modal open={sched.open} onClose={() => setSched({ ...sched, open: false })} title={t('reports.schedule')}>
         <div className="space-y-3">

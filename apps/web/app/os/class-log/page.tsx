@@ -6,12 +6,13 @@ import { post, useApi } from '@/lib/api';
 import { useLookups, opts, sectionLabel } from '@/lib/lookups';
 import { useCurriculum } from '@/lib/curriculum';
 import { Badge, Button, Card, Checkbox, DateText, ErrorBox, Field, Grid, Input, PageHeader, Select, Table, Tabs, Textarea, useAction } from '@/components/ui';
+import { localToday } from '@/lib/today';
 
 export default function ClassLog() {
   const { t, can } = useApp();
   const lk = useLookups();
   const [tab, setTab] = useState('log');
-  const today = new Date().toISOString().slice(0, 10);
+  const today = localToday();
   const [f, setF] = useState({ section_id: '', subject_id: '', date: today, period_seq: 1, topic_id: '', taught_as_planned: true, topic_text: '', classwork: '', remarks: '', hw: false, hw_desc: '', hw_due: today, hw_min: 20 });
   const { chapters } = useCurriculum(lk, f.section_id, f.subject_id);
   const log = useApi<any>(f.section_id && tab === 'log' ? `/class-log?section_id=${f.section_id}` : null);

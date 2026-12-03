@@ -24,7 +24,7 @@ export default function NewRecordPage({ params }: { params: Promise<{ key: strin
     setError(null);
     try {
       const r = await recordsApi<{ record: RecordItem }>('POST', `/objects/${key}/records`, { data });
-      router.push(`/records/${key}/${r.record.id}`);
+      router.replace(`/records/${key}/${r.record.id}`);
     } catch (e) {
       setError(errorText(t, e));
       setBusy(false);
