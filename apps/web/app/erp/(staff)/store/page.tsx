@@ -12,6 +12,8 @@ async function sell(fd: FormData) {
   const ctx = await requireCap('inventory', 'write');
   const counter = str(fd, 'counter') ?? 'canteen';
   const lines = [1, 2, 3, 4].map((n) => { const it = str(fd, `item${n}`); if (!it) return null; const [item_id, name, price] = it.split('|'); return { item_id, name, price: Number(price), qty: Number(str(fd, `qty${n}`) ?? 1) }; }).filter(Boolean);
+  if (!lines.length) go(`/erp/store?tab=${counter}`, 'Choose at least one item.', 'err');
+  if (str(fd, 'payment_mode') === 'wallet' && !str(fd, 'student_id')) go(`/erp/store?tab=${counter}`, 'A walk-in has no wallet: choose the student, or take cash or UPI.', 'err');
   const { error } = await erp(ctx.sb).rpc('pos_sale', { p: { counter, student_id: str(fd, 'student_id'), payment_mode: str(fd, 'payment_mode'), lines } });
   go(`/erp/store?tab=${counter}`, error ? error.message : 'Sale recorded.', error ? 'err' : 'ok');
 }
