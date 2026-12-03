@@ -167,9 +167,11 @@ try {
   await a.waitForSelector('text=Campaign sent to', { timeout: 120000 });
   ok('Campaign sends and reports delivered counts', true);
 
-  // Kanban drag from Connected to Interested.
+  // Kanban: Connected (or New) to Interested.
   await go(a, '/crm/leads?view=kanban&phase=enquiry');
-  const card = a.locator("section[aria-label='Connected'] article").first();
+  // Connected is usually filled by crm-e2e.mjs; on a demo reused many times (and rolled over) it can be empty, then take New
+  const from = (await a.locator("section[aria-label='Connected'] article").count()) ? 'Connected' : 'New';
+  const card = a.locator(`section[aria-label='${from}'] article`).first();
   const name = await card.locator('a').innerText();
   // touch screens cannot drag: at phone width the card's "Move to" select does the same move
   if (WIDTH < 500) await card.locator('select').selectOption({ label: 'Interested' });
@@ -184,6 +186,8 @@ try {
   await a.click("button:has-text('Create year')");
   await a.waitForSelector('text=carried forward as prospects');
   await settle(a);
+  // the year pickers reload with the shell after the rollover; wait for the new year to appear there (it raced before)
+  await a.waitForFunction((y) => [...document.querySelectorAll('select[aria-label="Academic year"]')].some((x) => x.textContent.includes(y)), newYear, { timeout: 15000 }).catch(() => undefined);
   ok('Rollover creates the next academic year and carries families forward', (await a.locator('header select[aria-label="Academic year"]').innerText()).includes(newYear) || (await a.locator('aside select[aria-label="Academic year"]').innerText()).includes(newYear), newYear);
 
   ok('No page errors, console errors or server errors on the way', problems.length === 0, problems.slice(0, 3).join(' | '));
