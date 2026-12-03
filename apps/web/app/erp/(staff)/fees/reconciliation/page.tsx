@@ -1,4 +1,5 @@
-import { requireCap } from '@/lib/erp/ctx';
+import { redirect } from 'next/navigation';
+import { getCtx } from '@/lib/erp/ctx';
 import { erp } from '@/lib/erp/db';
 import { Page, Card, Empty, Badge, Stat } from '@/components/erp/ui';
 import { inr, fdate } from '@/lib/erp/fmt';
@@ -7,7 +8,9 @@ import { importBankLines, matchBankLine } from '../actions';
 export const metadata = { title: 'Bank reconciliation' };
 type L = { id: string; date: string; description: string | null; reference: string | null; amount: number; status: string };
 export default async function Recon() {
-  const ctx = await requireCap('fees');
+  // Bank statements are accounts work: fee collectors and anyone with accounting, not every role that may view fee status (class teachers).
+  const ctx = await getCtx();
+  if (!ctx.can('fees', 'write') && !ctx.can('accounting')) redirect('/erp?err=' + encodeURIComponent('You do not have access to that page.'));
   const [{ data: lines }, { data: pays }] = await Promise.all([
     erp(ctx.sb).from('bank_lines').select('*').is('deleted_at', null).order('date', { ascending: false }).limit(500),
     erp(ctx.sb).from('receipt_payments').select('id, mode, amount, reference, cheque_no, receipt:receipts(receipt_no, status)').is('bank_line_id', null).neq('mode', 'cash').is('deleted_at', null).limit(500),

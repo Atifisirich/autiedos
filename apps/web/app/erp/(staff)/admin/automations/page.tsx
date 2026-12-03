@@ -19,7 +19,7 @@ export default async function Automations() {
   const nameOf = new Map(A.map((a) => [a.id, a.name]));
   const have = new Set(A.map((a) => a.recipe_key));
   const can = ctx.can('admin', 'write');
-  const live = ['attendance_not_marked', 'marks_deadline', 'homework_posting_check', 'year_rollover_reminders'];
+  const live = ['attendance_not_marked', 'marks_deadline', 'homework_posting_check', 'year_rollover_reminders', 'fee_reminder_ladder'];
   const eventDriven: Record<string, string> = { absentee_notice: 'runs when a roll call is submitted', cheque_bounced: 'runs when a cheque is marked bounced', concession_approval: 'runs when a concession is requested', leave_and_cover: 'runs when leave is approved', report_card_publish: 'runs at principal sign-off', gate_pass: 'runs when a pickup is requested', bus_delay: 'runs when a driver reports a delay', withdrawal_clearance: 'runs when a TC is requested' };
   return (
     <Page title="Automations and recipes" sub="Triggers, conditions and actions, with a test mode, a run log and a pause switch." actions={<>{can && <form action={runNow}><button className="btn">Run time-based recipes now</button></form>}{ctx.can('admin') && <Link className="btn-ghost" href="/erp/x/approval_rules">Approval rules</Link>}</>}>

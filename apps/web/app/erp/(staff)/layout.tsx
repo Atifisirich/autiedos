@@ -3,7 +3,7 @@ import { Suspense } from 'react';
 import { getCtx, ROLE_LABEL } from '@/lib/erp/ctx';
 import { core, erp } from '@/lib/erp/db';
 import { navFor, PRODUCT } from '@/lib/erp/nav';
-import { CommandPalette, Flash, MobileNav, NavLink, AutoSubmitSelect } from '@/components/erp/client';
+import { CommandPalette, Flash, MenuButton, SubmitterField, MobileNav, NavLink, AutoSubmitSelect } from '@/components/erp/client';
 import { setFilter, signOut } from '@/lib/erp/actions';
 import '@/components/erp/erp.css';
 
@@ -40,10 +40,23 @@ export default async function ErpStaffLayout({ children }: { children: React.Rea
               ))}
             </div>
           ))}
+          <div className="border-t border-line pt-3 lg:hidden">
+            <div className="px-3 pb-1 text-[11px] font-semibold uppercase tracking-wide text-muted">{ctx.name} · {ROLE_LABEL[ctx.role] ?? ctx.role}</div>
+            {((!ctx.orgUser.home_branch_id && ctx.branches.length > 1) || ctx.years.length > 1) && (
+              <form action={setFilter} className="space-y-2 px-3 py-2 sm:hidden">
+                {!ctx.orgUser.home_branch_id && ctx.branches.length > 1 && (
+                  <AutoSubmitSelect name="branch" label="Branch filter" value={ctx.branchId ?? ''} options={[{ value: '', label: 'All branches' }, ...ctx.branches.map((b) => ({ value: b.id, label: b.name }))]} />
+                )}
+                {ctx.years.length > 1 && <AutoSubmitSelect name="year" label="Academic year filter" value={ctx.year?.id ?? ''} options={ctx.years.map((y) => ({ value: y.id, label: y.name }))} />}
+              </form>
+            )}
+            <NavLink href="/erp/account">My account</NavLink>
+            <form action={signOut}><button className="erp-navlink block w-full rounded-lg px-3 py-1.5 text-left text-sm text-ink hover:bg-paper">Sign out</button></form>
+          </div>
         </nav>
       </MobileNav>
       <header className="no-print sticky top-0 z-30 flex items-center gap-2 border-b border-line bg-white/95 px-4 py-2 backdrop-blur">
-        <div className="lg:hidden" />
+        <MenuButton />
         <Suspense><CommandPalette pages={pages} /></Suspense>
         <div className="ml-auto flex shrink-0 items-center gap-2">
           <form action={setFilter} className="hidden items-center gap-2 sm:flex">
@@ -62,6 +75,7 @@ export default async function ErpStaffLayout({ children }: { children: React.Rea
       </header>
       <main>{children}</main>
       <Suspense><Flash /></Suspense>
+      <SubmitterField />
     </div>
   );
 }

@@ -1,6 +1,6 @@
 'use server';
 import { getCtx } from '@/lib/erp/ctx';
-import { core, erp } from '@/lib/erp/db';
+import { core, erp, notifyUsers } from '@/lib/erp/db';
 import { go, str, numv, today, inr } from '@/lib/erp/fmt';
 import { balance, billable, lateFine, type Demand, type FineRule } from '@autoed/shared/erp';
 
@@ -90,15 +90,19 @@ export async function logFollowup(fd: FormData) {
   const ctx = await getCtx();
   const student = str(fd, 'student_id')!;
   const type = str(fd, 'type') ?? 'call';
+  let reached = 0;
   await erp(ctx.sb).from('fee_followups').insert({ student_id: student, type, note: str(fd, 'note'), promise_date: str(fd, 'promise_date'), promise_amount: numv(fd, 'promise_amount'), by_name: ctx.name, by_user_id: ctx.user.id });
   if (type === 'message') {
     const { data: s } = await core(ctx.sb).from('students').select('first_name, household_id').eq('id', student).single();
     const { data: gs } = await core(ctx.sb).from('guardians').select('user_id').eq('household_id', (s as { household_id: string } | null)?.household_id ?? '00000000-0000-0000-0000-000000000000').not('user_id', 'is', null);
     const amount = str(fd, 'amount');
-    const notes = ((gs ?? []) as { user_id: string }[]).map((g) => ({ user_id: g.user_id, product_key: 'erp', event_key: 'fee_due', title: `Fee reminder for ${(s as { first_name: string } | null)?.first_name}`, body: `Rs ${amount} is pending. You can pay in the app.`, link: '/erp/parent/fees', dedupe_key: `fee:${student}:${today()}:${g.user_id}` }));
-    if (notes.length) await core(ctx.sb).from('notifications').upsert(notes, { onConflict: 'org_id,user_id,dedupe_key', ignoreDuplicates: true }); // never two reminders for the same trigger
+    const notes = ((gs ?? []) as { user_id: string }[]).map((g) => ({ user_id: g.user_id, product_key: 'erp', event_key: 'fee_due', title: `Fee reminder for ${(s as { first_name: string } | null)?.first_name}`, body: `Rs ${Number(amount ?? 0).toLocaleString('en-IN')} is pending. You can pay in the app.`, link: '/erp/parent/fees', dedupe_key: `fee:${student}:${today()}:${g.user_id}` }));
+    const { error } = await notifyUsers(ctx.sb, notes); // never two reminders for the same trigger (dedupe_key)
+    if (error) go('/erp/fees/dues', `The reminder could not be sent: ${error}`, 'err');
+    reached = notes.length;
   }
-  go('/erp/fees/dues', type === 'message' ? 'Reminder sent.' : 'Follow-up logged.');
+  if (type === 'message' && !reached) go('/erp/fees/dues', 'No parent of this student uses the app yet, so no reminder was sent. The follow-up is logged; please call the family.', 'err');
+  go('/erp/fees/dues', type === 'message' ? `Reminder sent to ${reached} parent${reached === 1 ? '' : 's'} in the app.` : 'Follow-up logged.');
 }
 
 export async function requestReversal(fd: FormData) {
@@ -112,6 +116,7 @@ export async function requestReversal(fd: FormData) {
 export async function chequeAction(fd: FormData) {
   const ctx = await getCtx();
   const id = str(fd, 'id')!, action = str(fd, 'action');
+  if (!action || !['deposited', 'cleared', 'bounced'].includes(action)) go('/erp/fees/cheques', 'Choose Deposited, Cleared or Bounced.', 'err');
   if (action === 'bounced') {
     const { error } = await erp(ctx.sb).rpc('bounce_cheque', { p_payment: id, p_fine: numv(fd, 'fine') ?? 0 });
     go('/erp/fees/cheques', error ? error.message : 'Cheque marked bounced. The receipt was reversed and the family notified.', error ? 'err' : 'ok');

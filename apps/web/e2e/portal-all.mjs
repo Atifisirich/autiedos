@@ -23,7 +23,7 @@ const web = join(here, '..');
 const DB = process.env.DATABASE_URL;
 if (!DB) throw new Error('DATABASE_URL is required (your own database: it is emptied and rebuilt)');
 const PORT = Number(process.env.PORTAL_WEB_PORT ?? 3751);
-const stackUrl = 'http://127.0.0.1:3650';
+const stackUrl = `http://127.0.0.1:${process.env.PORTAL_STACK_PORT ?? 3650}`; // ports: PORTAL_STACK_PORT, PORTAL_PGRST_PORT, PORTAL_PGRST_ADMIN_PORT
 const env = {
   ...process.env, NEXT_PUBLIC_SUPABASE_URL: stackUrl, NEXT_PUBLIC_SUPABASE_ANON_KEY: ANON_KEY, NEXT_PUBLIC_PORTAL_DEV_AUTH: '1',
   ERP_PAYMENTS_PROVIDER: 'mock', ERP_SERVER_DATABASE_URL: DB, ERP_SERVER_SET_ROLE: '1', BASE_URL: `http://127.0.0.1:${PORT}`, STACK_URL: stackUrl, NEXT_TELEMETRY_DISABLED: '1',

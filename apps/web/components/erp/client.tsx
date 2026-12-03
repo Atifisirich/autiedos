@@ -3,6 +3,28 @@ import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 
+/**
+ * Forms with several submit buttons (Approve / Reject, Deposited / Cleared / Bounced, Publish ...) tell the server action which one was
+ * pressed through the button's name and value. The server action received the form without the pressed button (QA, docs/qa-erp.md), so
+ * the choice was lost (a cheque's status was cleared, a rejection did nothing). This copies the pressed button's name and value into a
+ * hidden field of its form before the submit event, which every submit path includes.
+ */
+export function SubmitterField() {
+  useEffect(() => {
+    const onClick = (e: MouseEvent) => {
+      const b = (e.target as HTMLElement | null)?.closest?.('button[name]') as HTMLButtonElement | null;
+      const form = b?.form;
+      if (!b || !form || b.type !== 'submit' || !b.name) return;
+      let h = form.querySelector<HTMLInputElement>(`input[type=hidden][data-submitter="${CSS.escape(b.name)}"]`);
+      if (!h) { h = document.createElement('input'); h.type = 'hidden'; h.name = b.name; h.dataset.submitter = b.name; form.prepend(h); }
+      h.value = b.value;
+    };
+    document.addEventListener('click', onClick, true);
+    return () => document.removeEventListener('click', onClick, true);
+  }, []);
+  return null;
+}
+
 /** Toast for the ?ok= / ?err= message that server actions redirect with. */
 export function Flash() {
   const sp = useSearchParams();
@@ -100,16 +122,30 @@ export function CommandPalette({ pages }: { pages: Hit[] }) {
   );
 }
 
+/** Opens the phone sidebar; sits inside the sticky header (MobileNav listens for the event). */
+export function MenuButton() {
+  return <button type="button" className="btn-ghost btn-sm shrink-0 lg:hidden" onClick={() => window.dispatchEvent(new Event('erp:menu'))} aria-label="Open menu">Menu</button>;
+}
+
 /** Collapsible sidebar on phones. */
 export function MobileNav({ children }: { children: ReactNode }) {
   const [open, setOpen] = useState(false);
   const path = usePathname();
   useEffect(() => setOpen(false), [path]);
+  useEffect(() => {
+    const show = () => setOpen(true);
+    const esc = (e: KeyboardEvent) => { if (e.key === 'Escape') setOpen(false); };
+    window.addEventListener('erp:menu', show);
+    window.addEventListener('keydown', esc);
+    return () => { window.removeEventListener('erp:menu', show); window.removeEventListener('keydown', esc); };
+  }, []);
   return (
     <>
-      <button type="button" className="btn-ghost btn-sm lg:hidden" onClick={() => setOpen(true)} aria-label="Open menu">Menu</button>
       {open && <div className="fixed inset-0 z-40 bg-black/30 lg:hidden" onClick={() => setOpen(false)} />}
-      <aside className={`no-print fixed inset-y-0 left-0 z-40 w-60 transform overflow-y-auto border-r border-line bg-white transition-transform lg:translate-x-0 ${open ? 'translate-x-0' : '-translate-x-full'}`}>{children}</aside>
+      <aside className={`no-print fixed inset-y-0 left-0 z-50 w-64 max-w-[85vw] transform overflow-y-auto border-r border-line bg-white transition-transform lg:z-40 lg:w-60 lg:translate-x-0 ${open ? 'translate-x-0' : '-translate-x-full'}`}>
+        {open && <button type="button" className="btn-ghost btn-sm absolute right-2 top-2 lg:hidden" onClick={() => setOpen(false)} aria-label="Close menu">Close</button>}
+        {children}
+      </aside>
     </>
   );
 }
@@ -117,5 +153,5 @@ export function MobileNav({ children }: { children: ReactNode }) {
 export function NavLink({ href, children }: { href: string; children: ReactNode }) {
   const path = usePathname();
   const active = href === '/erp' ? path === '/erp' : path === href || path.startsWith(href + '/');
-  return <Link href={href} className={`block rounded-lg px-3 py-1.5 text-sm ${active ? 'bg-brand-soft font-semibold text-brand-dark' : 'text-ink hover:bg-paper'}`}>{children}</Link>;
+  return <Link href={href} className={`erp-navlink block rounded-lg px-3 py-1.5 text-sm ${active ? 'bg-brand-soft font-semibold text-brand-dark' : 'text-ink hover:bg-paper'}`}>{children}</Link>;
 }

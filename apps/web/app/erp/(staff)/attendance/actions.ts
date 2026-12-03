@@ -1,7 +1,7 @@
 'use server';
 import { revalidatePath } from 'next/cache';
 import { getCtx } from '@/lib/erp/ctx';
-import { core } from '@/lib/erp/db';
+import { core, erp, notifyUsers } from '@/lib/erp/db';
 import { today, go, str, errMsg } from '@/lib/erp/fmt';
 import { addDays } from '@/lib/erp/calendar';
 
@@ -41,7 +41,7 @@ export async function submitRoll(sectionId: string, date: string, session: strin
       for (const s of sl) for (const g of ((gs ?? []) as { household_id: string; user_id: string }[]).filter((x) => x.household_id === s.household_id)) {
         notes.push({ user_id: g.user_id, product_key: 'erp', event_key: 'absent', title: `${s.first_name} was marked absent`, body: `On ${date}. Reply with the reason or apply for leave in the app.`, link: '/erp/parent/requests', dedupe_key: `absent:${s.id}:${date}:${g.user_id}` });
       }
-      if (notes.length) await sb.from('notifications').upsert(notes, { onConflict: 'org_id,user_id,dedupe_key', ignoreDuplicates: true });
+      if (notes.length) await notifyUsers(ctx.sb, notes as Record<string, unknown>[]); // a second save the same day does not notify twice (dedupe_key)
       // Chronic absence: three consecutive days (ATT-08)
       const { data: recent } = await sb.from('student_attendance_marks').select('student_id, date, status').in('student_id', newlyAbsent).eq('session_key', 'day').gte('date', addDays(date, -7)).is('deleted_at', null).order('date', { ascending: false });
       const rec = (recent ?? []) as { student_id: string; status: string }[];
@@ -59,8 +59,18 @@ export async function submitRoll(sectionId: string, date: string, session: strin
 export async function markStaff(fd: FormData) {
   const ctx = await getCtx();
   const date = str(fd, 'date') ?? today();
-  const rows = [...fd.entries()].filter(([k, v]) => k.startsWith('s_') && v).map(([k, v]) => ({ staff_id: k.slice(2), date, status: String(v), source: 'manual', branch_id: ctx.branchId ?? ctx.orgUser.home_branch_id }));
+  const rows = [...fd.entries()].filter(([k, v]) => k.startsWith('s_') && v).map(([k, v]) => ({ staff_id: k.slice(2), status: String(v) }));
   if (!rows.length) go(`/erp/attendance/staff?date=${date}`, 'Nothing to save.', 'err');
-  const { error } = await core(ctx.sb).from('staff_attendance').upsert(rows, { onConflict: 'org_id,staff_id,date' });
+  // erp.mark_staff_attendance: core.staff_attendance is written by the OS and its policies refuse an ERP-only school (docs/qa-erp.md).
+  const { error } = await erp(ctx.sb).rpc('mark_staff_attendance', { p_date: date, p_rows: rows });
   go(`/erp/attendance/staff?date=${date}`, error ? error.message : 'Staff attendance saved.', error ? 'err' : 'ok');
+}
+
+/** A parent's leave request for their child (portal): the class teacher or the leave approver decides (erp.decide_student_leave). */
+export async function decideStudentLeave(fd: FormData) {
+  const ctx = await getCtx();
+  const decision = str(fd, 'decision');
+  if (decision !== 'approve' && decision !== 'reject') go('/erp/attendance', 'Choose Approve or Reject.', 'err');
+  const { error } = await erp(ctx.sb).rpc('decide_student_leave', { p_request: str(fd, 'id'), p_ok: decision === 'approve', p_note: str(fd, 'note') });
+  go('/erp/attendance', error ? error.message : decision === 'approve' ? 'Leave approved. The family has been told, and roll call will show the days as on leave.' : 'Leave not approved. The family has been told.', error ? 'err' : 'ok');
 }

@@ -36,3 +36,22 @@
 @media print { .erp { background: #fff; } .erp .no-print { display: none !important; } .erp .card { border: none; } .erp aside { display: none !important; } .erp main { margin-left: 0 !important; } }
 .erp .bg-brand { background: var(--erp-brand); }
 .erp .accent-brand { accent-color: var(--erp-brand); }
+/* Phones (QA pass, docs/qa-erp.md). Wide tables scroll inside their own box instead of pushing the whole page sideways. */
+.erp :has(> table.tbl) { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.erp main { min-width: 0; }
+/* Touch screens: 44 px tap targets and 16 px form text (smaller text makes iOS zoom into the field). */
+@media (pointer: coarse), (max-width: 640px) {
+  .erp .btn, .erp .btn-ghost, .erp .btn-danger { min-height: 44px; }
+  .erp .btn-sm { min-height: 44px; padding: 6px 12px; font-size: 13px; }
+  .erp .input, .erp select, .erp textarea, .erp input:not([type=checkbox]):not([type=radio]):not([type=hidden]) { min-height: 44px; font-size: 16px; }
+  .erp .erp-navlink { padding-top: 11px; padding-bottom: 11px; }
+  .erp input[type=checkbox], .erp input[type=radio] { width: 22px; height: 22px; }
+}
+@media (max-width: 640px) { .erp form.flex:not(.flex-nowrap), .erp .flex.gap-2:not(.flex-nowrap):not(.flex-col) { flex-wrap: wrap; } }
+/* A wide table inside a grid cell must not widen the grid track (and the page). */
+.erp .grid > * { min-width: 0; }
+@media (pointer: coarse), (max-width: 640px) {
+  /* Text links: vertical padding on an inline box widens the tap area without moving the layout. */
+  .erp a.link, .erp .tbl td a, .erp a[href^="tel:"], .erp .card > div > a:not(.btn):not(.btn-ghost) { padding-block: 14px; }
+  .erp header button, .erp header a { min-height: 44px; }
+}

@@ -61,3 +61,22 @@ export function jwtPayload(token: string): { sub?: string; exp?: number; email?:
     return null;
   }
 }
+
+/**
+ * In-app notifications for other users (parents, teachers). A plain insert, not an upsert: `insert ... on conflict do nothing` also
+ * applies the read policy of core.notifications to the new row, and staff may only read their own notifications, so every upsert for
+ * someone else failed with a row-level security error (fee reminders, absence alerts, automations: docs/qa-erp.md). A repeat of the same
+ * dedupe_key is a unique violation (23505) and is skipped. Returns how many were sent and the first other error.
+ */
+export async function notifyUsers(sb: Sb, rows: Record<string, unknown>[]): Promise<{ sent: number; error: string | null }> {
+  if (!rows.length) return { sent: 0, error: null };
+  const first = await core(sb).from('notifications').insert(rows);
+  if (!first.error) return { sent: rows.length, error: null };
+  if (first.error.code !== '23505') return { sent: 0, error: first.error.message };
+  let sent = 0, error: string | null = null;
+  for (const r of rows) {
+    const { error: e } = await core(sb).from('notifications').insert(r);
+    if (!e) sent++; else if (e.code !== '23505') error ??= e.message;
+  }
+  return { sent, error };
+}

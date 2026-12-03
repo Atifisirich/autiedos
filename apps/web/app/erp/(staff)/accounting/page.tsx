@@ -29,7 +29,8 @@ async function payExpense(fd: FormData) {
   const { data: v, error } = await erp(ctx.sb).from('vouchers').insert({ voucher_no: `EXP-${Date.now().toString().slice(-7)}`, type: 'payment', narration: e!.description, ref_type: 'expense', ref_id: e!.id, branch_id: e!.branch_id }).select('id').single();
   if (error) go('/erp/accounting?tab=expenses', error.message, 'err');
   const vid = (v as { id: string }).id;
-  const { error: le } = await erp(ctx.sb).from('voucher_lines').insert([{ voucher_id: vid, account_id: e!.account_id, debit: e!.amount, branch_id: e!.branch_id }, { voucher_id: vid, account_id: cr, credit: e!.amount, branch_id: e!.branch_id }]);
+  // Every row carries both debit and credit: a bulk insert fills a key missing from one row with null, not the column default.
+  const { error: le } = await erp(ctx.sb).from('voucher_lines').insert([{ voucher_id: vid, account_id: e!.account_id, debit: e!.amount, credit: 0, branch_id: e!.branch_id }, { voucher_id: vid, account_id: cr, debit: 0, credit: e!.amount, branch_id: e!.branch_id }]);
   if (le) go('/erp/accounting?tab=expenses', le.message, 'err');
   await erp(ctx.sb).from('expenses').update({ status: 'paid' }).eq('id', e!.id);
   go('/erp/accounting?tab=expenses', 'Paid and posted to the ledger.');

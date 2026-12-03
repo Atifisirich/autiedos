@@ -47,7 +47,7 @@ function Inner({ child }: { child: Child }) {
                 </ul>
               </Card>
             )}
-            <p className="text-sm text-slate-700"><Link href="/erp/parent/attendance" className="underline">{L('nav.attendance')}</Link></p>
+            <p className="text-sm text-slate-700"><Link href="/erp/parent/attendance" className="inline-flex min-h-12 items-center underline">{L('nav.attendance')}</Link></p>
           </div>
         )}
       </WithData>

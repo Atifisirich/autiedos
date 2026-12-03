@@ -2,13 +2,13 @@ import { redirect } from 'next/navigation';
 import { csvSafeCell } from '@autoed/shared/security';
 
 /** Indian number format: 1,25,000 */
-export const inr = (n: number | string | null | undefined) => 'Rs ' + Number(n ?? 0).toLocaleString('en-IN', { maximumFractionDigits: 0 });
+export const inr = (n: number | string | null | undefined) => 'Rs\u00a0' + Number(n ?? 0).toLocaleString('en-IN', { maximumFractionDigits: 0 });
 export const num = (n: number | string | null | undefined) => Number(n ?? 0).toLocaleString('en-IN');
 /** Lakh / crore short form for dashboards. */
 export function inrShort(n: number) {
   const a = Math.abs(n);
-  if (a >= 1e7) return `Rs ${(n / 1e7).toFixed(2)} Cr`;
-  if (a >= 1e5) return `Rs ${(n / 1e5).toFixed(2)} L`;
+  if (a >= 1e7) return `Rs\u00a0${(n / 1e7).toFixed(2)} Cr`;
+  if (a >= 1e5) return `Rs\u00a0${(n / 1e5).toFixed(2)} L`;
   return inr(n);
 }
 export const fdate = (d: string | Date | null | undefined) => (d ? new Date(d).toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric', timeZone: 'Asia/Kolkata' }) : '');

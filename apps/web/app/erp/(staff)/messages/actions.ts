@@ -66,14 +66,14 @@ export async function compose(fd: FormData) {
     go('/erp/messages', 'School-wide messages need the principal’s approval. Sent for approval.');
   }
   const n = await deliver(ctx, id);
-  go('/erp/messages', `Sent to ${n} people in the app${channels !== 'app' ? `; ${channels.replace('app,', '')} queued for the provider` : ''}.`);
+  go('/erp/messages', `Sent to ${n} ${n === 1 ? 'person' : 'people'} in the app${channels !== 'app' ? `; ${channels.replace('app,', '')} queued for the provider` : ''}.`);
 }
 
 /** Send messages that were approved in the inbox. */
 export async function sendApproved(fd: FormData) {
   const ctx = await getCtx();
   const n = await deliver(ctx, str(fd, 'id')!);
-  go('/erp/messages', `Sent to ${n} people.`);
+  go('/erp/messages', `Sent to ${n} ${n === 1 ? 'person' : 'people'}.`);
 }
 
 export async function reply(fd: FormData) {

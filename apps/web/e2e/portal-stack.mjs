@@ -43,9 +43,10 @@ export function sessionFor(user, expiresInSec = 3600) {
   };
 }
 
-export async function start({ databaseUrl = process.env.DATABASE_URL, pgrstPort = 3649, port = 3650, bin = process.env.POSTGREST_BIN ?? '/tmp/claude-0/scratch/pgrst/postgrest' } = {}) {
+export async function start({ databaseUrl = process.env.DATABASE_URL, pgrstPort = Number(process.env.PORTAL_PGRST_PORT ?? 3649), port = Number(process.env.PORTAL_STACK_PORT ?? 3650),
+  adminPort = Number(process.env.PORTAL_PGRST_ADMIN_PORT ?? pgrstPort + 100), bin = process.env.POSTGREST_BIN ?? '/tmp/claude-0/scratch/pgrst/postgrest' } = {}) {
   const db = new pg.Pool({ connectionString: databaseUrl, max: 2 });
-  const ROLE = 'portal_authenticator';
+  const ROLE = process.env.PORTAL_AUTH_ROLE ?? 'portal_authenticator'; // roles are cluster-wide: give parallel stacks their own
   await db.query(`do $$ begin if not exists (select 1 from pg_roles where rolname = '${ROLE}') then create role ${ROLE} login noinherit nobypassrls; end if; end $$`);
   await db.query(`grant authenticated, anon to ${ROLE}`);
   const u = new URL(databaseUrl);
@@ -53,7 +54,7 @@ export async function start({ databaseUrl = process.env.DATABASE_URL, pgrstPort 
   u.password = '';
   const proc = spawn(bin, [], {
     env: { ...process.env, PGRST_DB_URI: u.toString(), PGRST_DB_SCHEMAS: 'erp,core', PGRST_DB_ANON_ROLE: 'anon', PGRST_JWT_SECRET: SECRET,
-      PGRST_SERVER_PORT: String(pgrstPort), PGRST_SERVER_HOST: '127.0.0.1', PGRST_ADMIN_SERVER_PORT: String(pgrstPort + 100), PGRST_DB_POOL: '4' },
+      PGRST_SERVER_PORT: String(pgrstPort), PGRST_SERVER_HOST: '127.0.0.1', PGRST_ADMIN_SERVER_PORT: String(adminPort), PGRST_DB_POOL: '4' },
     stdio: ['ignore', 'pipe', 'pipe'],
   });
   let log = '';
@@ -61,7 +62,7 @@ export async function start({ databaseUrl = process.env.DATABASE_URL, pgrstPort 
   proc.stdout.on('data', (b) => { log += String(b); });
   let ready = false;
   for (let i = 0; i < 100 && !ready; i++) {
-    try { ready = (await fetch(`http://127.0.0.1:${pgrstPort + 100}/ready`)).ok; } catch { /* not up yet */ }
+    try { ready = (await fetch(`http://127.0.0.1:${adminPort}/ready`)).ok; } catch { /* not up yet */ }
     if (!ready) await new Promise((r) => setTimeout(r, 200));
   }
   if (!ready) throw new Error(`PostgREST did not start:\n${log}`);
