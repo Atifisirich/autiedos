@@ -13,6 +13,9 @@ export const AI_ACTIONS = [
   'ask_question',
   'help_bot',
   'designer_plan',
+  'lesson_material',
+  'cover_lesson',
+  'catch_up_plan',
 ] as const;
 export type AiAction = (typeof AI_ACTIONS)[number];
 
@@ -35,6 +38,9 @@ export const DEFAULT_COSTS: CostRow[] = [
   { action: 'ask_question', credits: 0, included: true, dailyFairUse: 30 },
   { action: 'help_bot', credits: 0, included: true, dailyFairUse: 50 },
   { action: 'designer_plan', credits: 1, included: false, dailyFairUse: null },
+  { action: 'lesson_material', credits: 0.5, included: false, dailyFairUse: 40 },
+  { action: 'cover_lesson', credits: 0.5, included: false, dailyFairUse: null },
+  { action: 'catch_up_plan', credits: 1, included: false, dailyFairUse: 10 },
 ];
 
 /** Credits for an action. `units` multiplies per-unit actions (e.g. paper sets, periods in a double plan count once). */
@@ -65,10 +71,9 @@ export function checkCredits(action: AiAction, state: CreditState, costs: CostRo
   const cost = creditCost(action, costs, units);
   const row = costs.find((c) => c.action === action)!;
   const usedPct = state.granted > 0 ? Math.round((state.used / state.granted) * 1000) / 10 : state.used > 0 ? 100 : 0;
-  if (row.included) {
-    if (row.dailyFairUse != null && (state.usesToday ?? 0) >= row.dailyFairUse) return { allowed: false, cost, reason: 'fair_use', usedPct };
-    return { allowed: true, cost, warn: null, usedPct };
-  }
+  // Fair-use daily limit per person (included actions, and paid actions that have one, e.g. lesson materials).
+  if (row.dailyFairUse != null && (state.usesToday ?? 0) >= row.dailyFairUse) return { allowed: false, cost, reason: 'fair_use', usedPct };
+  if (row.included) return { allowed: true, cost, warn: null, usedPct };
   if (state.used + cost > state.granted + 1e-9) return { allowed: false, cost, reason: 'branch_exhausted', usedPct };
   if (state.teacherCap != null && (state.teacherUsed ?? 0) + cost > state.teacherCap + 1e-9) return { allowed: false, cost, reason: 'teacher_cap', usedPct };
   const after = state.granted > 0 ? ((state.used + cost) / state.granted) * 100 : 100;
