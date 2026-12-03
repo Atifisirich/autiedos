@@ -60,9 +60,10 @@ export function ChildSwitcher() {
   const { children, child, setChildId, L } = usePortal();
   if (children.length < 2 || !child) return null;
   return (
-    <label className="flex items-center gap-2 text-sm">
+    // On a phone it takes its own row under the school name, so neither the name nor the child's name is cut off.
+    <label className="order-last flex w-full items-center gap-2 text-sm sm:order-none sm:w-auto">
       <span className="sr-only">{L('c.child')}</span>
-      <select value={child.id} onChange={(e) => setChildId(e.target.value)} aria-label={L('c.child')} className="min-h-12 rounded-xl border-2 border-white/60 bg-white px-3 text-base font-medium text-slate-900">
+      <select value={child.id} onChange={(e) => setChildId(e.target.value)} aria-label={L('c.child')} className="min-h-12 w-full rounded-xl sm:w-auto border-2 border-white/60 bg-white px-3 text-base font-medium text-slate-900">
         {children.map((c) => <option key={c.id} value={c.id}>{childName(c)}</option>)}
       </select>
     </label>
@@ -98,7 +99,7 @@ export function PortalShell({ nav, children, showChild = true, title }: { nav: N
       <header className="bg-[var(--pt-primary)] text-[var(--pt-on-primary)]">
         <div className="mx-auto flex max-w-4xl flex-wrap items-center gap-3 px-4 py-3">
           <Logo />
-          <div className="min-w-0 flex-1">
+          <div className="min-w-[9rem] flex-1">
             <div className="truncate text-lg font-bold leading-tight">{title ?? brand.name}</div>
             <div className="truncate text-sm opacity-90">{member?.display_name ?? brand.tagline ?? ''}</div>
           </div>
