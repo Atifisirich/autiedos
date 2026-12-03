@@ -17,8 +17,10 @@ export async function applyLeave(fd: FormData) {
   const half = fd.get('half_day') === 'on';
   const days = half ? 0.5 : dayCount(from, to);
   const { data: st } = await core(ctx.sb).from('staff').select('first_name, last_name, branch_id').eq('id', staffId!).single();
-  const { data: lr, error } = await core(ctx.sb).from('leave_requests').insert({ staff_id: staffId, branch_id: (st as { branch_id: string | null } | null)?.branch_id ?? ctx.branchId, leave_type_id: str(fd, 'leave_type_id'), start_date: from, end_date: to, half_day: half ? 'first' : 'none', days, reason: str(fd, 'reason'), status: 'pending' }).select('id').single();
+  // Through erp.apply_staff_leave: core.leave_requests is written by the OS, and its policies refuse an ERP-only school (docs/qa-erp.md).
+  const { data: lrId, error } = await erp(ctx.sb).rpc('apply_staff_leave', { p_staff: staffId, p_leave_type: str(fd, 'leave_type_id'), p_from: from, p_to: to, p_half_day: half ? 'first' : 'none', p_days: days, p_reason: str(fd, 'reason') });
   if (error) go(back, error.message, 'err');
+  const lr = { id: lrId as string };
   // Show the approver the impact: how many class periods are affected (journey "Staff leave and cover").
   const { count } = await core(ctx.sb).from('timetable_entries').select('id', { count: 'exact', head: true }).eq('staff_id', staffId!).is('deleted_at', null);
   const perDay = Math.round((count ?? 0) / 6);
@@ -40,12 +42,10 @@ export async function checkIn(fd: FormData) {
   const ctx = await getCtx();
   const staffId = ctx.staff?.id;
   if (!staffId) go('/erp/me', 'Your login is not linked to a staff record.', 'err');
-  const d = today();
-  const { data: ex } = await core(ctx.sb).from('staff_attendance').select('id, check_in_at').eq('staff_id', staffId!).eq('date', d).is('deleted_at', null).maybeSingle();
-  const now = new Date().toISOString();
-  if (ex) await core(ctx.sb).from('staff_attendance').update({ check_out_at: now }).eq('id', (ex as { id: string }).id);
-  else await core(ctx.sb).from('staff_attendance').insert({ staff_id: staffId, date: d, status: 'present', source: 'app', check_in_at: now, check_in_lat: numv(fd, 'lat'), check_in_lng: numv(fd, 'lng'), branch_id: ctx.staff?.branch_id ?? ctx.branchId });
-  go('/erp/me', ex ? 'Checked out.' : 'Checked in. Have a good day.');
+  // erp.staff_check_in: one call checks in (first of the day) or out; the old direct write failed silently for an ERP-only school.
+  const { data, error } = await erp(ctx.sb).rpc('staff_check_in', { p_lat: numv(fd, 'lat'), p_lng: numv(fd, 'lng') });
+  if (error) go('/erp/me', `Could not record your attendance: ${error.message}`, 'err');
+  go('/erp/me', data === 'out' ? 'Checked out.' : 'Checked in. Have a good day.');
 }
 
 /** Monthly payroll run (HR-04): attendance and leave decide loss of pay; rules compute statutory deductions. */
@@ -113,7 +113,7 @@ export async function lockPayroll(fd: FormData) {
   if (ctx.can('accounting', 'write') && A('5000') && A('1010') && A('2100')) {
     const { data: v } = await erp(ctx.sb).from('vouchers').insert({ voucher_no: `PAY-${String(r!.month).slice(0, 7)}`, date: today(), type: 'journal', narration: `Salaries for ${String(r!.month).slice(0, 7)}`, ref_type: 'payroll_run', ref_id: run, branch_id: r!.branch_id }).select('id').single();
     if (v) {
-      const { error: ve } = await erp(ctx.sb).from('voucher_lines').insert([{ voucher_id: (v as { id: string }).id, account_id: A('5000'), debit: r!.total_gross, branch_id: r!.branch_id }, { voucher_id: (v as { id: string }).id, account_id: A('1010'), credit: r!.total_net, branch_id: r!.branch_id }, { voucher_id: (v as { id: string }).id, account_id: A('2100'), credit: r!.total_deductions, branch_id: r!.branch_id }]);
+      const { error: ve } = await erp(ctx.sb).from('voucher_lines').insert([{ voucher_id: (v as { id: string }).id, account_id: A('5000'), debit: r!.total_gross, credit: 0, branch_id: r!.branch_id }, { voucher_id: (v as { id: string }).id, account_id: A('1010'), debit: 0, credit: r!.total_net, branch_id: r!.branch_id }, { voucher_id: (v as { id: string }).id, account_id: A('2100'), debit: 0, credit: r!.total_deductions, branch_id: r!.branch_id }]);
       posted = !ve;
     }
   }

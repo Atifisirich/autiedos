@@ -1,7 +1,7 @@
 'use server';
 import { revalidatePath } from 'next/cache';
 import { getCtx } from '@/lib/erp/ctx';
-import { core, notifyUsers } from '@/lib/erp/db';
+import { core, erp, notifyUsers } from '@/lib/erp/db';
 import { today, go, str, errMsg } from '@/lib/erp/fmt';
 import { addDays } from '@/lib/erp/calendar';
 
@@ -59,8 +59,9 @@ export async function submitRoll(sectionId: string, date: string, session: strin
 export async function markStaff(fd: FormData) {
   const ctx = await getCtx();
   const date = str(fd, 'date') ?? today();
-  const rows = [...fd.entries()].filter(([k, v]) => k.startsWith('s_') && v).map(([k, v]) => ({ staff_id: k.slice(2), date, status: String(v), source: 'manual', branch_id: ctx.branchId ?? ctx.orgUser.home_branch_id }));
+  const rows = [...fd.entries()].filter(([k, v]) => k.startsWith('s_') && v).map(([k, v]) => ({ staff_id: k.slice(2), status: String(v) }));
   if (!rows.length) go(`/erp/attendance/staff?date=${date}`, 'Nothing to save.', 'err');
-  const { error } = await core(ctx.sb).from('staff_attendance').upsert(rows, { onConflict: 'org_id,staff_id,date' });
+  // erp.mark_staff_attendance: core.staff_attendance is written by the OS and its policies refuse an ERP-only school (docs/qa-erp.md).
+  const { error } = await erp(ctx.sb).rpc('mark_staff_attendance', { p_date: date, p_rows: rows });
   go(`/erp/attendance/staff?date=${date}`, error ? error.message : 'Staff attendance saved.', error ? 'err' : 'ok');
 }
