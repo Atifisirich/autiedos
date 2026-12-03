@@ -8,7 +8,7 @@
  * Three checks guard each route: needProduct('os') (subscription + user access), needModule (module flag of
  * the branch) and need / needTarget (OS role permission and scope).
  */
-import { makeT, isLang, flagModuleFor, toLocal, type Action, type Lang, type ModuleKey, type PermissionModule, type WorkCalendar } from '@autoed/shared';
+import { makeT, isLang, isSafeStoragePath, flagModuleFor, toLocal, type Action, type Lang, type ModuleKey, type PermissionModule, type WorkCalendar } from '@autoed/shared';
 import { asUser, ForbiddenError, maybe, one, q, setClaims, systemUserId, type DbUser, type Tx } from './db';
 
 export type ProductKey = 'crm' | 'os' | 'erp';
@@ -229,7 +229,7 @@ export async function staffWithRole(c: Tx, orgId: string, roleKey: string, branc
  * The object path always starts with the org id (storage policy, plan 4.7).
  */
 export async function fileId(c: Tx, orgId: string, path: string, ownerType: string): Promise<string> {
-  if (!path.startsWith(`${orgId}/`)) throw new ForbiddenError('bad_path');
+  if (!isSafeStoragePath(path) || !path.startsWith(`${orgId}/`)) throw new ForbiddenError('bad_path');
   const ex = await maybe<{ id: string }>(c, `select id from core.files where bucket = 'os-files' and storage_path = $1`, [path]);
   if (ex) return ex.id;
   const r = await one<{ id: string }>(

@@ -5,6 +5,12 @@
 import { createHmac, timingSafeEqual } from 'node:crypto';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { dirname, join, normalize } from 'node:path';
+import { isSafeStoragePath } from '@autoed/shared/security';
+
+/** fetch() normalises `..` and `%2e%2e` before Storage signs the URL, so a traversal path would sign another org's object (SEC-02). */
+export function assertStoragePath(path: string): void {
+  if (!isSafeStoragePath(path)) throw Object.assign(new Error('bad_path'), { status: 403 });
+}
 
 // ---------------------------------------------------------------- push
 export interface PushMessage {
@@ -123,6 +129,7 @@ export function verifyLocalSignature(path: string, exp: number, sig: string, op:
 }
 
 export async function signedUploadUrl(path: string): Promise<{ url: string; method: 'PUT' | 'POST'; headers: Record<string, string> }> {
+  assertStoragePath(path);
   const s = supa();
   if (s) {
     const res = await fetch(`${s.url}/storage/v1/object/upload/sign/${BUCKET}/${path}`, { method: 'POST', headers: { authorization: `Bearer ${s.key}`, apikey: s.key } });
@@ -134,6 +141,7 @@ export async function signedUploadUrl(path: string): Promise<{ url: string; meth
 }
 
 export async function signedDownloadUrl(path: string, seconds = 600): Promise<string> {
+  assertStoragePath(path);
   const s = supa();
   if (s) {
     const res = await fetch(`${s.url}/storage/v1/object/sign/${BUCKET}/${path}`, { method: 'POST', headers: { authorization: `Bearer ${s.key}`, apikey: s.key, 'content-type': 'application/json' }, body: JSON.stringify({ expiresIn: seconds }) });
@@ -161,6 +169,7 @@ export async function readLocalFile(path: string): Promise<Buffer> {
 }
 
 export async function deleteObject(path: string): Promise<void> {
+  assertStoragePath(path);
   const s = supa();
   if (s) {
     await fetch(`${s.url}/storage/v1/object/${BUCKET}`, { method: 'DELETE', headers: { authorization: `Bearer ${s.key}`, apikey: s.key, 'content-type': 'application/json' }, body: JSON.stringify({ prefixes: [path] }) });

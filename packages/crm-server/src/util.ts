@@ -29,3 +29,31 @@ export const isUuid = (s: unknown): s is string => typeof s === "string" && /^[0
 
 /** Parent-facing links. In the unified web app the public pages live under /crm (decision 35); override with CRM_PUBLIC_PREFIX. */
 export const publicUrl = (kind: "apply" | "pay" | "f", token: string) => `${process.env.APP_URL ?? ""}${process.env.CRM_PUBLIC_PREFIX ?? "/crm"}/${kind}/${token}`;
+
+/**
+ * The email-only dev sign-in (AUTH_PROVIDER=dev): never on a Vercel production deployment or where AUTOED_ENV=production
+ * (same rule as @autoed/shared devAuthAllowed; docs/security-review.md SEC-01).
+ */
+export function devAuthAllowed(env: Record<string, string | undefined> = process.env): boolean {
+  return env.AUTH_PROVIDER === 'dev' && env.VERCEL_ENV !== 'production' && env.AUTOED_ENV !== 'production';
+}
+
+/**
+ * A webhook target the server may call: https, a DNS name (not an IP literal), not localhost or an internal-looking name,
+ * port 443/8443 (same rule as @autoed/shared isPublicHttpsUrl; SEC-10). Deliveries also use redirect: 'manual'.
+ */
+export function isPublicHttpsUrl(raw: string): boolean {
+  let u: URL;
+  try {
+    u = new URL(raw);
+  } catch {
+    return false;
+  }
+  if (u.protocol !== 'https:' || u.username || u.password) return false;
+  const h = u.hostname.toLowerCase().replace(/\.$/, '');
+  if (!h || !h.includes('.')) return false;
+  if (/^\[.*\]$/.test(h) || /^[0-9.]+$/.test(h) || /^0x/i.test(h)) return false;
+  if (h === 'localhost' || /\.(localhost|local|internal|intranet|lan|home|corp|localdomain)$/.test(h)) return false;
+  if (u.port && !['443', '8443'].includes(u.port)) return false;
+  return true;
+}

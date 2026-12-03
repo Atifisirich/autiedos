@@ -9,7 +9,7 @@
  * console is a separate app (packages/server/src/platform-admin); this keeps the OS console's routes working.
  */
 import { randomUUID } from 'node:crypto';
-import { NOTIFICATION_EVENTS, UPLOAD_LIMITS, monthKey, type PresetKey } from '@autoed/shared';
+import { NOTIFICATION_EVENTS, UPLOAD_LIMITS, isSafeStoragePath, monthKey, type PresetKey } from '@autoed/shared';
 import { ForbiddenError, NotFoundError, ValidationError, asAnonymousServer, asPlatformAdmin, asSystem, asUser, insert, maybe, one, q, splitName, update } from '../db';
 import { run, now, type Ctx } from '../core';
 import { applyPreset } from '../presets';
@@ -244,7 +244,8 @@ export async function uploadUrl(ctx: Ctx, input: { purpose: keyof typeof UPLOAD_
 
 /** Signed download URL. Files are private per organisation; selfies only to attendance managers or the owner. */
 export async function downloadUrl(ctx: Ctx, path: string) {
-  if (!path.startsWith(`${ctx.orgId}/`)) throw new ForbiddenError();
+  // the prefix check only holds for a plain path: `org/../other-org/x` would be normalised by fetch (SEC-02)
+  if (!isSafeStoragePath(path) || !path.startsWith(`${ctx.orgId}/`)) throw new ForbiddenError();
   const parts = path.split('/');
   if (parts[1] === 'selfie' && parts[2] !== ctx.staffId && (ctx.perms.get('staff_attendance.view') ?? 0) < 3) throw new ForbiddenError();
   return { url: await signedDownloadUrl(path) };
