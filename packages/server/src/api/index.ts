@@ -26,6 +26,7 @@ import * as designer from '../designer';
 import { tick } from '../scheduler';
 import { readLocalFile, verifyLocalSignature, writeLocalFile } from '../adapters/channels';
 import { plansDocx, tableXlsx } from '../exports';
+import { registerTimetableSpecialty } from './timetable-specialty';
 
 export interface ApiRequest {
   method: string;
@@ -221,6 +222,8 @@ r('GET', '/substitution/mine', ({ ctx }) => tt.mySubstitutions(ctx));
 r('POST', '/substitution/assign', ({ ctx, b }) => tt.assignSubstitute(ctx, b), S.substitutionAssignSchema);
 r('POST', '/substitution/mark-absent', ({ ctx, b }) => tt.markAbsent(ctx, b), S.markAbsentSchema);
 r('GET', '/substitution/reports', ({ ctx, q }) => tt.substitutionReports(ctx, range(q).from, range(q).to));
+// timetable specialty: options, what-if, diff, analytics, exports, substitution offers and ledger (docs/timetable-specialty.md)
+registerTimetableSpecialty({ r, pub: (m, path, h) => pub(m, path, h as PublicHandler) });
 
 // ---------------------------------------------------------------- attendance & leave
 r('POST', '/attendance/check', ({ ctx, b }) => att.checkIn(ctx, b), S.checkInSchema);

@@ -312,6 +312,33 @@ export function mockDesignerPlan(prompt: string, ctx: MockPlanContext = {}): Cha
     if (p) return p;
   }
 
+  // Timetable rules ("make PE never after lunch", "no more than 3 periods in a row", "offer substitutions first").
+  if (has(/\bpe\b|physical education|games|sport/i) && has(/lunch/i) || has(/periods? in a row|consecutive periods|timetable/i) || (has(/substitut/i) && has(/\boffer|accept|declin/i))) {
+    const rules: Record<string, unknown> = {};
+    const weights: Record<string, number> = {};
+    const substitution: Record<string, unknown> = {};
+    if (has(/\bpe\b|physical education|games|sport/i) && has(/lunch/i)) {
+      const allow = has(/allow|can be|may be/i) && !has(/never|not|no\b/i);
+      rules.pe_never_after_lunch = !allow;
+      weights.pe_after_lunch = allow ? 3 : 10;
+    }
+    const run = numberAfter(text, /more than|over|max(?:imum)?|at most|upto|up to/);
+    if (has(/in a row|consecutive/i) && run) {
+      rules.max_consecutive = Math.max(1, Math.min(10, run));
+      weights.consecutive = 9;
+    }
+    if (has(/substitut/i) && has(/\boffer|accept|declin/i)) Object.assign(substitution, { mode: 'offer', offer_minutes: numberAfter(text, /within|in/) ?? 15, auto_escalate: true });
+    const preset = has(/cambridge|igcse/i) ? 'cambridge' : 'cbse';
+    if (Object.keys(rules).length || Object.keys(substitution).length || Object.keys(weights).length || has(/cambridge|cbse/i)) {
+      return {
+        summary: 'Timetable rules for the whole school.',
+        ops: [{ op: 'create', block: 'os.timetable_rules', key: 'school', settings: { preset, weights, rules, substitution }, reason: 'The generator and substitution follow these rules from the next run.' }],
+        unsupported: [],
+        questions: [],
+        template_key: null,
+      };
+    }
+  }
   // Teacher absence -> substitution workflow (template with parameters from the text).
   if (has(/absen/i) && has(/substitut|cover|arrange/i)) {
     const days = numberAfter(text, /more|over|longer|exceeds?|above|>/) ?? 2;

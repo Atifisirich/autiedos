@@ -1,0 +1,224 @@
+# key | English | Hindi | Telugu
+# Timetable specialty screens (docs/timetable-specialty.md): options, what-if, diff, analytics, rules, exports, substitution
+# offers and ledger, the AI designer block os.timetable_rules. Hindi and Telugu NEED REVIEW BY A NATIVE SPEAKER.
+tto.period | Period {n} | पीरियड {n} | పీరియడ్ {n}
+tto.tab.options | Options | विकल्प | ఎంపికలు
+tto.tab.whatif | What if | क्या होगा अगर | ఒకవేళ అయితే
+tto.tab.compare | Compare versions | संस्करण तुलना | వెర్షన్ల పోలిక
+tto.tab.rules | Rules | नियम | నియమాలు
+tto.quality.title | Quality | गुणवत्ता | నాణ్యత
+tto.quality.score | Quality {score} | गुणवत्ता {score} | నాణ్యత {score}
+tto.quality.delta | Quality {delta} | गुणवत्ता {delta} | నాణ్యత {delta}
+tto.quality.why | Why this score? | यह अंक क्यों? | ఈ స్కోరు ఎందుకు?
+tto.quality.hide | Hide | छिपाएँ | దాచండి
+tto.quality.componentChange | {what}: {from} → {to} | {what}: {from} → {to} | {what}: {from} → {to}
+tto.grid.dragHint | Drag a period to another slot: you see clashes and the quality change before you drop. Pin a period to keep it when you regenerate. | पीरियड को दूसरे स्थान पर खींचें: छोड़ने से पहले टकराव और गुणवत्ता में बदलाव दिखता है। दोबारा बनाने पर रखने के लिए पीरियड पिन करें। | పీరియడ్‌ను వేరే స్లాట్‌కు లాగండి: వదిలే ముందే ఘర్షణలు, నాణ్యత మార్పు కనిపిస్తాయి. మళ్ళీ తయారు చేసినప్పుడు ఉంచడానికి పీరియడ్‌ను పిన్ చేయండి.
+tto.grid.checking | Checking this slot… | यह स्थान जाँच रहे हैं… | ఈ స్లాట్ తనిఖీ చేస్తోంది…
+tto.grid.noClash | No clash | कोई टकराव नहीं | ఘర్షణ లేదు
+tto.grid.clashCount | {n} clash(es) | {n} टकराव | {n} ఘర్షణ(లు)
+tto.grid.moved | Moved. | स्थानांतरित। | మార్చాము.
+tto.grid.pin | Pin | पिन करें | పిన్ చేయండి
+tto.grid.unpin | Unpin | पिन हटाएँ | పిన్ తీసేయండి
+tto.grid.pinned | Pinned: kept when regenerating | पिन: दोबारा बनाने पर रहेगा | పిన్ చేశారు: మళ్ళీ తయారు చేసినా ఉంటుంది
+tto.export.csv | CSV | CSV | CSV
+tto.export.print | Print | प्रिंट | ప్రింట్
+tto.export.parent | Parent view | अभिभावक दृश्य | తల్లిదండ్రుల వీక్షణ
+tto.export.ics | Calendar link | कैलेंडर लिंक | క్యాలెండర్ లింక్
+tto.export.icsHint | Add this link to Google Calendar, Outlook or the phone's calendar (subscribe by URL). It updates when a new timetable is published. Anyone with the link can see this timetable. | इस लिंक को Google Calendar, Outlook या फ़ोन के कैलेंडर में जोड़ें (URL से सदस्यता)। नई समय सारणी प्रकाशित होने पर यह अपडेट होता है। लिंक वाला कोई भी इसे देख सकता है। | ఈ లింక్‌ను Google Calendar, Outlook లేదా ఫోన్ క్యాలెండర్‌లో జోడించండి (URL ద్వారా సభ్యత్వం). కొత్త టైమ్‌టేబుల్ ప్రచురించినప్పుడు నవీకరిస్తుంది. లింక్ ఉన్న ఎవరైనా చూడగలరు.
+tto.profile.balanced | Balanced | संतुलित | సమతుల్యం
+tto.profile.teacher_friendly | Teacher-friendly | शिक्षक-अनुकूल | ఉపాధ్యాయ-అనుకూలం
+tto.profile.student_friendly | Student-friendly | छात्र-अनुकूल | విద్యార్థి-అనుకూలం
+tto.profile.balanced.about | The school's own weights, nothing favoured. | विद्यालय के अपने भार, किसी को प्राथमिकता नहीं। | పాఠశాల స్వంత బరువులు, ఎవరికీ ప్రాధాన్యం లేదు.
+tto.profile.teacher_friendly.about | Fewer idle gaps, fewer long runs and evener days for teachers. | शिक्षकों के लिए कम खाली अंतराल, कम लगातार पीरियड, समान दिन। | ఉపాధ్యాయులకు తక్కువ ఖాళీలు, తక్కువ వరుస పీరియడ్లు, సమమైన రోజులు.
+tto.profile.student_friendly.about | Core subjects early, practicals together, subjects spread, no heavy last period. | मुख्य विषय सुबह, प्रैक्टिकल साथ, विषय फैले, आख़िर में भारी विषय नहीं। | ముఖ్య సబ్జెక్టులు ఉదయం, ప్రాక్టికల్స్ కలిసి, సబ్జెక్టులు విస్తరించి, చివర్లో భారం లేదు.
+tto.options.generateTitle | Generate three options | तीन विकल्प बनाएँ | మూడు ఎంపికలు తయారు చేయండి
+tto.options.generateHint | AutoEd builds three complete timetables with different priorities, scores each one and explains the trade-offs. Pinned periods of the chosen version are kept. Runs in the background. | AutoEd अलग प्राथमिकताओं वाली तीन पूरी समय सारणियाँ बनाता है, हर एक को अंक देता है और फ़ायदे-नुकसान बताता है। चुने संस्करण के पिन पीरियड रहते हैं। पृष्ठभूमि में चलता है। | AutoEd వేర్వేరు ప్రాధాన్యాలతో మూడు పూర్తి టైమ్‌టేబుల్స్ తయారు చేసి, ప్రతి దానికి స్కోరు ఇచ్చి, లాభనష్టాలు వివరిస్తుంది. ఎంచుకున్న వెర్షన్‌లో పిన్ చేసిన పీరియడ్లు ఉంటాయి. బ్యాక్‌గ్రౌండ్‌లో జరుగుతుంది.
+tto.options.keepLocks | Keep pinned periods of | इसके पिन पीरियड रखें | వీటి పిన్ పీరియడ్లు ఉంచండి
+tto.options.noLocks | Start fresh | नए सिरे से | కొత్తగా మొదలుపెట్టండి
+tto.options.generate | Generate options | विकल्प बनाएँ | ఎంపికలు తయారు చేయండి
+tto.options.working | Generating the three options… this page updates by itself. | तीन विकल्प बन रहे हैं… यह पेज अपने आप अपडेट होगा। | మూడు ఎంపికలు తయారవుతున్నాయి… ఈ పేజీ తనంతట తానే నవీకరిస్తుంది.
+tto.options.none | No options yet. Generate them above. | अभी कोई विकल्प नहीं। ऊपर से बनाएँ। | ఇంకా ఎంపికలు లేవు. పైన తయారు చేయండి.
+tto.options.recommended | Recommended | सुझाया गया | సిఫార్సు
+tto.options.chosen | Chosen | चुना गया | ఎంచుకున్నది
+tto.options.allPlaced | Every period placed | सभी पीरियड रखे गए | అన్ని పీరియడ్లు పెట్టాము
+tto.options.tradeoffs | Trade-offs | फ़ायदे और नुकसान | లాభనష్టాలు
+tto.options.choose | Choose this one | इसे चुनें | దీన్ని ఎంచుకోండి
+tto.options.explainTitle | What the scores mean | अंकों का अर्थ | స్కోర్ల అర్థం
+tto.tradeoff.vs | Compared with {other} ({delta} points): | {other} की तुलना में ({delta} अंक): | {other}తో పోలిస్తే ({delta} పాయింట్లు):
+tto.tradeoff.better | Fewer {what}: {a} vs {b} in {other} | कम {what}: {a}, {other} में {b} | తక్కువ {what}: {a}, {other}లో {b}
+tto.tradeoff.worse | More {what}: {a} vs {b} in {other} | अधिक {what}: {a}, {other} में {b} | ఎక్కువ {what}: {a}, {other}లో {b}
+tto.tradeoff.same | About the same as {other}. | {other} जैसा ही। | {other} లాగే దాదాపు.
+tto.whatif.title | What if…? | क्या होगा अगर…? | ఒకవేళ… అయితే?
+tto.whatif.hint | Try a change on the published timetable. You see which periods break and the best ways to repair them, with the quality change. Nothing live changes. | प्रकाशित समय सारणी पर बदलाव आज़माएँ। कौन से पीरियड टूटते हैं और उन्हें ठीक करने के सबसे अच्छे तरीके, गुणवत्ता बदलाव सहित दिखते हैं। वास्तविक डेटा नहीं बदलता। | ప్రచురించిన టైమ్‌టేబుల్‌పై మార్పును ప్రయత్నించండి. ఏ పీరియడ్లు విరుగుతాయో, వాటిని సరిచేసే మంచి మార్గాలు నాణ్యత మార్పుతో కనిపిస్తాయి. అసలు డేటా మారదు.
+tto.whatif.kind | Change | बदलाव | మార్పు
+tto.whatif.kind.teacher_leave | Teacher on leave | शिक्षक अवकाश पर | ఉపాధ్యాయుడు సెలవులో
+tto.whatif.kind.add_section | Add a section | सेक्शन जोड़ें | సెక్షన్ జోడించండి
+tto.whatif.kind.bell_change | Change the bell schedule | घंटी समय बदलें | బెల్ షెడ్యూల్ మార్చండి
+tto.whatif.kind.room_unavailable | Room not available | कमरा उपलब्ध नहीं | గది అందుబాటులో లేదు
+tto.whatif.from | From | से | నుండి
+tto.whatif.to | To | तक | వరకు
+tto.whatif.cloneOf | Same subjects and teachers as | इसके जैसे विषय और शिक्षक | వీటి లాంటి సబ్జెక్టులు, ఉపాధ్యాయులు
+tto.whatif.size | Students | छात्र | విద్యార్థులు
+tto.whatif.pattern | Day pattern | दिन का ढाँचा | రోజు నమూనా
+tto.whatif.customPattern | Periods per day below | नीचे प्रति दिन पीरियड | కింద రోజుకు పీరియడ్లు
+tto.whatif.same | same | वही | అదే
+tto.whatif.day | Day | दिन | రోజు
+tto.whatif.allWeek | All week | पूरा सप्ताह | వారమంతా
+tto.whatif.run | Simulate | आज़माएँ | అనుకరించండి
+tto.whatif.running | Simulating… | आज़मा रहे हैं… | అనుకరిస్తోంది…
+tto.whatif.impact | Impact and repair options | असर और सुधार के विकल्प | ప్రభావం, సరిచేసే ఎంపికలు
+tto.whatif.broken | {n} periods break | {n} पीरियड टूटते हैं | {n} పీరియడ్లు విరుగుతాయి
+tto.whatif.brokenCol | Periods that break | टूटने वाले पीरियड | విరిగే పీరియడ్లు
+tto.whatif.brokenList | Show the periods that break | टूटने वाले पीरियड दिखाएँ | విరిగే పీరియడ్లు చూపించండి
+tto.whatif.occurrences | {n} school days | {n} स्कूल दिन | {n} పాఠశాల రోజులు
+tto.whatif.overload | {teacher}: {demand} periods a week, limit {max} | {teacher}: सप्ताह में {demand} पीरियड, सीमा {max} | {teacher}: వారానికి {demand} పీరియడ్లు, పరిమితి {max}
+tto.whatif.overfull | {section}: needs {demand} periods, the week has {capacity} | {section}: {demand} पीरियड चाहिए, सप्ताह में {capacity} हैं | {section}: {demand} పీరియడ్లు కావాలి, వారంలో {capacity} ఉన్నాయి
+tto.whatif.options | Ways to repair, best first | सुधार के तरीके, सबसे अच्छा पहले | సరిచేసే మార్గాలు, ఉత్తమమైనది ముందు
+tto.whatif.best | Best | सबसे अच्छा | ఉత్తమం
+tto.whatif.uncovered | {n} periods not taught | {n} पीरियड नहीं पढ़ाए जाएँगे | {n} పీరియడ్లు బోధించబడవు
+tto.whatif.changes | {n} lessons change | {n} पाठ बदलते हैं | {n} పాఠాలు మారుతాయి
+tto.whatif.makeDraft | Make a draft from this | इससे ड्राफ़्ट बनाएँ | దీనితో డ్రాఫ్ట్ తయారు చేయండి
+tto.whatif.name | Scenario name | परिदृश्य का नाम | సన్నివేశం పేరు
+tto.whatif.save | Save scenario | परिदृश्य सहेजें | సన్నివేశాన్ని సేవ్ చేయండి
+tto.whatif.noLiveChange | Saving keeps the simulation only; the live timetable does not change. | सहेजने पर केवल अनुकरण रहता है; चालू समय सारणी नहीं बदलती। | సేవ్ చేస్తే అనుకరణ మాత్రమే ఉంటుంది; ప్రస్తుత టైమ్‌టేబుల్ మారదు.
+tto.whatif.saved | Saved scenarios | सहेजे परिदृश्य | సేవ్ చేసిన సన్నివేశాలు
+tto.whatif.noneSaved | No saved scenarios yet. | अभी कोई सहेजा परिदृश्य नहीं। | ఇంకా సేవ్ చేసిన సన్నివేశాలు లేవు.
+tto.whatif.newSection | New section | नया सेक्शन | కొత్త సెక్షన్
+tto.repair.substitute_cover | Cover with substitutes | प्रतिस्थापकों से पढ़ाएँ | ప్రత్యామ్నాయులతో కవర్ చేయండి
+tto.repair.substitute_cover.about | Each period stays where it is; a free teacher who knows the subject takes it. | हर पीरियड अपनी जगह; विषय जानने वाला खाली शिक्षक लेता है। | ప్రతి పీరియడ్ అదే చోట; సబ్జెక్టు తెలిసిన ఖాళీ ఉపాధ్యాయుడు తీసుకుంటారు.
+tto.repair.reshuffle | Move the lessons to other days | पाठ दूसरे दिनों में ले जाएँ | పాఠాలను వేరే రోజులకు మార్చండి
+tto.repair.reshuffle.about | The teacher's lessons move to days they are in; only those lessons move. | शिक्षक के पाठ उनके उपस्थित दिनों में जाते हैं; केवल वही पाठ हिलते हैं। | ఉపాధ్యాయుడు ఉండే రోజులకు వారి పాఠాలు మారుతాయి; అవే మాత్రమే కదులుతాయి.
+tto.repair.drop_periods | Library or supervision | पुस्तकालय या निगरानी | గ్రంథాలయం లేదా పర్యవేక్షణ
+tto.repair.drop_periods.about | The periods are not taught; the class gets a library or supervised period. | पीरियड नहीं पढ़ाए जाते; कक्षा को पुस्तकालय या निगरानी पीरियड मिलता है। | పీరియడ్లు బోధించరు; తరగతికి గ్రంథాలయం లేదా పర్యవేక్షణ పీరియడ్.
+tto.repair.keep_and_place | Keep the timetable, fit the rest | समय सारणी रखें, बाकी जोड़ें | టైమ్‌టేబుల్ ఉంచి, మిగతావి సరిపెట్టండి
+tto.repair.keep_and_place.about | Nothing that is there moves; only the new or broken lessons are placed. | जो है वह नहीं हिलता; केवल नए या टूटे पाठ रखे जाते हैं। | ఉన్నవేవీ కదలవు; కొత్త లేదా విరిగిన పాఠాలు మాత్రమే పెడతాము.
+tto.repair.full_regenerate | Regenerate the whole week | पूरा सप्ताह दोबारा बनाएँ | వారమంతా మళ్ళీ తయారు చేయండి
+tto.repair.full_regenerate.about | Best quality, but many lessons change. | सबसे अच्छी गुणवत्ता, पर कई पाठ बदलते हैं। | ఉత్తమ నాణ్యత, కానీ చాలా పాఠాలు మారుతాయి.
+tto.repair.swap_room | Use another free room | दूसरा खाली कमरा लें | వేరే ఖాళీ గదిని వాడండి
+tto.repair.swap_room.about | Same time, another room of the same kind. | वही समय, उसी तरह का दूसरा कमरा। | అదే సమయం, అదే రకమైన వేరే గది.
+tto.repair.move_lessons | Move the lessons | पाठ स्थानांतरित करें | పాఠాలను మార్చండి
+tto.repair.move_lessons.about | The lessons move to times when a room of that kind is free. | पाठ ऐसे समय जाते हैं जब उस तरह का कमरा खाली हो। | ఆ రకమైన గది ఖాళీగా ఉన్న సమయాలకు పాఠాలు మారుతాయి.
+tto.diff.title | Compare two versions | दो संस्करणों की तुलना | రెండు వెర్షన్ల పోలిక
+tto.diff.before | Before | पहले | ముందు
+tto.diff.after | After | बाद में | తర్వాత
+tto.diff.pickTwo | Choose two different versions. | दो अलग संस्करण चुनें। | రెండు వేర్వేరు వెర్షన్లు ఎంచుకోండి.
+tto.diff.unchanged | Unchanged | अपरिवर्तित | మారనివి
+tto.diff.moved | Moved | स्थानांतरित | మారినవి
+tto.diff.teacher | Other teacher | दूसरे शिक्षक | వేరే ఉపాధ్యాయుడు
+tto.diff.room | Other room | दूसरा कमरा | వేరే గది
+tto.diff.added | Added | जोड़े गए | జోడించినవి
+tto.diff.removed | Removed | हटाए गए | తీసేసినవి
+tto.diff.summary | {n} lessons differ, in {sections} sections, for {teachers} teachers. | {sections} सेक्शन और {teachers} शिक्षकों के {n} पाठ अलग हैं। | {sections} సెక్షన్లలో, {teachers} ఉపాధ్యాయులకు {n} పాఠాలు వేరుగా ఉన్నాయి.
+tto.diff.fromTo | from {from} to {to} | {from} से {to} | {from} నుండి {to}
+tto.diff.otherChanges | Teachers, rooms, added and removed | शिक्षक, कमरे, जोड़े और हटाए | ఉపాధ్యాయులు, గదులు, జోడించినవి, తీసేసినవి
+tto.analytics.fairness | Fairness index | निष्पक्षता सूचकांक | న్యాయ సూచిక
+tto.analytics.freeClustered | Free time in blocks of 2+ | 2+ के खंड में खाली समय | 2+ బ్లాకుల్లో ఖాళీ సమయం
+tto.analytics.teachers | Teachers with periods | पीरियड वाले शिक्षक | పీరియడ్లు ఉన్న ఉపాధ్యాయులు
+tto.analytics.busiestRoom | Busiest room | सबसे व्यस्त कमरा | ఎక్కువ వాడే గది
+tto.analytics.heat | Teacher load heat map | शिक्षक भार हीट मैप | ఉపాధ్యాయుల పనిభారం హీట్ మ్యాప్
+tto.analytics.heatHint | Number of teachers teaching in each period. Dark cells are the busiest times; light ones are when substitutes are easiest to find. | हर पीरियड में पढ़ा रहे शिक्षकों की संख्या। गहरे खाने सबसे व्यस्त समय हैं; हल्के खानों में प्रतिस्थापक आसानी से मिलते हैं। | ప్రతి పీరియడ్‌లో బోధిస్తున్న ఉపాధ్యాయుల సంఖ్య. ముదురు గడులు బిజీ సమయాలు; లేత గడుల్లో ప్రత్యామ్నాయులు సులువుగా దొరుకుతారు.
+tto.analytics.cell | {n} teachers teaching | {n} शिक्षक पढ़ा रहे हैं | {n} ఉపాధ్యాయులు బోధిస్తున్నారు
+tto.analytics.perTeacher | Each teacher's week | हर शिक्षक का सप्ताह | ప్రతి ఉపాధ్యాయుడి వారం
+tto.analytics.longestRun | Most in a row | लगातार अधिकतम | వరుసగా గరిష్ఠం
+tto.analytics.gaps | Idle gaps | खाली अंतराल | ఖాళీ విరామాలు
+tto.analytics.freeBlocks | Free blocks of 2+ | 2+ के खाली खंड | 2+ ఖాళీ బ్లాకులు
+tto.analytics.week | Week | सप्ताह | వారం
+tto.analytics.rooms | Room utilisation | कमरों का उपयोग | గదుల వినియోగం
+tto.analytics.used | {used} of {available} | {available} में से {used} | {available}లో {used}
+tto.settings.title | Timetable rules | समय सारणी नियम | టైమ్‌టేబుల్ నియమాలు
+tto.settings.hint | Weights decide what the generator prefers (0 = ignore, 10 = very important). Rules that say never are hard. You can also describe a rule in words to the AI designer. | भार तय करते हैं कि जनरेटर क्या पसंद करे (0 = अनदेखा, 10 = बहुत ज़रूरी)। कभी नहीं वाले नियम कड़े हैं। आप एआई डिज़ाइनर को शब्दों में भी नियम बता सकते हैं। | జనరేటర్ దేనికి ప్రాధాన్యం ఇవ్వాలో బరువులు నిర్ణయిస్తాయి (0 = పట్టించుకోదు, 10 = చాలా ముఖ్యం). ఎప్పుడూ కాదు అనే నియమాలు కఠినమైనవి. AI డిజైనర్‌కు మాటల్లోనూ నియమం చెప్పవచ్చు.
+tto.settings.askDesigner | Describe a rule to the AI designer | एआई डिज़ाइनर को नियम बताएँ | AI డిజైనర్‌కు నియమం చెప్పండి
+tto.settings.scope | Applies to | लागू | వర్తిస్తుంది
+tto.settings.scope.school | Whole school | पूरा विद्यालय | మొత్తం పాఠశాల
+tto.settings.scope.branch | This branch only | केवल यह शाखा | ఈ శాఖకు మాత్రమే
+tto.settings.preset | Starting point | आरंभ बिंदु | ప్రారంభ స్థానం
+tto.preset.cbse | CBSE school | CBSE विद्यालय | CBSE పాఠశాల
+tto.preset.cambridge | Cambridge school | Cambridge विद्यालय | Cambridge పాఠశాల
+tto.preset.custom | Custom | अपना | స్వంతం
+tto.settings.weights | What matters most | सबसे ज़रूरी क्या है | ఏది ముఖ్యం
+tto.settings.rules | School rules | विद्यालय के नियम | పాఠశాల నియమాలు
+tto.settings.lunchAfter | Lunch after period | इस पीरियड के बाद भोजन | ఈ పీరియడ్ తర్వాత భోజనం
+tto.settings.coreBefore | Core subjects within the first | मुख्य विषय पहले इतने पीरियड में | ముఖ్య సబ్జెక్టులు మొదటి ఇన్ని పీరియడ్లలో
+tto.settings.maxConsecutive | Most periods in a row | लगातार अधिकतम पीरियड | వరుసగా గరిష్ఠ పీరియడ్లు
+tto.settings.travel | Travel buffer between branches (periods) | शाखाओं के बीच यात्रा समय (पीरियड) | శాఖల మధ్య ప్రయాణ సమయం (పీరియడ్లు)
+tto.settings.peSubjects | PE / activity subjects | खेल / गतिविधि विषय | పీఈ / కార్యకలాప సబ్జెక్టులు
+tto.settings.heavySubjects | Heavy subjects | भारी विषय | భారమైన సబ్జెక్టులు
+tto.settings.subjectsHint | Names or codes, separated by commas. Empty = AutoEd's guess. | नाम या कोड, अल्पविराम से अलग। खाली = AutoEd का अनुमान। | పేర్లు లేదా కోడ్‌లు, కామాలతో వేరు చేసి. ఖాళీ = AutoEd అంచనా.
+tto.settings.peNever | Never put PE right after lunch | भोजन के तुरंत बाद खेल कभी नहीं | భోజనం తర్వాత వెంటనే పీఈ ఎప్పుడూ వద్దు
+tto.settings.substitution | Substitution | प्रतिस्थापन | ప్రత్యామ్నాయం
+tto.settings.subMode | When a teacher is absent | शिक्षक अनुपस्थित होने पर | ఉపాధ్యాయుడు గైర్హాజరైతే
+tto.settings.subMode.default | As set for the branch | शाखा की सेटिंग अनुसार | శాఖ సెట్టింగ్ ప్రకారం
+tto.settings.subMode.confirm | Coordinator confirms each | समन्वयक हर एक की पुष्टि करें | కోఆర్డినేటర్ ప్రతిదీ నిర్ధారిస్తారు
+tto.settings.subMode.auto | Assign the best automatically | सबसे अच्छे को अपने आप सौंपें | ఉత్తమునికి ఆటోమేటిక్‌గా అప్పగించండి
+tto.settings.subMode.offer | Offer to the best; next if declined | सबसे अच्छे को प्रस्ताव; मना करने पर अगले को | ఉత్తమునికి ఆఫర్; నిరాకరిస్తే తర్వాతివారికి
+tto.settings.ranking | Ranking | क्रम | ర్యాంకింగ్
+tto.settings.ranking.weighted | Weighted (fairness over the term) | भारित (सत्र भर निष्पक्षता) | బరువు ఆధారిత (టర్మ్ అంతా న్యాయం)
+tto.settings.ranking.priority | Fixed order (subject, class, fewest this week) | निश्चित क्रम (विषय, कक्षा, इस सप्ताह सबसे कम) | స్థిర క్రమం (సబ్జెక్టు, తరగతి, ఈ వారం తక్కువ)
+tto.settings.offerMinutes | Minutes to answer an offer | प्रस्ताव का उत्तर देने के मिनट | ఆఫర్‌కు జవాబివ్వడానికి నిమిషాలు
+tto.settings.autoEscalate | If declined or no answer, offer to the next teacher | मना करने या उत्तर न देने पर अगले शिक्षक को प्रस्ताव | నిరాకరిస్తే లేదా జవాబు లేకపోతే తర్వాతి ఉపాధ్యాయుడికి ఆఫర్
+tto.settings.saved | Saved. The next generation uses these rules. | सहेजा गया। अगली बार ये नियम लागू होंगे। | సేవ్ చేశాము. తర్వాతి తయారీ ఈ నియమాలను పాటిస్తుంది.
+tto.factor.subject | Knows the subject | विषय जानते हैं | సబ్జెక్టు తెలుసు
+tto.factor.free | Free time today | आज खाली समय | ఈరోజు ఖాళీ సమయం
+tto.factor.fairness | Fair share this term | इस सत्र में उचित हिस्सा | ఈ టర్మ్‌లో న్యాయమైన వాటా
+tto.factor.familiarity | Knows the class | कक्षा को जानते हैं | తరగతి తెలుసు
+tto.factor.consecutive | Not too many in a row | लगातार बहुत ज़्यादा नहीं | వరుసగా మరీ ఎక్కువ కాదు
+tto.factor.travel | No travel between branches | शाखाओं के बीच यात्रा नहीं | శాఖల మధ్య ప్రయాణం లేదు
+tto.blocks.title | Elective blocks and ability sets | वैकल्पिक खंड और योग्यता समूह | ఐచ్ఛిక బ్లాకులు, సామర్థ్య సెట్లు
+tto.blocks.hint | Lessons that run at the same time across several sections (for example Maths sets for 9A-9C, or a language option block). Each lesson gets its own teacher and room. | कई सेक्शन में एक ही समय चलने वाले पाठ (जैसे 9A-9C के गणित समूह, या भाषा विकल्प खंड)। हर पाठ को अपना शिक्षक और कमरा मिलता है। | అనేక సెక్షన్లలో ఒకే సమయంలో జరిగే పాఠాలు (ఉదాహరణకు 9A-9C గణిత సెట్లు, లేదా భాషా ఐచ్ఛిక బ్లాకు). ప్రతి పాఠానికి సొంత ఉపాధ్యాయుడు, గది.
+tto.blocks.none | No blocks yet. | अभी कोई खंड नहीं। | ఇంకా బ్లాకులు లేవు.
+tto.blocks.add | Add a block | खंड जोड़ें | బ్లాకు జోడించండి
+tto.blocks.addLesson | Add a lesson | पाठ जोड़ें | పాఠం జోడించండి
+tto.blocks.key | Short code | छोटा कोड | చిన్న కోడ్
+tto.blocks.kind | Kind | प्रकार | రకం
+tto.blocks.kind.set | Ability sets | योग्यता समूह | సామర్థ్య సెట్లు
+tto.blocks.kind.elective | Elective block | वैकल्पिक खंड | ఐచ్ఛిక బ్లాకు
+tto.blocks.sections | Sections | सेक्शन | సెక్షన్లు
+tto.blocks.lessons | Lessons | पाठ | పాఠాలు
+tto.blocks.roomType | Room type | कमरे का प्रकार | గది రకం
+tto.print.title | {view}: {name} | {view}: {name} | {view}: {name}
+tto.print.parentTitle | Class timetable: {name} | कक्षा समय सारणी: {name} | తరగతి టైమ్‌టేబుల్: {name}
+tto.print.parentHint | Subjects by day and time. The school may change a period on the day if a teacher is away. | दिन और समय के अनुसार विषय। शिक्षक अनुपस्थित होने पर विद्यालय उस दिन पीरियड बदल सकता है। | రోజు, సమయం వారీగా సబ్జెక్టులు. ఉపాధ్యాయుడు లేనప్పుడు ఆ రోజు పీరియడ్ మారవచ్చు.
+tto.print.version | {name}, from {from} | {name}, {from} से | {name}, {from} నుండి
+tto.print.print | Print | प्रिंट करें | ప్రింట్ చేయండి
+tto.print.addCalendar | Add to my calendar | मेरे कैलेंडर में जोड़ें | నా క్యాలెండర్‌లో జోడించండి
+tto.print.footer | Printed from AutoEd on {date} | AutoEd से {date} को प्रिंट किया | {date}న AutoEd నుండి ప్రింట్ చేశాము
+tts.offers.mine | Substitution requests for you | आपके लिए प्रतिस्थापन अनुरोध | మీకు ప్రత్యామ్నాయ అభ్యర్థనలు
+tts.offers.cardTitle | {subject} · {section} | {subject} · {section} | {subject} · {section}
+tts.offers.for | Covering for {name} | {name} की जगह | {name} స్థానంలో
+tts.offers.answerBy | Please answer by | कृपया इस समय तक उत्तर दें | దయచేసి ఈ సమయానికి జవాబివ్వండి
+tts.offers.accept | Accept | स्वीकार करें | అంగీకరించండి
+tts.offers.decline | Decline | मना करें | నిరాకరించండి
+tts.offers.done.accepted | Accepted. The period is on your day and the cover plan is ready. | स्वीकार किया। पीरियड आपके दिन में है और कवर योजना तैयार है। | అంగీకరించారు. పీరియడ్ మీ రోజులో ఉంది, కవర్ ప్లాన్ సిద్ధం.
+tts.offers.done.declined | Declined. It goes to the next teacher. | मना किया। अगले शिक्षक को जाएगा। | నిరాకరించారు. తర్వాతి ఉపాధ్యాయుడికి వెళ్తుంది.
+tts.offers.done.expired | Too late: this request has moved on. | देर हो गई: यह अनुरोध आगे बढ़ गया। | ఆలస్యమైంది: ఈ అభ్యర్థన ముందుకు వెళ్ళింది.
+tts.offers.send | Send offer | प्रस्ताव भेजें | ఆఫర్ పంపండి
+tts.offers.sweep | Check offers | प्रस्ताव जाँचें | ఆఫర్లు తనిఖీ చేయండి
+tts.offers.waiting | Asked {name}, waiting | {name} से पूछा, प्रतीक्षा | {name}ను అడిగాము, వేచి ఉంది
+tts.offers.declinedCount | {n} declined | {n} ने मना किया | {n} నిరాకరించారు
+tts.why | Why? | क्यों? | ఎందుకు?
+tts.factorLine | {what}: {value}% | {what}: {value}% | {what}: {value}%
+tts.termSubs | {n} substitutions this term | इस सत्र में {n} प्रतिस्थापन | ఈ టర్మ్‌లో {n} ప్రత్యామ్నాయాలు
+tts.ledger.tab | Fairness ledger | निष्पक्षता खाता | న్యాయ ఖాతా
+tts.ledger.title | Substitutions against a fair share | उचित हिस्से के मुकाबले प्रतिस्थापन | న్యాయమైన వాటాతో పోలిస్తే ప్రత్యామ్నాయాలు
+tts.ledger.hint | A teacher's fair share follows their free periods: lighter timetables are expected to take more. A positive balance means more than their share. | शिक्षक का उचित हिस्सा उनके खाली पीरियड पर निर्भर है: हल्की समय सारणी वाले अधिक लें। धनात्मक शेष = हिस्से से अधिक। | ఉపాధ్యాయుడి న్యాయమైన వాటా వారి ఖాళీ పీరియడ్లను బట్టి: తేలికైన టైమ్‌టేబుల్ ఉన్నవారు ఎక్కువ తీసుకోవాలి. ధనాత్మక నిల్వ = వాటా కంటే ఎక్కువ.
+tts.ledger.total | Substitutions this term | इस सत्र के प्रतिस्थापन | ఈ టర్మ్ ప్రత్యామ్నాయాలు
+tts.ledger.index | Fairness index | निष्पक्षता सूचकांक | న్యాయ సూచిక
+tts.ledger.period | Period | अवधि | కాలం
+tts.ledger.taken | Taken | लिए | తీసుకున్నవి
+tts.ledger.expected | Fair share | उचित हिस्सा | న్యాయమైన వాటా
+tts.ledger.balance | Balance | शेष | నిల్వ
+tts.ledger.declined | Declined | मना किए | నిరాకరించినవి
+tts.ledger.free | Free periods / week | खाली पीरियड / सप्ताह | ఖాళీ పీరియడ్లు / వారం
+status.offered | Offered | प्रस्तावित | ఆఫర్ చేశాము
+status.accepted | Accepted | स्वीकृत | అంగీకరించారు
+status.expired | Expired | समाप्त | గడువు ముగిసింది
+status.withdrawn | Withdrawn | वापस लिया | ఉపసంహరించారు
+notif.substitution.offer | Can you take {subject} for {section}, period {period} on {date}? Please accept or decline. | क्या आप {date} को पीरियड {period} में {section} की {subject} ले सकते हैं? कृपया स्वीकार या मना करें। | {date}న పీరియడ్ {period}లో {section} {subject} తీసుకోగలరా? దయచేసి అంగీకరించండి లేదా నిరాకరించండి.
+notif.substitution.noTaker | No teacher took {section}, period {period} on {date}. Choose another cover. | {date} को {section}, पीरियड {period} किसी शिक्षक ने नहीं लिया। दूसरा विकल्प चुनें। | {date}న {section}, పీరియడ్ {period}ను ఏ ఉపాధ్యాయుడూ తీసుకోలేదు. వేరే కవర్ ఎంచుకోండి.
+designer.block.os.timetable_rules.title | Timetable and substitution rules | समय सारणी और प्रतिस्थापन नियम | టైమ్‌టేబుల్, ప్రత్యామ్నాయ నియమాలు
+designer.preview.timetable.preset | Starting point: {preset} weights | आरंभ: {preset} भार | ప్రారంభం: {preset} బరువులు
+designer.preview.timetable.peNever | PE and games are never placed right after lunch (lunch after period {lunch}). | खेल कभी भोजन के तुरंत बाद नहीं रखा जाएगा (पीरियड {lunch} के बाद भोजन)। | భోజనం తర్వాత వెంటనే పీఈ, ఆటలు ఎప్పుడూ పెట్టము (పీరియడ్ {lunch} తర్వాత భోజనం).
+designer.preview.timetable.peAllowed | PE may be placed right after lunch (lunch after period {lunch}). | खेल भोजन के तुरंत बाद रखा जा सकता है (पीरियड {lunch} के बाद भोजन)। | పీఈను భోజనం తర్వాత వెంటనే పెట్టవచ్చు (పీరియడ్ {lunch} తర్వాత భోజనం).
+designer.preview.timetable.maxConsecutive | Teachers teach at most {n} periods in a row where possible. | शिक्षक जहाँ संभव हो लगातार अधिकतम {n} पीरियड पढ़ाएँ। | వీలైనంత వరకు ఉపాధ్యాయులు వరుసగా గరిష్ఠంగా {n} పీరియడ్లు బోధిస్తారు.
+designer.preview.timetable.weights | Priorities changed: {list} | प्राथमिकताएँ बदलीं: {list} | ప్రాధాన్యాలు మారాయి: {list}
+designer.preview.timetable.subMode | Substitution: {mode}, {minutes} minutes to answer an offer. | प्रतिस्थापन: {mode}, प्रस्ताव का उत्तर देने के {minutes} मिनट। | ప్రత్యామ్నాయం: {mode}, ఆఫర్‌కు జవాబివ్వడానికి {minutes} నిమిషాలు.

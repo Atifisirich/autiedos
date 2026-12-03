@@ -27,6 +27,7 @@ import { notify } from '../notify';
 import { systemTask } from './tasks';
 import { submitApproval, registerApprovalHook } from './approvals';
 import { currentVersionId } from './timetable';
+import { lessonEvents } from './timetable-specialty';
 
 // ================================================================ checklists
 export async function checklistTemplates(ctx: Ctx) {
@@ -425,6 +426,8 @@ export async function icsFeed(token: string): Promise<string> {
     const d = (x: string) => x.replace(/-/g, '');
     const lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//AutoEd OS//Calendar//EN', 'CALSCALE:GREGORIAN'];
     for (const e of ev) lines.push('BEGIN:VEVENT', `UID:${e.id}@autoed-os`, `DTSTAMP:${new Date().toISOString().replace(/[-:]/g, '').slice(0, 15)}Z`, `DTSTART;VALUE=DATE:${d(e.starts_on)}`, `DTEND;VALUE=DATE:${d(addDays(e.ends_on, 1))}`, `SUMMARY:${e.title.replace(/[,;]/g, ' ')}`, `CATEGORIES:${e.layer}`, 'END:VEVENT');
+    // the teacher's weekly lessons from the published timetable (docs/timetable-specialty.md)
+    if (s.branch_id) lines.push(...(await lessonEvents(c, 'teacher', staffId, s.branch_id)));
     lines.push('END:VCALENDAR');
     return lines.join('\r\n');
   });

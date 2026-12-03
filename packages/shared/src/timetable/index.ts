@@ -5,3 +5,4 @@ export * from './alternatives';
 export * from './whatif';
 export * from './diff';
 export * from './analytics';
+export * from './settings';

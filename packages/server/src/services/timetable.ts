@@ -1,12 +1,13 @@
 /**
  * Timetable (PRD 5.3) and substitution (PRD 5.4).
  */
-import { generateTimetable, detectClashes, clashesForMove, rankSubstitutes, isoWeekday, addDays, type GenInput, type TTEntry, type TeacherLimits, type SubCandidate } from '@autoed/shared';
+import { applyRules, generateTimetable, rankSubstitutesWeighted, detectClashes, clashesForMove, rankSubstitutes, isoWeekday, addDays, type GenInput, type TTEntry, type TeacherLimits, type SubCandidateExt } from '@autoed/shared';
 import { ConflictError, ForbiddenError, NotFoundError, ValidationError, insert, insertMany, maybe, one, q, update, asSystem, type Tx } from '../db';
 import { branchInfo, need, needModule, run, localToday, staffWithRole, type Ctx } from '../core';
 import { notify } from '../notify';
 import { enqueue } from '../jobs';
 import { systemTask } from './tasks';
+import { loadSettings, offerTop } from './timetable-specialty';
 
 /**
  * core.timetable_versions.status is draft | generating | published | archived; the OS shows a generated draft as
@@ -43,7 +44,7 @@ export async function saveAllocation(ctx: Ctx, input: { id?: string; staff_id: s
 
 /** Builds the generator input from the database (teachers, limits, unavailable slots, fixed slots, rooms). */
 export async function buildGenInput(c: Tx, branchId: string, lockedFromVersion?: string | null): Promise<GenInput> {
-  const sections = await q<{ id: string; class_teacher_id: string | null; wing_id: string }>(c, `select se.id, se.class_teacher_id, cl.wing_id from core.sections se join core.programmes cl on cl.id = se.programme_id where cl.branch_id = $1 and se.deleted_at is null`, [branchId]);
+  const sections = await q<{ id: string; class_teacher_id: string | null; wing_id: string; strength: number | null }>(c, `select se.id, se.class_teacher_id, cl.wing_id, se.strength from core.sections se join core.programmes cl on cl.id = se.programme_id where cl.branch_id = $1 and se.deleted_at is null`, [branchId]);
   const bells = await q<{ wing_id: string | null; days: number[]; n: number }>(
     c,
     `select bs.wing_id, bs.days, count(p.id) filter (where p.kind = 'period')::int as n from core.bell_schedules bs join core.periods p on p.bell_schedule_id = bs.id and p.deleted_at is null
@@ -74,18 +75,41 @@ export async function buildGenInput(c: Tx, branchId: string, lockedFromVersion?:
     if (t) t.unavailable.push({ day: Number(k.data.day), periodSeq: Number(k.data.period_seq) });
   }
   const fixedSlots = constraints.filter((x) => x.kind === 'fixed_slot').map((k) => ({ sectionId: (k.data.section_id as string) ?? null, day: Number(k.data.day), periodSeq: Number(k.data.period_seq), label: String(k.data.label ?? 'Fixed') }));
-  const rooms = await q<{ id: string; room_type: string }>(c, `select id, kind as room_type from core.rooms where branch_id = $1 and deleted_at is null and kind <> 'classroom'`, [branchId]);
+  const rooms = await q<{ id: string; room_type: string; capacity: number | null }>(c, `select id, kind as room_type, capacity from core.rooms where branch_id = $1 and deleted_at is null and kind <> 'classroom'`, [branchId]);
   const locked = lockedFromVersion
-    ? (await q<{ day: number; period_seq: number; section_id: string; subject_id: string | null; staff_id: string | null; room_id: string | null; group_key: string | null }>(c, `select day, period_seq, section_id, subject_id, staff_id, room_id, group_key from core.timetable_entries where version_id = $1 and locked and fixed_label is null and deleted_at is null`, [lockedFromVersion])).map((e) => ({ day: e.day, periodSeq: e.period_seq, sectionId: e.section_id, subjectId: e.subject_id, staffId: e.staff_id, roomId: e.room_id, groupKey: e.group_key, combinedKey: null }))
+    ? (await q<{ day: number; period_seq: number; section_id: string; subject_id: string | null; staff_id: string | null; room_id: string | null; group_key: string | null; combined_key: string | null }>(c, `select day, period_seq, section_id, subject_id, staff_id, room_id, group_key, combined_key from core.timetable_entries where version_id = $1 and locked and fixed_label is null and deleted_at is null`, [lockedFromVersion])).map((e) => ({ day: e.day, periodSeq: e.period_seq, sectionId: e.section_id, subjectId: e.subject_id, staffId: e.staff_id, roomId: e.room_id, groupKey: e.group_key, combinedKey: e.combined_key }))
     : [];
+  // Elective blocks / ability sets (os.timetable_blocks) and teachers shared with another branch (docs/timetable-specialty.md).
+  const blocks = await q<{ key: string; kind: 'elective' | 'set'; section_ids: string[]; periods_per_week: number; double_periods: number; lessons: { subject_id: string; teacher: string; room_type?: string | null; students?: number | null }[] }>(
+    c,
+    `select key, kind, section_ids, periods_per_week, double_periods, lessons from os.timetable_blocks where branch_id = $1 and active and deleted_at is null order by key`,
+    [branchId],
+  );
+  for (const b of blocks) for (const l of b.lessons) if (l.teacher && !teachers[l.teacher]) staffIds.push(l.teacher);
+  if (blocks.length) {
+    const more = await q<{ id: string; max_periods_day: number; max_periods_week: number; unavailable: { day: number; period_seq: number }[] }>(c, `select id, max_periods_day, max_periods_week, unavailable from core.staff where id = any($1) and not (id = any($2))`, [staffIds, Object.keys(teachers)]);
+    for (const s of more) teachers[s.id] = { maxPerDay: s.max_periods_day, maxPerWeek: s.max_periods_week, unavailable: (s.unavailable ?? []).map((u) => ({ day: u.day, periodSeq: u.period_seq })) };
+  }
+  const shared = await q<{ staff_id: string; day: number; period_seq: number }>(
+    c,
+    `select distinct e.staff_id, e.day, e.period_seq from core.timetable_entries e join core.timetable_versions v on v.id = e.version_id
+     where v.status = 'published' and v.branch_id <> $1 and v.deleted_at is null and e.deleted_at is null and e.staff_id = any($2)
+       and v.id = (select v2.id from core.timetable_versions v2 where v2.branch_id = v.branch_id and v2.status = 'published' and v2.deleted_at is null and (v2.effective_from is null or v2.effective_from <= current_date) order by v2.effective_from desc nulls last, v2.created_at desc limit 1)`,
+    [branchId, Object.keys(teachers)],
+  );
+  for (const s of shared) {
+    const t = teachers[s.staff_id];
+    if (t) (t.otherBranch ??= []).push({ day: s.day, periodSeq: s.period_seq });
+  }
   return {
     days: days.length ? days : [1, 2, 3, 4, 5, 6],
-    sections: sections.map((s) => ({ id: s.id, periodsPerDay: ppd(s.wing_id), classTeacherId: s.class_teacher_id })),
+    sections: sections.map((s) => ({ id: s.id, periodsPerDay: ppd(s.wing_id), classTeacherId: s.class_teacher_id, size: s.strength })),
     allocations: allocs.map((a) => ({ id: a.id, sectionId: a.section_id, subjectId: a.subject_id, staffId: a.staff_id, periodsPerWeek: a.periods_per_week, doublePeriods: a.double_periods, groupKey: a.group_key, combinedKey: a.combined_key, coTeacherId: a.co_teacher_id, roomType: a.room_type, isCore: a.is_core })),
     teachers,
-    rooms: rooms.map((r) => ({ id: r.id, type: r.room_type })),
+    rooms: rooms.map((r) => ({ id: r.id, type: r.room_type, capacity: r.capacity })),
     fixedSlots,
     locked,
+    blocks: blocks.map((b) => ({ key: b.key, kind: b.kind, sectionIds: b.section_ids, periodsPerWeek: b.periods_per_week, doublePeriods: b.double_periods, lessons: b.lessons.filter((l) => l.subject_id && l.teacher).map((l) => ({ subjectId: l.subject_id, staffId: l.teacher, roomType: l.room_type ?? null, students: l.students ?? null })) })),
   };
 }
 
@@ -105,10 +129,11 @@ export async function runGeneration(orgId: string, versionId: string): Promise<{
   return asSystem(orgId, async (c) => {
     const v = await one<{ id: string; org_id: string; branch_id: string; based_on_version_id: string | null }>(c, `select id, org_id, branch_id, based_on_version_id from core.timetable_versions where id = $1`, [versionId]);
     const input = await buildGenInput(c, v.branch_id, v.based_on_version_id);
-    const res = generateTimetable(input);
+    const settings = await loadSettings(c, v.org_id, v.branch_id);
+    const res = generateTimetable(applyRules(input, settings.rules));
     const homeRoom = new Map((await q<{ id: string; room_id: string | null }>(c, `select se.id, se.room_id from core.sections se join core.programmes p on p.id = se.programme_id where p.branch_id = $1`, [v.branch_id])).map((r) => [r.id, r.room_id]));
     await c.query(`delete from core.timetable_entries where version_id = $1`, [v.id]);
-    await insertMany(c, 'core.timetable_entries', res.entries.map((e) => ({ org_id: v.org_id, version_id: v.id, day: e.day, period_seq: e.periodSeq, section_id: e.sectionId, subject_id: e.subjectId, staff_id: e.staffId, room_id: e.roomId ?? homeRoom.get(e.sectionId) ?? null, group_key: e.groupKey, fixed_label: e.fixedLabel ?? null, locked: !!e.locked })));
+    await insertMany(c, 'core.timetable_entries', res.entries.map((e) => ({ org_id: v.org_id, version_id: v.id, day: e.day, period_seq: e.periodSeq, section_id: e.sectionId, subject_id: e.subjectId, staff_id: e.staffId, room_id: e.roomId ?? homeRoom.get(e.sectionId) ?? null, group_key: e.groupKey, combined_key: e.combinedKey ?? null, fixed_label: e.fixedLabel ?? null, locked: !!e.locked })));
     await c.query(`update core.timetable_versions set status = 'draft', generated_at = now(), unplaced = $2, score = $3 where id = $1`, [v.id, JSON.stringify(res.unplaced), res.score]);
     return { entries: res.entries.length, unplaced: res.unplaced.length, ms: res.stats.ms };
   });
@@ -152,7 +177,7 @@ export async function grid(ctx: Ctx, input: { version_id?: string; by: 'section'
 }
 
 async function versionEntries(c: Tx, versionId: string): Promise<TTEntry[]> {
-  return (await q<{ id: string; day: number; period_seq: number; section_id: string; staff_id: string | null; room_id: string | null; subject_id: string | null; group_key: string | null }>(c, `select id, day, period_seq, section_id, staff_id, room_id, subject_id, group_key from core.timetable_entries where version_id = $1 and fixed_label is null and deleted_at is null`, [versionId])).map((e) => ({ id: e.id, day: e.day, periodSeq: e.period_seq, sectionId: e.section_id, staffId: e.staff_id, roomId: e.room_id, subjectId: e.subject_id, groupKey: e.group_key }));
+  return (await q<{ id: string; day: number; period_seq: number; section_id: string; staff_id: string | null; room_id: string | null; subject_id: string | null; group_key: string | null; combined_key: string | null }>(c, `select id, day, period_seq, section_id, staff_id, room_id, subject_id, group_key, combined_key from core.timetable_entries where version_id = $1 and fixed_label is null and deleted_at is null`, [versionId])).map((e) => ({ id: e.id, day: e.day, periodSeq: e.period_seq, sectionId: e.section_id, staffId: e.staff_id, roomId: e.room_id, subjectId: e.subject_id, groupKey: e.group_key, combinedKey: e.combined_key }));
 }
 
 async function limitsFor(c: Tx, branchId: string): Promise<Record<string, TeacherLimits>> {
@@ -222,8 +247,8 @@ export async function createRevision(ctx: Ctx, fromVersionId: string, name: stri
     const src = await one<{ academic_year_id: string | null; branch_id: string }>(c, `select academic_year_id, branch_id from core.timetable_versions where id = $1`, [fromVersionId]);
     const v = await insert<{ id: string }>(c, 'core.timetable_versions', { org_id: ctx.orgId, branch_id: src.branch_id, academic_year_id: src.academic_year_id, name, status: 'draft', based_on_version_id: fromVersionId });
     await c.query(
-      `insert into core.timetable_entries (org_id, version_id, day, period_seq, section_id, subject_id, staff_id, room_id, locked, group_key, fixed_label)
-       select org_id, $2, day, period_seq, section_id, subject_id, staff_id, room_id, locked, group_key, fixed_label from core.timetable_entries where version_id = $1 and deleted_at is null`,
+      `insert into core.timetable_entries (org_id, version_id, day, period_seq, section_id, subject_id, staff_id, room_id, locked, group_key, fixed_label, combined_key)
+       select org_id, $2, day, period_seq, section_id, subject_id, staff_id, room_id, locked, group_key, fixed_label, combined_key from core.timetable_entries where version_id = $1 and deleted_at is null`,
       [fromVersionId, v.id],
     );
     return { version_id: v.id };
@@ -302,13 +327,17 @@ export async function generateForAbsence(c: Tx, input: { orgId: string; branchId
   }
   if (!affected.length) return 0;
   const branch = await branchInfo(c, input.branchId);
-  const mode = branch.settings.substitution_mode ?? 'confirm';
+  // confirm (coordinator taps), auto (top candidate assigned), offer (top candidate asked to accept; decline escalates)
+  const settings = await loadSettings(c, input.orgId, input.branchId);
+  const mode: string = settings.substitution.mode ?? branch.settings.substitution_mode ?? 'confirm';
   let created = 0;
   for (const a of affected) {
     const exists = await maybe(c, `select 1 from os.substitutions where date = $1 and period_seq = $2 and section_id = $3 and absent_staff_id = $4 and status <> 'cancelled'`, [input.date, a.period_seq, a.section_id, input.staffId]);
     if (exists) continue;
-    const candidates = await candidatesFor(c, input.branchId, vid, input.date, day, a.period_seq);
-    const ranked = rankSubstitutes({ sectionId: a.section_id, subjectId: a.subject_id, wingId: a.wing_id }, candidates.filter((x) => x.staffId !== input.staffId));
+    const candidates = (await candidatesFor(c, input.branchId, vid, input.date, day, a.period_seq, a.section_id)).filter((x) => x.staffId !== input.staffId);
+    const slot = { sectionId: a.section_id, subjectId: a.subject_id, wingId: a.wing_id };
+    // weighted ranking (subject, free time, term fairness, familiarity, consecutive load, travel); 'priority' keeps the PRD 5.4 order
+    const ranked = settings.substitution.ranking === 'priority' ? rankSubstitutes(slot, candidates) : rankSubstitutesWeighted(slot, candidates, { weights: settings.substitution.weights, maxConsecutive: settings.rules.maxConsecutive });
     const top = ranked.ranked[0];
     const sub = await insert<{ id: string }>(c, 'os.substitutions', {
       org_id: input.orgId,
@@ -324,10 +353,11 @@ export async function generateForAbsence(c: Tx, input: { orgId: string; branchId
       source: input.source,
       leave_request_id: input.leaveRequestId ?? null,
       timetable_entry_id: a.id,
-      ranked: ranked.ranked.slice(0, 5),
+      ranked: ranked.ranked.slice(0, 8),
     });
     created++;
     if (mode === 'auto' && top) await assignInternal(c, sub.id, 'substitute', top.staffId, null);
+    else if (mode === 'offer' && top) await offerTop(c, sub.id, null);
   }
   const coords = [...(await staffWithRole(c, input.orgId, 'academic_coordinator', input.branchId)), ...(await staffWithRole(c, input.orgId, 'vice_principal', input.branchId))];
   const uncovered = await one<{ n: number }>(c, `select count(*)::int as n from os.substitutions where absent_staff_id = $1 and date = $2 and status in ('uncovered','suggested')`, [input.staffId, input.date]);
@@ -335,8 +365,8 @@ export async function generateForAbsence(c: Tx, input: { orgId: string; branchId
   return created;
 }
 
-async function candidatesFor(c: Tx, branchId: string, versionId: string, date: string, day: number, periodSeq: number): Promise<SubCandidate[]> {
-  const rows = await q<{ id: string; full_name: string; wing_id: string | null; max_periods_day: number; subject_ids: string[]; section_ids: string[]; busy: boolean; on_duty: boolean; in_exam: boolean; absent: boolean; periods_today: number; subs_week: number; subs_month: number }>(
+export async function candidatesFor(c: Tx, branchId: string, versionId: string, date: string, day: number, periodSeq: number, sectionId?: string): Promise<SubCandidateExt[]> {
+  const rows = await q<{ id: string; full_name: string; wing_id: string | null; max_periods_day: number; subject_ids: string[]; section_ids: string[]; busy: boolean; on_duty: boolean; in_exam: boolean; absent: boolean; periods_today: number; subs_week: number; subs_month: number; subs_term: number; declined_term: number; subbed_section: boolean; class_teacher: boolean; busy_seqs: number[]; other_seqs: number[] }>(
     c,
     `select s.id, s.full_name, s.wing_id, s.max_periods_day,
        coalesce((select array_agg(distinct ta.subject_id) from core.teacher_allocations ta where ta.staff_id = s.id and ta.deleted_at is null), '{}') as subject_ids,
@@ -350,15 +380,53 @@ async function candidatesFor(c: Tx, branchId: string, versionId: string, date: s
        ((select count(*) from core.timetable_entries e where e.version_id = $2 and e.staff_id = s.id and e.day = $4)
          + (select count(*) from os.substitutions su where su.substitute_staff_id = s.id and su.date = $3 and su.status = 'assigned'))::int as periods_today,
        (select count(*)::int from os.substitutions su where su.substitute_staff_id = s.id and su.status = 'assigned' and su.date between date_trunc('week', $3::date)::date and $3::date) as subs_week,
-       (select count(*)::int from os.substitutions su where su.substitute_staff_id = s.id and su.status = 'assigned' and su.date between date_trunc('month', $3::date)::date and $3::date) as subs_month
-     from core.staff s where s.branch_id = $1 and s.is_teaching and s.status = 'active' and s.deleted_at is null`,
-    [branchId, versionId, date, day, periodSeq],
+       (select count(*)::int from os.substitutions su where su.substitute_staff_id = s.id and su.status = 'assigned' and su.date between date_trunc('month', $3::date)::date and $3::date) as subs_month,
+       (select count(*)::int from os.substitutions su where su.substitute_staff_id = s.id and su.status = 'assigned' and su.date between t.term_start and $3::date) as subs_term,
+       (select count(*)::int from os.substitution_offers o where o.staff_id = s.id and o.status = 'declined' and o.offered_at >= t.term_start) as declined_term,
+       exists (select 1 from os.substitutions su where su.substitute_staff_id = s.id and su.section_id = $6 and su.status = 'assigned' and su.date >= t.term_start) as subbed_section,
+       exists (select 1 from core.sections se where se.id = $6 and se.class_teacher_id = s.id) as class_teacher,
+       coalesce((select array_agg(distinct e.period_seq) from core.timetable_entries e where e.version_id = $2 and e.staff_id = s.id and e.day = $4 and e.deleted_at is null), '{}')
+         || coalesce((select array_agg(su.period_seq) from os.substitutions su where su.substitute_staff_id = s.id and su.date = $3 and su.status = 'assigned'), '{}') as busy_seqs,
+       coalesce((select array_agg(distinct e.period_seq) from core.timetable_entries e join core.timetable_versions v on v.id = e.version_id
+          where v.status = 'published' and v.branch_id <> $1 and v.deleted_at is null and e.staff_id = s.id and e.day = $4 and e.deleted_at is null), '{}') as other_seqs
+     from core.staff s,
+       lateral (select coalesce((select ay.starts_on from core.academic_years ay where ay.org_id = s.org_id and (ay.branch_id = $1 or ay.branch_id is null) and ay.is_current and ay.deleted_at is null order by ay.branch_id nulls last limit 1), $3::date - 120) as term_start) t
+     where s.branch_id = $1 and s.is_teaching and s.status = 'active' and s.deleted_at is null`,
+    [branchId, versionId, date, day, periodSeq, sectionId ?? null],
   );
-  return rows.map((r) => ({ staffId: r.id, name: r.full_name, subjectIds: r.subject_ids, wingId: r.wing_id, sectionIds: r.section_ids, busy: r.busy, onDuty: r.on_duty, inExamDuty: r.in_exam, absent: r.absent, periodsToday: r.periods_today, maxPeriodsDay: r.max_periods_day, subsThisWeek: r.subs_week, subsThisMonth: r.subs_month }));
+  return rows.map((r) => {
+    // periods in a row if this period is added to the teacher's day
+    const busy = new Set([...(r.busy_seqs ?? []), periodSeq]);
+    let run = 1;
+    for (let p = periodSeq - 1; busy.has(p); p--) run++;
+    for (let p = periodSeq + 1; busy.has(p); p++) run++;
+    const other = r.other_seqs ?? [];
+    const near = other.length ? Math.min(...other.map((p) => Math.abs(p - periodSeq))) : Infinity;
+    return {
+      staffId: r.id,
+      name: r.full_name,
+      subjectIds: r.subject_ids,
+      wingId: r.wing_id,
+      sectionIds: r.section_ids,
+      busy: r.busy || near === 0,
+      onDuty: r.on_duty,
+      inExamDuty: r.in_exam,
+      absent: r.absent,
+      periodsToday: r.periods_today,
+      maxPeriodsDay: r.max_periods_day,
+      subsThisWeek: r.subs_week,
+      subsThisMonth: r.subs_month,
+      termSubs: r.subs_term,
+      declined: r.declined_term,
+      familiarity: r.class_teacher || r.section_ids.includes(sectionId ?? '') ? 1 : r.subbed_section ? 0.5 : 0,
+      runIfAssigned: run,
+      travelPeriods: near === Infinity ? 0 : near <= 1 ? 3 : near === 2 ? 1 : 0,
+    };
+  });
 }
 
 /** Assigns a substitute: system task, cover material, push + WhatsApp alert. */
-async function assignInternal(c: Tx, subId: string, resolution: 'substitute' | 'combine' | 'library' | 'games' | 'supervision', staffId: string | null, actorId: string | null) {
+export async function assignInternal(c: Tx, subId: string, resolution: 'substitute' | 'combine' | 'library' | 'games' | 'supervision', staffId: string | null, actorId: string | null) {
   const s = await one<{ id: string; org_id: string; branch_id: string; date: string; period_seq: number; section_id: string; subject_id: string | null; absent_staff_id: string; status: string; section_name: string; subject_name: string | null }>(
     c,
     `select su.*, su.date::text, cl.name || ' ' || se.name as section_name, sb.name as subject_name from os.substitutions su join core.sections se on se.id = su.section_id join core.programmes cl on cl.id = se.programme_id left join core.subjects sb on sb.id = su.subject_id where su.id = $1`,
@@ -421,9 +489,13 @@ export async function board(ctx: Ctx, date: string) {
     q(
       c,
       `select su.id, su.date, su.period_seq, su.status, su.resolution, su.source, su.ranked, su.cover_plan_id,
-         cl.name || ' ' || se.name as section_name, sb.name as subject_name, a.full_name as absent_name, s.full_name as substitute_name, su.substitute_staff_id
+         cl.name || ' ' || se.name as section_name, sb.name as subject_name, a.full_name as absent_name, s.full_name as substitute_name, su.substitute_staff_id,
+         lo.id as offer_id, lo.status as offer_status, lo.staff_id as offer_staff_id, os_.full_name as offer_staff_name, lo.expires_at as offer_expires_at,
+         (select count(*)::int from os.substitution_offers x where x.substitution_id = su.id and x.status = 'declined' and x.deleted_at is null) as declined_count
        from os.substitutions su join core.sections se on se.id = su.section_id join core.programmes cl on cl.id = se.programme_id left join core.subjects sb on sb.id = su.subject_id
        join core.staff a on a.id = su.absent_staff_id left join core.staff s on s.id = su.substitute_staff_id
+       left join lateral (select o.id, o.status, o.staff_id, o.expires_at from os.substitution_offers o where o.substitution_id = su.id and o.deleted_at is null order by o.offered_at desc limit 1) lo on true
+       left join core.staff os_ on os_.id = lo.staff_id
        where su.branch_id = $1 and su.date = $2 and su.status <> 'cancelled' and su.deleted_at is null order by su.period_seq, section_name`,
       [ctx.branchId, date],
     ),

@@ -16,6 +16,7 @@ import { escalationSweep, generateRecurrences, noResponseSweep, dayCloseReminder
 import { approvalEscalationSweep } from './services/approvals';
 import { absenceSweep, unmarkedSweep, purgeSelfies, balances } from './services/attendance';
 import { runGeneration } from './services/timetable';
+import { markOptionsFailed, offersSweep, runOptions } from './services/timetable-specialty';
 import { checklistSweep, circularSweep, complianceSweep, dutySweep } from './services/admin';
 import { coverageAlertSweep, missingLogSweep, planDeadlineSweep, embedDocument } from './services/planning';
 import { sendDigest, reportScheduleSweep, weeklyInsight } from './services/reports';
@@ -32,6 +33,16 @@ registerJob('timetable_generate', async (job) => {
     throw e;
   }
 });
+// three scored options per run and expired substitution offers (docs/timetable-specialty.md)
+registerJob('timetable_options', async (job) => {
+  try {
+    return await runOptions(job.org_id, String(job.payload.option_group));
+  } catch (e) {
+    await markOptionsFailed(job.org_id, String(job.payload.option_group));
+    throw e;
+  }
+});
+registerJob('substitution_offers', (job) => svc(job.org_id, (c) => offersSweep(c)));
 registerJob('embed_document', (job) => svc(job.org_id, (c) => embedDocument(c, String(job.payload.document_id), String(job.payload.text))));
 registerJob('escalations', (job) => svc(job.org_id, (c) => escalationSweep(c, now())));
 registerJob('approval_escalations', (job) => svc(job.org_id, (c) => approvalEscalationSweep(c, now())));
@@ -141,6 +152,7 @@ export async function tick(at: Date = now()): Promise<{ enqueued: number; ran: A
       await e('circulars', `circ:${bucket(5)}`);
       await e('report_schedules', `rs:${bucket(5)}`);
       await e('deliver_notifications', `deliver:${bucket(1)}`);
+      await e('substitution_offers', `offers:${bucket(5)}`);
       const branches = await q<{ id: string; timezone: string; settings: { day_close_time?: string; digest_time?: string } }>(c, `select id, coalesce(time_zone, 'Asia/Kolkata') as timezone, settings from core.branches where active and org_id = $1`, [orgId]);
       let orgDaily = false;
       for (const b of branches) {

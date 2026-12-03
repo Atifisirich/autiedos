@@ -8,6 +8,7 @@ import { z } from 'zod';
 import { ACTIONS, MODULE_KEYS, PERMISSION_MODULES, SCOPES } from '../modules';
 import { approvalTypeSchema, checklistItemSchema, hhmm, isoDate } from '../schemas';
 import { defineBlock, type BlockDef, type PreviewLine } from './catalogue';
+import { timetableSettingsSchema } from '../timetable/settings';
 
 export const keySchema = z.string().regex(/^[a-z][a-z0-9_]*$/, 'lowercase_key').max(60);
 export const roleKey = z.string().regex(/^[a-z][a-z0-9_]*$/, 'role_key').max(60);
@@ -408,6 +409,33 @@ export const planReviewBlock = defineBlock({
   examples: [{ prompt: 'Daily plans are reviewed by the HOD then the coordinator, due the day before at 4 pm', settings: { name: 'Daily plans', level: 'daily', due_time: '16:00', days_before: 1, review_steps: ['hod', 'academic_coordinator'], active: true } }],
 });
 
+// ---------------------------------------------------------------- timetable rules (docs/timetable-specialty.md)
+export const timetableRulesBlock = defineBlock({
+  key: 'os.timetable_rules',
+  product: 'os',
+  title: 'Timetable and substitution rules',
+  description:
+    'How the timetable generator weighs its soft preferences and which school rules are hard, for the whole school (instance key "school"). ' +
+    'preset: cbse or cambridge (starting weights). weights (0-10, only the ones to change): core_early, heavy_last, lab_double, spread, teacher_gaps, pe_after_lunch, consecutive, continuity, travel, balanced_days, class_teacher_first. ' +
+    'rules: pe_never_after_lunch (true = PE / games are never placed in the period right after lunch), lunch_after (teaching period after which lunch comes), pe_subjects / heavy_subjects (subject names or codes), ' +
+    'max_consecutive (most periods a teacher should teach in a row), core_before (core subjects within the first N periods), travel_periods (buffer for teachers shared between branches), day_patterns (exam week / short days: weekday -> periods). ' +
+    'substitution: mode confirm | auto | offer (offer = the best teacher is asked and a decline goes to the next), offer_minutes, auto_escalate, weights of subject, free, fairness, familiarity, consecutive, travel. ' +
+    'Only the settings named are changed; the others stay as they are.',
+  settings: timetableSettingsSchema.omit({ scope: true }),
+  keyOf: () => 'school',
+  describe: (s) => [
+    L('designer.preview.timetable.preset', { preset: s.preset }),
+    ...(s.rules.pe_never_after_lunch !== undefined ? [L(s.rules.pe_never_after_lunch ? 'designer.preview.timetable.peNever' : 'designer.preview.timetable.peAllowed', { lunch: s.rules.lunch_after ?? '-' })] : []),
+    ...(s.rules.max_consecutive ? [L('designer.preview.timetable.maxConsecutive', { n: s.rules.max_consecutive })] : []),
+    ...(Object.keys(s.weights).length ? [L('designer.preview.timetable.weights', { list: Object.entries(s.weights).map(([k, v]) => `${k} ${v}`).join(', ') })] : []),
+    ...(s.substitution.mode ? [L('designer.preview.timetable.subMode', { mode: s.substitution.mode, minutes: s.substitution.offer_minutes ?? 15 })] : []),
+  ],
+  examples: [
+    { prompt: 'Make PE never after lunch', settings: { preset: 'cbse', weights: { pe_after_lunch: 10 }, rules: { pe_never_after_lunch: true }, substitution: {} } },
+    { prompt: 'Teachers should not teach more than 3 periods in a row; offer substitutions to the best teacher first', settings: { preset: 'cbse', weights: { consecutive: 9 }, rules: { max_consecutive: 3 }, substitution: { mode: 'offer', offer_minutes: 15, auto_escalate: true } } },
+  ],
+});
+
 export const OS_BLOCKS: BlockDef[] = [
   approvalTypeBlock,
   checklistBlock,
@@ -426,5 +454,6 @@ export const OS_BLOCKS: BlockDef[] = [
   eventTemplateBlock,
   dutyTypeBlock,
   planReviewBlock,
+  timetableRulesBlock,
 ] as unknown as BlockDef[];
 
