@@ -17,6 +17,10 @@ import {
   toLocal,
   generateTimetable,
   planPaperSlots,
+  dailyPlanSchema,
+  draftMaterial,
+  planQuality,
+  DEFAULT_PLANNING_POLICY,
   type GenAllocation,
 } from '@autoed/shared';
 import { asOwner, insert, insertMany, maybe, one, q, splitName, type Tx } from '../db';
@@ -658,7 +662,7 @@ export async function seedDemo(opts: SeedOptions = {}): Promise<{ orgId: string;
     await insert(c, 'core.support_tickets', { org_id: orgId, product_key: 'os', user_id: U(5), staff_id: S(5), subject: 'Need help importing biometric file', body: 'Our device exports .dat files.', status: 'open' });
     // an earlier "view as" support session (core.support_sessions; the school sees it in its support log)
     await c.query(`insert into core.support_sessions (org_id, platform_user_id, reason, started_at, expires_at, ended_at) values ($1,$2,'Onboarding call: checking setup wizard',$3,$4,$4)`, [orgId, superUser, at(addDays(today, -10), '11:00'), at(addDays(today, -10), '11:30')]);
-    await insert(c, 'os.substitutions', { org_id: orgId, branch_id: b1.id, date: addDays(today, -7), day: isoWeekday(addDays(today, -7)), period_seq: 3, section_id: sections[0]!.id, subject_id: subj[b1.id]!.MAT!.id, absent_staff_id: S(10), substitute_staff_id: S(14), status: 'assigned', resolution: 'substitute', source: 'manual' });
+    const pastSub = await insert<{ id: string }>(c, 'os.substitutions', { org_id: orgId, branch_id: b1.id, date: addDays(today, -7), day: isoWeekday(addDays(today, -7)), period_seq: 3, section_id: sections[0]!.id, subject_id: subj[b1.id]!.MAT!.id, absent_staff_id: S(10), substitute_staff_id: S(14), status: 'assigned', resolution: 'substitute', source: 'manual' });
     // a school copy of the CBSE map
     const { cloneBoard } = await import('../curriculum');
     const gBoard = await one<{ id: string }>(c, `select id from os.curriculum_boards where org_id is null and key = 'CBSE' and is_latest`);
@@ -667,6 +671,21 @@ export async function seedDemo(opts: SeedOptions = {}): Promise<{ orgId: string;
     // OS access for every staff login (derived platform roles) and the org's OS system actor
     await c.query(`select os.sync_access($1)`, [orgId]);
     await c.query(`select os.system_user_id($1)`, [orgId]);
+
+    // lesson planning specialty (docs/lesson-planning-specialty.md): policy, materials, quality, review comment, bank rating,
+    // a delivered cover hand-off and the pacing guides with their forecasts
+    {
+      const plan = dailyPlanSchema.parse(sampleContent);
+      await insert(c, 'os.planning_policies', { org_id: orgId, key: 'school', name: 'Planning policy', settings: DEFAULT_PLANNING_POLICY });
+      await insert(c, 'os.plan_materials', { org_id: orgId, branch_id: b1.id, plan_id: lp.id, kind: 'worksheet', content: draftMaterial('worksheet', plan, { topic: 'Writing and balancing chemical equations', board: 'CBSE' }) });
+      const qs = planQuality(plan, { totalMinutes: 40 });
+      await insert(c, 'os.plan_quality_scores', { org_id: orgId, branch_id: b1.id, plan_id: lp.id, source: 'auto', ...qs.scores, total: qs.total, notes: qs.notes });
+      await insert(c, 'os.plan_comments', { org_id: orgId, branch_id: b1.id, plan_id: lp.id, section_key: 'materials', author_id: S(6), body: 'Add a safety note for the burner.' });
+      await insert(c, 'os.bank_feedback', { org_id: orgId, branch_id: b1.id, plan_id: lp.id, staff_id: S(8), rating: 5, what_worked: 'The demonstration hooked the class.' });
+      await insert(c, 'os.cover_handoffs', { org_id: orgId, branch_id: b1.id, substitution_id: pastSub.id, absent_staff_id: S(10), substitute_staff_id: S(14), opened_at: at(addDays(today, -7), '09:00'), delivered: true, delivered_at: at(addDays(today, -7), '11:00'), note: 'Revision questions done.' });
+      const { pacingRefreshSweep } = await import('../services/planning2/pacing');
+      await pacingRefreshSweep(c, b1.id, today);
+    }
 
     log('Done');
     log(`Logins (dev): principal ${emails[2]}, teacher ${emails[9]}, coordinator ${emails[4]}, admin ${emails[5]}, chairman ${emails[0]}, super admin admin@autoed.dev`);

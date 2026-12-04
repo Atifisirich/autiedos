@@ -265,6 +265,7 @@ describe('substitute-ready', () => {
     let date = addDays(today, 3);
     for (let i = 0; i < 30; i++, date = addDays(date, 1)) {
       if (isoWeekday(date) === 7 || used.has(date)) continue;
+      if (await asOwner((c) => maybe(c, `select 1 from os.substitutions where absent_staff_id = $1 and date = $2`, [ids.teacher, date]))) continue;
       const e = await asOwner((c) => maybe<{ period_seq: number; section_id: string; subject_id: string }>(c, `select e.period_seq, e.section_id, e.subject_id from core.timetable_entries e join core.timetable_versions v on v.id = e.version_id and v.status = 'published' where e.staff_id = $1 and e.day = $2 and e.subject_id is not null order by e.period_seq limit 1`, [ids.teacher, isoWeekday(date)]));
       const hol = await asOwner((c) => q(c, `select 1 from core.calendar_events where org_id = $1 and layer in ('holiday','exam') and $2::date between starts_on and coalesce(ends_on, starts_on)`, [demoOrg, date]));
       if (e && !hol.length) {
