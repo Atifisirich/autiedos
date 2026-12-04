@@ -74,3 +74,16 @@ export async function cleanText(c: Tx, orgId: string, text: string | null | unde
   if (!text || !text.trim()) return null;
   return (await privacyFilter(c, orgId, text.trim())).slice(0, 500);
 }
+
+/** The staff member teaches this section-subject: allocation, timetable entry, recent class logs or an annual plan. */
+export async function teachesClass(c: Tx, staffId: string, sectionId: string, subjectId: string): Promise<boolean> {
+  const r = await maybe(
+    c,
+    `select 1 where exists (select 1 from core.teacher_allocations where staff_id = $1 and section_id = $2 and subject_id = $3 and deleted_at is null)
+        or exists (select 1 from core.timetable_entries e join core.timetable_versions v on v.id = e.version_id and v.status = 'published' where e.staff_id = $1 and e.section_id = $2 and e.subject_id = $3 and e.deleted_at is null)
+        or exists (select 1 from os.class_logs where staff_id = $1 and section_id = $2 and subject_id = $3 and deleted_at is null and date > current_date - 60)
+        or exists (select 1 from os.annual_plans ap join core.sections se on se.programme_id = ap.programme_id where ap.staff_id = $1 and se.id = $2 and ap.subject_id = $3 and ap.deleted_at is null)`,
+    [staffId, sectionId, subjectId],
+  );
+  return !!r;
+}

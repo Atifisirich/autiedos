@@ -548,6 +548,12 @@ export async function seedDemo(opts: SeedOptions = {}): Promise<{ orgId: string;
       logRows.push({ org_id: orgId, branch_id: b1.id, section_id: sec10A.id, subject_id: subj[b1.id]!.SCI!.id, staff_id: S(9), date, period_seq: 2, topic_id: chapters[Math.min(chapters.length - 1, Math.floor(d / 8))]!.id, taught_as_planned: d % 5 !== 0, topic_text: 'Lesson taught', classwork: 'Notebook exercise' });
     }
     await insertMany(c, 'os.class_logs', logRows);
+    // lesson planning specialty: a class profile (counts only) and class-level reflections of the last lessons
+    await insert(c, 'os.class_profiles', { org_id: orgId, branch_id: b1.id, section_id: sec10A.id, subject_id: subj[b1.id]!.SCI!.id, profile: { size: 38, below: 9, at: 21, above: 8, eal: 4, sen: 2, medium: 'en', notes_language: 'te', resources: ['smart_board', 'lab'] } });
+    const reflected = logRows.slice(0, 3);
+    for (const [k, r] of reflected.entries()) {
+      await insert(c, 'os.lesson_reflections', { org_id: orgId, branch_id: b1.id, section_id: sec10A.id, subject_id: subj[b1.id]!.SCI!.id, staff_id: S(9), topic_id: r.topic_id, date: r.date, period_seq: 2, pace: k === 0 ? 'ran_over' : 'as_planned', minutes_delta: k === 0 ? 6 : 0, reteach: k === 0 ? ['balancing equations with polyatomic ions'] : [], exit_results: k === 0 ? [{ question: 0, pct_correct: 45 }, { question: 1, pct_correct: 80 }] : [{ question: 0, pct_correct: 75 }], what_worked: k === 1 ? 'Pair checking of equations' : null });
+    }
     // homework -> core.class_posts (type homework, MAP-TABLES A.1 #79)
     const hw = (subject: string, staff: string, text: string, minutes: number) =>
       insert(c, 'core.class_posts', { org_id: orgId, type: 'homework', section_id: sec10A.id, subject_id: subject, staff_id: staff, title: text.slice(0, 120), body: text, due_date: addDays(today, 1), est_minutes: minutes, status: 'published', published_at: at(today, '09:00') });

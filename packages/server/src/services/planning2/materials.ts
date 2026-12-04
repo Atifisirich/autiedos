@@ -77,7 +77,8 @@ export async function generateMaterial(ctx: Ctx, planId: string, input: { kind: 
         if (it.type === 'oral' || it.type === 'task' || !it.answer.trim()) continue;
         await c.query('savepoint bankq');
         try {
-          const row = await insert<{ id: string }>(c, 'core.question_bank', {
+          // same right the question bank screen asks for (question_papers.create, checked above); written as the system actor
+          const row = await sys(() => insert<{ id: string }>(c, 'core.question_bank', {
             org_id: ctx.orgId,
             subject_id: p.subject_id,
             programme_id: p.programme_id,
@@ -87,7 +88,7 @@ export async function generateMaterial(ctx: Ctx, planId: string, input: { kind: 
             content: { text: it.text, options: it.options, answer: it.answer, topic_id: p.topic_id, question_type: it.type === 'mcq' ? 'mcq' : it.type === 'long' ? 'long' : 'short', competency: tc.competencies.length > 0, tags: ['lesson_material', input.kind], lesson_plan_id: planId },
             status: 'draft',
             source: 'ai',
-          });
+          }));
           bankIds.push(row.id);
           await c.query('release savepoint bankq');
         } catch {

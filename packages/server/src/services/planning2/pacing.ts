@@ -24,7 +24,7 @@ import { localToday, need, needModule, rank, run, staffWithRole, workCalendar, t
 import { notify } from '../../notify';
 import { generate } from '../ai';
 import { currentVersionId } from '../timetable';
-import { policyOf } from './context';
+import { policyOf, teachesClass } from './context';
 import { CATCHUP_JSON_SCHEMA } from './prompts';
 
 interface SectionInfo {
@@ -267,8 +267,7 @@ export async function pacingRefreshSweep(c: Tx, branchId: string, today: string)
 // ---------------------------------------------------------------- API
 async function canSeeSectionSubject(c: Tx, ctx: Ctx, sectionId: string, subjectId: string) {
   if (rank(ctx, 'lesson_planner', 'view') >= 3 || rank(ctx, 'syllabus_coverage', 'view') >= 3) return;
-  const mine = await maybe(c, `select 1 from core.teacher_allocations where staff_id = $1 and section_id = $2 and subject_id = $3 and deleted_at is null`, [ctx.staffId, sectionId, subjectId]);
-  if (!mine) throw new ForbiddenError('not_your_class');
+  if (!(await teachesClass(c, ctx.staffId, sectionId, subjectId))) throw new ForbiddenError('not_your_class');
 }
 
 export async function pacingGuide(ctx: Ctx, sectionId: string, subjectId: string) {

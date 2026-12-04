@@ -37,7 +37,7 @@ export async function addComment(ctx: Ctx, planId: string, input: { section_key:
     const row = await sys(() => insert<{ id: string }>(c, 'os.plan_comments', { org_id: p.org_id, branch_id: p.branch_id, plan_id: planId, section_key: input.section_key, author_id: ctx.staffId, parent_id: input.parent_id ?? null, body }));
     // the other side hears about it: owner on a reviewer comment, the reviewers of the thread on a reply
     const to = owner ? (await q<{ author_id: string }>(c, `select distinct author_id from os.plan_comments where plan_id = $1 and author_id <> $2 and author_id is not null`, [planId, ctx.staffId])).map((r) => r.author_id) : [p.staff_id];
-    await notify(c, { orgId: p.org_id, branchId: p.branch_id, staffIds: to, event: 'plan.review', titleKey: 'notif.lesson2.comment', vars: { who: ctx.staff.full_name, section: ctx.t(`lesson2.section.${input.section_key}`) }, link: `/os/lesson-plans/${planId}`, priority: 'low' });
+    await notify(c, { orgId: p.org_id, branchId: p.branch_id, staffIds: to, event: 'plan.review', titleKey: 'notif.lesson2.comment', vars: { who: ctx.staff.full_name, section: ctx.t(`lesson2.section.${input.section_key}`) }, link: `/os/lesson-plans/${planId}` });
     return { id: row.id };
   });
 }

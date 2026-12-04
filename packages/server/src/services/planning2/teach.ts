@@ -30,7 +30,7 @@ import { localToday, need, needModule, rank, run, type Ctx } from '../../core';
 import { generate } from '../ai';
 import { currentVersionId } from '../timetable';
 import { planDueAt, searchDocuments, templateFor, topicContext } from '../planning';
-import { cleanText, policyOf, profileOf, reflectionsFor, signalOf } from './context';
+import { cleanText, policyOf, profileOf, reflectionsFor, signalOf, teachesClass } from './context';
 import { refreshForecast, type PacingGuideRow } from './pacing';
 import { PLAN_V2_JSON_SCHEMA, planPromptV2, planSystemV2 } from './prompts';
 
@@ -67,7 +67,7 @@ export async function saveReflection(ctx: Ctx, input: LessonReflectionInput) {
     if (!sec) throw new NotFoundError('section');
     const plan = input.plan_id ? await maybe<{ id: string; staff_id: string; status: string; topic_id: string | null; period_count: number; content: Record<string, unknown> }>(c, `select id, staff_id, status, topic_id, period_count, content from os.lesson_plans where id = $1`, [input.plan_id]) : null;
     if (input.plan_id && !plan) throw new NotFoundError('plan');
-    const mine = await maybe(c, `select 1 from core.teacher_allocations where staff_id = $1 and section_id = $2 and subject_id = $3 and deleted_at is null`, [ctx.staffId, input.section_id, input.subject_id]);
+    const mine = await teachesClass(c, ctx.staffId, input.section_id, input.subject_id);
     const covering = await maybe(c, `select 1 from os.substitutions where substitute_staff_id = $1 and section_id = $2 and date = $3 and status = 'assigned' and deleted_at is null`, [ctx.staffId, input.section_id, input.date]);
     if (!mine && !covering && plan?.staff_id !== ctx.staffId) throw new ForbiddenError('not_your_class');
     // class-level only: names, phones and e-mails are removed from the notes before anything is stored
