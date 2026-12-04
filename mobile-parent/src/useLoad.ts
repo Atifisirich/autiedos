@@ -28,7 +28,7 @@ export function useLoad<T>(screen: string, fetcher: () => Promise<T>, opts: { ch
     setData(undefined); setLoading(true); setSavedAt(null);
     if (blocked || !uid) return;
     let alive = true;
-    void screenCache(files, uid).read<T>(screen, childId).then((c) => { if (alive && c) setData(c.data); });
+    void screenCache(files, uid).read<T>(screen, childId).then((c) => { if (alive && c) setData((x) => x ?? c.data); });
     void run();
     const t = opts.pollMs ? setInterval(() => void run(), opts.pollMs) : null;
     return () => { alive = false; if (t) clearInterval(t); };
