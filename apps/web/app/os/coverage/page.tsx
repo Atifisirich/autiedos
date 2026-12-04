@@ -2,7 +2,7 @@
 /** Syllabus coverage: planned against taught per section and subject, with projected finish and the next exam. */
 import { useApp } from '@/lib/app';
 import { useApi } from '@/lib/api';
-import { Badge, Card, DateText, ErrorBox, PageHeader, Table } from '@/components/ui';
+import { Badge, Card, DateText, ErrorBox, LinkButton, PageHeader, Table } from '@/components/ui';
 
 interface CoverageRow {
   section_id: string;
@@ -25,7 +25,7 @@ export default function Coverage() {
   const rows = useApi<CoverageRow[]>('/coverage');
   return (
     <div>
-      <PageHeader title={t('nav.coverage')} />
+      <PageHeader title={t('nav.coverage')} actions={<LinkButton variant="secondary" href="/os/lesson-plans/pacing">{t('lesson2.pacing.title')}</LinkButton>} />
       <ErrorBox error={rows.error} />
       <Card>
         <Table

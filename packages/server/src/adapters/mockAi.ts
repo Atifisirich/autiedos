@@ -3,7 +3,7 @@
  * output in the same shape the real model is asked for, built from curriculum context,
  * so every screen and flow can be exercised end to end.
  */
-import { mockDesignerPlan } from '@autoed/shared';
+import { applyWarmUp, dailyPlanSchema, draftMaterial, mockDesignerPlan, type DailyPlan, type MaterialKind, type ReflectionSignal } from '@autoed/shared';
 
 type Ctx = Record<string, unknown>;
 type Outcome = { code: string; text: string };
@@ -135,10 +135,80 @@ function dailyPlan(c: Ctx) {
   };
 }
 
+/** Lesson planning specialty (v2): alignment, Bloom spread, grouping from the class profile, bilingual notes, warm-up. */
+const NOTES = {
+  hi: (t: string) => [`${t}: मुख्य शब्दों को हिंदी में भी बोलें`, 'कमज़ोर समूह को पहले उदाहरण के बाद रुककर जाँचें', 'निकास प्रश्न के उत्तर गिनकर अगले पाठ की योजना बनाएँ'],
+  te: (t: string) => [`${t}: ముఖ్య పదాలను తెలుగులో కూడా చెప్పండి`, 'మొదటి ఉదాహరణ తర్వాత సహాయ సమూహాన్ని తనిఖీ చేయండి', 'ఎగ్జిట్ టికెట్ ఫలితాలతో తదుపరి పాఠం ప్లాన్ చేయండి'],
+};
+function dailyPlanV2(c: Ctx) {
+  const base = dailyPlan(c) as Record<string, unknown>;
+  const topic = String(c.topic ?? 'the topic');
+  const outcomes = (c.outcomes as Outcome[] | undefined) ?? [];
+  const blooms = ['understand', 'apply', 'analyse', 'evaluate'] as const;
+  const objectives = (outcomes.length ? outcomes : [{ code: '', text: topic }]).slice(0, 3).map((o, k) => ({ text: o.text, bloom: blooms[k] ?? 'apply', outcome_codes: o.code ? [o.code] : [] }));
+  const L = PHRASES[lang(c)];
+  const groups = ((c.groups as { key: 'support' | 'core' | 'extension'; size: number }[]) ?? []).filter((g) => g.size > 0);
+  const profile = (c.profile as { eal?: number; sen?: number; notes_language?: 'hi' | 'te' | null } | undefined) ?? {};
+  const board = String(c.board ?? 'CBSE');
+  const plan = {
+    ...base,
+    objectives,
+    board_elements: {
+      ...(base.board_elements as Record<string, unknown>),
+      command_words: board === 'CAMBRIDGE' ? ['Describe', 'Explain', 'Evaluate'] : [],
+      learning_objective_codes: objectives.flatMap((o) => o.outcome_codes),
+    },
+    differentiation: {
+      support: L.support,
+      core: L.core,
+      extension: L.extension,
+      groups: groups.map((g) => ({ key: g.key, size: g.size, activity: g.key === 'support' ? L.support : g.key === 'core' ? L.core : L.extension })),
+      ...(profile.eal ? { eal: `${profile.eal}: word bank with pictures; pair with a buddy; accept answers in the home language first` } : {}),
+      ...(profile.sen ? { sen: `${profile.sen}: shorter task chunks, a printed copy of the board work, extra time on the exit ticket` } : {}),
+    },
+    questions: [
+      { text: L.q1(topic), level: 'higher', competency: true, bloom: 'analyse', objectives: [Math.min(1, objectives.length - 1)] },
+      { text: L.q2(topic), level: 'higher', competency: true, bloom: 'evaluate', objectives: [objectives.length - 1] },
+    ],
+    exit_ticket: objectives.map((o, k) => ({ question: `${k + 1}. ${o.text}?`, answer: L.exitA, objectives: [k] })),
+    ...(profile.notes_language ? { bilingual: { language: profile.notes_language, notes: NOTES[profile.notes_language](topic) } } : {}),
+  };
+  const parsed = dailyPlanSchema.parse(plan);
+  const signal = c.signal as ReflectionSignal | null | undefined;
+  const total = Number(c.periodMinutes ?? 40) * Number(c.periodCount ?? 1);
+  return signal ? applyWarmUp(parsed, signal, total, lang(c)) : parsed;
+}
+
 export function mockGenerate(action: string, c: Ctx): unknown {
   switch (action) {
     case 'daily_plan':
-      return dailyPlan(c);
+      return c.v2 ? dailyPlanV2(c) : dailyPlan(c);
+    case 'lesson_material':
+      return draftMaterial(String(c.kind ?? 'worksheet') as MaterialKind, c.plan as DailyPlan, { topic: String(c.topic ?? 'the topic'), board: String(c.board ?? 'CBSE'), language: lang(c) });
+    case 'cover_lesson': {
+      const L = PHRASES[lang(c)];
+      const topics = (c.topics as string[]) ?? [];
+      const what = topics[0] ?? String(c.chapter ?? c.subject ?? 'recent work');
+      const total = Number(c.minutes ?? 40);
+      const [a, b, d, e] = split(total, [10, 35, 40, 15]);
+      return {
+        title: `Cover lesson: ${what}`,
+        summary: `Revision and practice of ${what}. No preparation needed; the class has studied this topic.`,
+        steps: [
+          { minutes: a, do: L.prior(what) },
+          { minutes: b, do: 'Write the 5 questions on the board; students answer in notebooks individually' },
+          { minutes: d, do: L.guided },
+          { minutes: e, do: 'Go through the answers together; collect notebooks of one row for the class teacher' },
+        ],
+        questions: [1, 2, 3, 4, 5].map((n) => ({ question: `${n}. ${n % 2 ? L.q1(topics[(n - 1) % Math.max(1, topics.length)] ?? what) : L.q2(what)}`, answer: L.exitA })),
+        materials: ['Board and chalk / markers', 'Student notebooks'],
+        if_time: L.hw(what),
+      };
+    }
+    case 'catch_up_plan': {
+      const opt = (c.option as { kind: string; periodsSaved: number; plan: { name: string; from: number; to: number; note: string }[] } | undefined) ?? { kind: 'compress', periodsSaved: 0, plan: [] };
+      return { summary: `Catch-up by ${opt.kind.replace('_', ' ')}: saves ${opt.periodsSaved} period(s) before the deadline.`, steps: opt.plan.filter((p) => p.note !== 'unchanged').map((p) => `${p.name}: ${p.from} → ${p.to} periods (${p.note})`) };
+    }
     case 'section_rewrite': {
       const plan = dailyPlan(c) as Record<string, unknown>;
       const section = String(c.section ?? 'flow');

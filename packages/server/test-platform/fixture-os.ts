@@ -79,6 +79,17 @@ export async function seedOs(q: Q, o: OsOrgInput) {
   await ins('os.lesson_plan_reviews', { branch_id: b, plan_id: plan, step_seq: 1, reviewer_id: c.adminStaff, action: 'comment', comment: 'Good' });
   const log = await ins('os.class_logs', { branch_id: b, section_id: c.section, subject_id: c.subj, staff_id: staff, date: '2026-11-23', period_seq: 1, topic_id: topic, lesson_plan_id: plan });
   void log;
+  // lesson planning specialty (20261204200001_os_planning_specialty)
+  await ins('os.planning_policies', { key: 'school', settings: { at_risk_days: 3 } });
+  await ins('os.class_profiles', { branch_id: b, section_id: c.section, subject_id: c.subj, profile: { size: 30, below: 8, at: 15, above: 7 } });
+  await ins('os.pacing_guides', { branch_id: b, academic_year_id: c.year, section_id: c.section, subject_id: c.subj, programme_id: c.prog, curriculum_subject_id: csub, staff_id: staff, items: [], status: 'on_track', days_behind: 0 });
+  await ins('os.lesson_reflections', { branch_id: b, plan_id: plan, section_id: c.section, subject_id: c.subj, topic_id: topic, staff_id: staff, date: '2026-11-23', period_seq: 1, pace: 'as_planned', exit_results: [{ question: 0, pct_correct: 70 }] });
+  await ins('os.plan_materials', { branch_id: b, plan_id: plan, kind: 'worksheet', content: { title: 'Worksheet', items: [] } });
+  await ins('os.plan_comments', { branch_id: b, plan_id: plan, section_key: 'flow', author_id: c.adminStaff, body: 'Shorter opening' });
+  await ins('os.plan_quality_scores', { branch_id: b, plan_id: plan, source: 'reviewer', reviewer_id: c.adminStaff, alignment: 3, timing: 3, differentiation: 3, assessment: 3, total: 75 });
+  await ins('os.bank_feedback', { branch_id: b, plan_id: plan, staff_id: c.adminStaff, rating: 4, what_worked: 'Warm-up' });
+  const subRow = (await q(`select id from os.substitutions where org_id = $1 limit 1`, [o.org])).rows[0].id as string;
+  await ins('os.cover_handoffs', { branch_id: b, substitution_id: subRow, plan_id: plan, absent_staff_id: c.otherStaff, substitute_staff_id: c.adminStaff, delivered: true });
   await ins('os.notebook_checks', { branch_id: b, section_id: c.section, subject_id: c.subj, staff_id: staff, kind: 'cycle', checked_on: '2026-11-23', checked_by: c.adminStaff });
 
   // ------------------------------------------------------------ exams (shared exam rows come from seedCore)

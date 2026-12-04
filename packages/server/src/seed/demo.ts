@@ -17,6 +17,10 @@ import {
   toLocal,
   generateTimetable,
   planPaperSlots,
+  dailyPlanSchema,
+  draftMaterial,
+  planQuality,
+  DEFAULT_PLANNING_POLICY,
   type GenAllocation,
 } from '@autoed/shared';
 import { asOwner, insert, insertMany, maybe, one, q, splitName, type Tx } from '../db';
@@ -548,6 +552,12 @@ export async function seedDemo(opts: SeedOptions = {}): Promise<{ orgId: string;
       logRows.push({ org_id: orgId, branch_id: b1.id, section_id: sec10A.id, subject_id: subj[b1.id]!.SCI!.id, staff_id: S(9), date, period_seq: 2, topic_id: chapters[Math.min(chapters.length - 1, Math.floor(d / 8))]!.id, taught_as_planned: d % 5 !== 0, topic_text: 'Lesson taught', classwork: 'Notebook exercise' });
     }
     await insertMany(c, 'os.class_logs', logRows);
+    // lesson planning specialty: a class profile (counts only) and class-level reflections of the last lessons
+    await insert(c, 'os.class_profiles', { org_id: orgId, branch_id: b1.id, section_id: sec10A.id, subject_id: subj[b1.id]!.SCI!.id, profile: { size: 38, below: 9, at: 21, above: 8, eal: 4, sen: 2, medium: 'en', notes_language: 'te', resources: ['smart_board', 'lab'] } });
+    const reflected = logRows.slice(0, 3);
+    for (const [k, r] of reflected.entries()) {
+      await insert(c, 'os.lesson_reflections', { org_id: orgId, branch_id: b1.id, section_id: sec10A.id, subject_id: subj[b1.id]!.SCI!.id, staff_id: S(9), topic_id: r.topic_id, date: r.date, period_seq: 2, pace: k === 0 ? 'ran_over' : 'as_planned', minutes_delta: k === 0 ? 6 : 0, reteach: k === 0 ? ['balancing equations with polyatomic ions'] : [], exit_results: k === 0 ? [{ question: 0, pct_correct: 45 }, { question: 1, pct_correct: 80 }] : [{ question: 0, pct_correct: 75 }], what_worked: k === 1 ? 'Pair checking of equations' : null });
+    }
     // homework -> core.class_posts (type homework, MAP-TABLES A.1 #79)
     const hw = (subject: string, staff: string, text: string, minutes: number) =>
       insert(c, 'core.class_posts', { org_id: orgId, type: 'homework', section_id: sec10A.id, subject_id: subject, staff_id: staff, title: text.slice(0, 120), body: text, due_date: addDays(today, 1), est_minutes: minutes, status: 'published', published_at: at(today, '09:00') });
@@ -671,6 +681,21 @@ export async function seedDemo(opts: SeedOptions = {}): Promise<{ orgId: string;
     // OS access for every staff login (derived platform roles) and the org's OS system actor
     await c.query(`select os.sync_access($1)`, [orgId]);
     await c.query(`select os.system_user_id($1)`, [orgId]);
+
+    // lesson planning specialty (docs/lesson-planning-specialty.md): policy, materials, quality, review comment, bank rating,
+    // a delivered cover hand-off and the pacing guides with their forecasts
+    {
+      const plan = dailyPlanSchema.parse(sampleContent);
+      await insert(c, 'os.planning_policies', { org_id: orgId, key: 'school', name: 'Planning policy', settings: DEFAULT_PLANNING_POLICY });
+      await insert(c, 'os.plan_materials', { org_id: orgId, branch_id: b1.id, plan_id: lp.id, kind: 'worksheet', content: draftMaterial('worksheet', plan, { topic: 'Writing and balancing chemical equations', board: 'CBSE' }) });
+      const qs = planQuality(plan, { totalMinutes: 40 });
+      await insert(c, 'os.plan_quality_scores', { org_id: orgId, branch_id: b1.id, plan_id: lp.id, source: 'auto', ...qs.scores, total: qs.total, notes: qs.notes });
+      await insert(c, 'os.plan_comments', { org_id: orgId, branch_id: b1.id, plan_id: lp.id, section_key: 'materials', author_id: S(6), body: 'Add a safety note for the burner.' });
+      await insert(c, 'os.bank_feedback', { org_id: orgId, branch_id: b1.id, plan_id: lp.id, staff_id: S(8), rating: 5, what_worked: 'The demonstration hooked the class.' });
+      await insert(c, 'os.cover_handoffs', { org_id: orgId, branch_id: b1.id, substitution_id: pastSub.id, absent_staff_id: S(10), substitute_staff_id: S(14), opened_at: at(addDays(today, -7), '09:00'), delivered: true, delivered_at: at(addDays(today, -7), '11:00'), note: 'Revision questions done.' });
+      const { pacingRefreshSweep } = await import('../services/planning2/pacing');
+      await pacingRefreshSweep(c, b1.id, today);
+    }
 
     log('Done');
     log(`Logins (dev): principal ${emails[2]}, teacher ${emails[9]}, coordinator ${emails[4]}, admin ${emails[5]}, chairman ${emails[0]}, super admin admin@autoed.dev`);

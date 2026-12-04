@@ -4,6 +4,7 @@
  * outcome, all mandatory template sections are filled.
  */
 import { z } from 'zod';
+import { qualityIssues } from './quality';
 
 export const BLOOM_LEVELS = ['remember', 'understand', 'apply', 'analyse', 'evaluate', 'create'] as const;
 export const FLOW_PHASES = ['opening', 'teaching', 'guided_practice', 'independent_practice', 'closure'] as const;
@@ -21,6 +22,10 @@ export const dailyPlanSchema = z.object({
       key_vocabulary: z.array(z.string()).default([]),
       success_criteria: z.array(z.string()).default([]),
       assessment_objectives: z.array(z.string()).default([]),
+      /** Cambridge command words (state, describe, explain, evaluate ...) the lesson practises. */
+      command_words: z.array(z.string()).optional(),
+      /** Curriculum learning objective / outcome codes the plan is tagged with (from the curriculum map). */
+      learning_objective_codes: z.array(z.string()).optional(),
     })
     .default({}),
   prior_knowledge: z.array(z.string()).default([]),
@@ -35,13 +40,27 @@ export const dailyPlanSchema = z.object({
       }),
     )
     .min(1),
-  differentiation: z.object({ support: z.string(), core: z.string(), extension: z.string() }),
-  questions: z.array(z.object({ text: z.string(), level: z.enum(['lower', 'higher']), competency: z.boolean().default(false) })).default([]),
-  exit_ticket: z.array(z.object({ question: z.string(), answer: z.string() })).default([]),
+  differentiation: z.object({
+    support: z.string(),
+    core: z.string(),
+    extension: z.string(),
+    /** Grouping suggestion from the class profile (numbers only, never names). */
+    groups: z.array(z.object({ key: z.enum(['support', 'core', 'extension']), size: z.number().int().min(0), activity: z.string() })).optional(),
+    eal: z.string().optional(),
+    sen: z.string().optional(),
+  }),
+  questions: z
+    .array(z.object({ text: z.string(), level: z.enum(['lower', 'higher']), competency: z.boolean().default(false), bloom: z.enum(BLOOM_LEVELS).optional(), objectives: z.array(z.number().int().min(0)).optional() }))
+    .default([]),
+  exit_ticket: z.array(z.object({ question: z.string(), answer: z.string(), objectives: z.array(z.number().int().min(0)).optional() })).default([]),
   homework: z.object({ description: z.string(), minutes: z.number().int().min(0) }).nullable().default(null),
   links: z.array(z.string()).default([]),
   board_work: z.string().default(''),
   bilingual_notes: z.string().optional(),
+  /** Bilingual teacher notes (Hindi / Telugu) for the teacher, not for students. */
+  bilingual: z.object({ language: z.enum(['hi', 'te']), notes: z.array(z.string()) }).optional(),
+  /** Opening reteach / retrieval warm-up built from the last reflections (teach -> reflect -> adapt). */
+  warm_up: z.object({ kind: z.enum(['reteach', 'retrieval']), minutes: z.number().int().min(1), activity: z.string(), because: z.string() }).optional(),
   reflection: z.string().default(''),
 });
 export type DailyPlan = z.infer<typeof dailyPlanSchema>;
@@ -74,7 +93,9 @@ export type PlanIssue =
   | { code: 'timing_mismatch'; expected: number; actual: number }
   | { code: 'objective_unmapped'; index: number }
   | { code: 'unknown_outcome'; index: number; outcome: string }
-  | { code: 'mandatory_missing'; section: PlanSectionKey };
+  | { code: 'mandatory_missing'; section: PlanSectionKey }
+  | { code: 'bloom_imbalance'; higherPct: number; target: number }
+  | { code: 'objective_unassessed'; index: number };
 
 function isFilled(plan: DailyPlan, key: PlanSectionKey): boolean {
   const v = plan[key];
@@ -91,7 +112,15 @@ function isFilled(plan: DailyPlan, key: PlanSectionKey): boolean {
 
 export function validatePlan(
   plan: DailyPlan,
-  opts: { periodMinutes: number; periodCount: number; outcomeCodes: string[]; sections: TemplateSection[]; skipReflection?: boolean },
+  opts: {
+    periodMinutes: number;
+    periodCount: number;
+    outcomeCodes: string[];
+    sections: TemplateSection[];
+    skipReflection?: boolean;
+    /** Specialty checks (off by default): Bloom balance and objective-to-assessment alignment. */
+    quality?: { bloomHigherMin?: number; requireAlignment?: boolean };
+  },
 ): PlanIssue[] {
   const issues: PlanIssue[] = [];
   const expected = opts.periodMinutes * opts.periodCount;
@@ -106,6 +135,7 @@ export function validatePlan(
     if (s.key === 'reflection' && opts.skipReflection !== false) continue; // filled after class
     if (!isFilled(plan, s.key)) issues.push({ code: 'mandatory_missing', section: s.key });
   }
+  if (opts.quality) issues.push(...qualityIssues(plan, opts.quality));
   return issues;
 }
 

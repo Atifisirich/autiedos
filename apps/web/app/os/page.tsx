@@ -36,7 +36,8 @@ function href(i: DayItem): string | null {
     case 'meeting':
       return `/os/meetings/${i.ref}`;
     case 'substitution':
-      return i.meta?.cover_plan_id ? `/os/lesson-plans/${i.meta.cover_plan_id}` : null;
+      // substitute-ready view: the period's plan or cover lesson, materials and the "lesson delivered" tap
+      return i.ref ? `/os/lesson-plans/cover/${i.ref}` : i.meta?.cover_plan_id ? `/os/lesson-plans/${i.meta.cover_plan_id}` : null;
     case 'period':
       return `/os/class-log?section_id=${i.meta?.section_id}&subject_id=${i.meta?.subject_id}&period_seq=${i.meta?.period_seq}`;
     default:
@@ -104,6 +105,15 @@ export default function MyDay() {
         </div>
         <div className="order-first space-y-4 lg:order-none">
           {on('staff_attendance') && !simplified && <CheckInCard attendance={d.attendance} onDone={day.reload} />}
+          {on('lesson_planner') && me?.staff.is_teaching && !simplified && (
+            <Card title={t('lesson2.myDay.title')}>
+              <ul className="space-y-1 text-sm">
+                <li><Link href="/os/lesson-plans/reflect" className="flex min-h-[44px] items-center text-brand-700 md:min-h-0" data-testid="myday-reflect">{t('lesson2.myDay.reflect', { n: d.items.filter((x) => x.kind === 'period' || x.kind === 'substitution').length })}</Link></li>
+                {d.items.some((x) => x.kind === 'substitution') && <li><Link href="/os/lesson-plans/cover" className="flex min-h-[44px] items-center text-brand-700 md:min-h-0">{t('lesson2.myDay.covers')}</Link></li>}
+                <li><Link href="/os/lesson-plans/pacing" className="flex min-h-[44px] items-center text-brand-700 md:min-h-0">{t('lesson2.myDay.pacing')}</Link></li>
+              </ul>
+            </Card>
+          )}
           <Card title={t('myDay.atAGlance')}>
             <ul className="space-y-1 md:space-y-2 text-sm">
               <li>

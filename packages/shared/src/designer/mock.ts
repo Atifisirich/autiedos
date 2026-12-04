@@ -369,6 +369,30 @@ export function mockDesignerPlan(prompt: string, ctx: MockPlanContext = {}): Cha
     const casual = numberAfter(text, /casual(?: leaves?)?(?: of)?/) ?? undefined;
     return buildTemplate('standard_leave_policy', casual ? { casual_days: casual } : {});
   }
+  // Lesson planning policy: pacing thresholds, revision buffer, review SLA, reflection prompts (os.planning_policy).
+  if (has(/pacing|teaching days behind|days behind|review within|review sla|reflection prompt|revision days|bloom/i)) {
+    const behind = /(\d+)\s*(?:teaching\s*)?days?\s*behind/i.exec(text);
+    const sla = /within\s*(\d+)\s*(?:hours?|hrs?|h)\b/i.exec(text);
+    const buffer = /(\d+)\s*(?:revision|buffer)\s*days?|(?:revision|buffer)\s*(?:of\s*)?(\d+)\s*days?/i.exec(text);
+    const low = /below\s*(\d+)\s*(?:%|percent)/i.exec(text);
+    const prompts = [...text.matchAll(/["“']([^"”']{3,120})["”']/g)].map((m) => m[1]!.trim()).slice(0, 5);
+    const risk = behind ? Math.max(1, Number(behind[1])) : 3;
+    const settings = {
+      key: 'school',
+      at_risk_days: risk,
+      critical_days: Math.max(risk + 1, risk * 2),
+      exam_buffer_days: buffer ? Number(buffer[1] ?? buffer[2]) : 2,
+      event_periods_lost: 1,
+      event_layers: ['event', 'activity'],
+      review_sla_hours: sla ? Number(sla[1]) : 24,
+      bloom_higher_min: 25,
+      reflection_low_pct: low ? Number(low[1]) : 60,
+      reflection_prompts: prompts,
+      quality_weights: { alignment: 30, timing: 20, differentiation: 25, assessment: 25 },
+      alert_roles: [...new Set(['hod', 'academic_coordinator', ...rolesIn(text).filter((r) => ['principal', 'vice_principal', 'hod', 'academic_coordinator'].includes(r))])],
+    };
+    return { summary: `Lesson planning policy: alert at ${settings.at_risk_days} teaching days behind, ${settings.exam_buffer_days} revision day(s) before exams, reviews within ${settings.review_sla_hours} hours.`, ops: [{ op: 'create', block: 'os.planning_policy', key: 'school', settings }], unsupported: [], questions: [], template_key: null };
+  }
   if (has(/lesson plan|plan review|review chain/i)) return buildTemplate('lesson_plan_review_chain', { due_time: timeIn(text) ?? '16:00' });
   if (has(/exam/i) && has(/duty|roster|relief|invigilat/i)) return buildTemplate('exam_week_duty_roster', {});
 

@@ -9,6 +9,7 @@ import { ACTIONS, MODULE_KEYS, PERMISSION_MODULES, SCOPES } from '../modules';
 import { approvalTypeSchema, checklistItemSchema, hhmm, isoDate } from '../schemas';
 import { defineBlock, type BlockDef, type PreviewLine } from './catalogue';
 import { timetableSettingsSchema } from '../timetable/settings';
+import { planningPolicySchema } from '../lesson/specialty';
 
 export const keySchema = z.string().regex(/^[a-z][a-z0-9_]*$/, 'lowercase_key').max(60);
 export const roleKey = z.string().regex(/^[a-z][a-z0-9_]*$/, 'role_key').max(60);
@@ -436,6 +437,32 @@ export const timetableRulesBlock = defineBlock({
   ],
 });
 
+export const planningPolicyBlock = defineBlock({
+  key: 'os.planning_policy',
+  product: 'os',
+  title: 'Lesson planning policy',
+  description:
+    'How lesson planning is run (one per school, key "school"): pacing thresholds in TEACHING DAYS behind before a class is at risk / critical, ' +
+    'revision days kept before each exam, periods an event day takes, review SLA in hours (reminder, then escalation at twice the time), ' +
+    'minimum % of higher-order Bloom items in a plan, the exit-ticket % below which the next lesson opens with a reteach, extra reflection prompts ' +
+    'teachers answer after class, plan-quality rubric weights and which roles get slip alerts.',
+  settings: planningPolicySchema,
+  keyOf: () => 'school',
+  describe: (s) => [
+    L('designer.preview.planningPolicy.pacing', { risk: s.at_risk_days, critical: s.critical_days, buffer: s.exam_buffer_days }),
+    L('designer.preview.planningPolicy.review', { hours: s.review_sla_hours, bloom: s.bloom_higher_min, low: s.reflection_low_pct }),
+    ...(s.reflection_prompts.length ? [L('designer.preview.planningPolicy.prompts', { prompts: s.reflection_prompts.join(' / ') })] : []),
+  ],
+  roles: (s) => s.alert_roles,
+  check: (s) => (s.critical_days <= s.at_risk_days ? ['critical_not_above_at_risk'] : []),
+  examples: [
+    {
+      prompt: 'Alert the HOD when a class is 5 teaching days behind, keep 3 revision days before exams, and coordinators must review plans within 12 hours',
+      settings: { key: 'school', at_risk_days: 5, critical_days: 10, exam_buffer_days: 3, event_periods_lost: 1, event_layers: ['event', 'activity'], review_sla_hours: 12, bloom_higher_min: 25, reflection_low_pct: 60, reflection_prompts: [], quality_weights: { alignment: 30, timing: 20, differentiation: 25, assessment: 25 }, alert_roles: ['hod', 'academic_coordinator'] },
+    },
+  ],
+});
+
 export const OS_BLOCKS: BlockDef[] = [
   approvalTypeBlock,
   checklistBlock,
@@ -455,5 +482,6 @@ export const OS_BLOCKS: BlockDef[] = [
   dutyTypeBlock,
   planReviewBlock,
   timetableRulesBlock,
+  planningPolicyBlock,
 ] as unknown as BlockDef[];
 

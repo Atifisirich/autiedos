@@ -104,7 +104,7 @@ export async function editMap(ctx: Ctx, input: { op: 'rename' | 'reorder' | 'add
   });
 }
 
-async function topicContext(c: Tx, topicId: string) {
+export async function topicContext(c: Tx, topicId: string) {
   const t = await maybe<{ id: string; name: string; parent_topic_id: string | null; unit_id: string; kind: string }>(c, `select id, name, parent_topic_id, unit_id, kind from os.curriculum_topics where id = $1`, [topicId]);
   if (!t) throw new NotFoundError('topic');
   const chapter = t.parent_topic_id ? await one<{ name: string }>(c, `select name from os.curriculum_topics where id = $1`, [t.parent_topic_id]) : { name: t.name };
@@ -295,7 +295,7 @@ export async function generateDailyPlan(ctx: Ctx, input: { section_ids: string[]
   });
 }
 
-async function planDueAt(c: Tx, ctx: Ctx, planDate: string): Promise<string | null> {
+export async function planDueAt(c: Tx, ctx: Ctx, planDate: string): Promise<string | null> {
   const rule = await maybe<{ due_time: string; days_before: number }>(c, `select due_time::text, days_before from os.plan_submission_rules where org_id = $1 and level = 'daily' and active and deleted_at is null limit 1`, [ctx.orgId]);
   if (!rule) return null;
   const cal = await workCalendar(c, ctx.branchId);
@@ -358,7 +358,7 @@ export async function sectionAction(ctx: Ctx, planId: string, input: { section: 
   });
 }
 
-interface PlanRow {
+export interface PlanRow {
   id: string;
   org_id: string;
   branch_id: string;
@@ -410,14 +410,20 @@ export async function updatePlan(ctx: Ctx, id: string, input: { content: Record<
 
 export async function getPlan(ctx: Ctx, id: string) {
   needModule(ctx, 'lesson_planner');
-  return run(ctx, async (c) => {
-    const p = await maybe<PlanRow & Record<string, unknown>>(
-      c,
-      `select lp.*, s.full_name as teacher_name, sb.name as subject_name, t.name as topic_name, cl.name || ' ' || se.name as section_name
+  return run(ctx, async (c, sys) => {
+    const planSql = `select lp.*, s.full_name as teacher_name, sb.name as subject_name, t.name as topic_name, cl.name || ' ' || se.name as section_name
        from os.lesson_plans lp join core.staff s on s.id = lp.staff_id join core.subjects sb on sb.id = lp.subject_id left join os.curriculum_topics t on t.id = lp.topic_id
-       left join core.sections se on se.id = lp.section_id left join core.programmes cl on cl.id = se.programme_id where lp.id = $1`,
-      [id],
-    );
+       left join core.sections se on se.id = lp.section_id left join core.programmes cl on cl.id = se.programme_id where lp.id = $1`;
+    let p = await maybe<PlanRow & Record<string, unknown>>(c, planSql, [id]);
+    // Substitute-ready: the covering teacher of an assigned substitution reads that period's plan (read only).
+    let coverFor: string | null = null;
+    if (!p) {
+      const sub = await maybe<{ id: string }>(c, `select id from os.substitutions where substitute_staff_id = $1 and cover_plan_id = $2 and status = 'assigned' and deleted_at is null limit 1`, [ctx.staffId, id]);
+      if (sub) {
+        p = await sys(() => maybe<PlanRow & Record<string, unknown>>(c, planSql, [id]));
+        coverFor = sub.id;
+      }
+    }
     if (!p) throw new NotFoundError();
     const wing = p.section_id ? (await maybe<{ wing_id: string }>(c, `select cl.wing_id from core.sections se join core.programmes cl on cl.id = se.programme_id where se.id = $1`, [p.section_id]))?.wing_id ?? null : null;
     const template = await templateFor(c, p.org_id, wing);
@@ -425,17 +431,18 @@ export async function getPlan(ctx: Ctx, id: string) {
     const versionsList = await q(c, `select version, note, created_at from os.lesson_plan_versions where plan_id = $1 order by version desc`, [id]);
     const gen = p.ai_generation_id ? await maybe(c, `select credits, model, attempts from core.ai_generations where id = $1`, [p.ai_generation_id]) : null;
     const org = await one<{ name: string; logo_url: string | null; branding: Record<string, unknown> }>(c, `select o.name, (select f.storage_path from core.files f where f.id = o.logo_file_id) as logo_url, o.branding from core.organizations o where o.id = $1`, [p.org_id]);
+    if (coverFor) return { ...p, template, reviews: [], versions: [], generation: null, org, can_edit: false, can_review: false, cover_substitution_id: coverFor };
     return { ...p, template, reviews, versions: versionsList, generation: gen, org, can_edit: p.staff_id === ctx.staffId && ['draft', 'returned'].includes(p.status), can_review: await isReviewer(c, ctx, p) };
   });
 }
 
-async function reviewSteps(c: Tx, orgId: string, level: string): Promise<string[]> {
+export async function reviewSteps(c: Tx, orgId: string, level: string): Promise<string[]> {
   const r = await maybe<{ review_steps: string[] }>(c, `select review_steps from os.plan_submission_rules where org_id = $1 and level = $2 and active and deleted_at is null limit 1`, [orgId, level === 'cover' ? 'daily' : level]);
   return r?.review_steps ?? ['hod', 'academic_coordinator'];
 }
 
 /** Reviewers for the current step: role holders responsible for this teacher's department / wing. */
-async function reviewersFor(c: Tx, p: PlanRow, roleKey: string): Promise<string[]> {
+export async function reviewersFor(c: Tx, p: PlanRow, roleKey: string): Promise<string[]> {
   const teacher = await one<{ department_id: string | null; wing_id: string | null; branch_id: string | null }>(c, `select department_id, wing_id, branch_id from core.staff where id = $1`, [p.staff_id]);
   const holders = await staffWithRole(c, p.org_id, roleKey, p.branch_id);
   if (roleKey === 'hod') {
@@ -448,7 +455,7 @@ async function reviewersFor(c: Tx, p: PlanRow, roleKey: string): Promise<string[
   return (sameWing.length ? sameWing.map((s) => s.id) : holders).filter((id) => id !== p.staff_id);
 }
 
-async function isReviewer(c: Tx, ctx: Ctx, p: PlanRow): Promise<boolean> {
+export async function isReviewer(c: Tx, ctx: Ctx, p: PlanRow): Promise<boolean> {
   if (!['submitted', 'in_review'].includes(p.status)) return false;
   const steps = await reviewSteps(c, p.org_id, p.level);
   const role = steps[Math.max(0, p.review_seq - 1)];
@@ -629,6 +636,11 @@ export async function coverPlan(c: Tx, input: { orgId: string; branchId: string;
   const last = await maybe<{ topic_id: string | null }>(c, `select topic_id from os.class_logs where section_id = $1 and subject_id = $2 and topic_id is not null order by date desc limit 1`, [input.sectionId, input.subjectId]);
   const subj = await one<{ name: string; content_language: string }>(c, `select name, content_language from core.subjects where id = $1`, [input.subjectId]);
   const tc = last?.topic_id ? await topicContext(c, last.topic_id).catch(() => null) : null;
+  // Lesson planning specialty: a structured cover lesson built from the unit (planning2/cover.ts); the older
+  // companion-style cover plan below stays as the fallback.
+  const { coverLessonPlan } = await import('./planning2/cover');
+  const lesson = await coverLessonPlan(c, input).catch(() => null);
+  if (lesson) return lesson;
   try {
     const gen = await generate(c, {
       orgId: input.orgId,
@@ -654,7 +666,7 @@ export async function coverPlan(c: Tx, input: { orgId: string; branchId: string;
 
 // ---------------------------------------------------------------- annual, unit and weekly plans
 /** Teaching dates (one per period) for a class-subject from the timetable and calendar. */
-async function periodDates(c: Tx, branchId: string, classId: string, subjectId: string, from: string, to: string): Promise<string[]> {
+export async function periodDates(c: Tx, branchId: string, classId: string, subjectId: string, from: string, to: string): Promise<string[]> {
   const vid = await currentVersionId(c, branchId, from);
   const perDay = new Map<number, number>();
   if (vid) {
