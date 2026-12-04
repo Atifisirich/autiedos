@@ -56,7 +56,7 @@ export default function Timetable() {
   const [publishOpen, setPublishOpen] = useState(false);
   const [effective, setEffective] = useState(localToday());
   const [drag, setDrag] = useState<string | null>(null);
-  const [over, setOver] = useState<string | null>(null);
+  const [, setOver] = useState<string | null>(null);
   const [preview, setPreview] = useState<Preview | null>(null);
   const previews = useRef(new Map<string, Preview>());
   const [clashes, setClashes] = useState<{ list: any[]; day: number; seq: number; entry: string; delta?: Preview['delta'] } | null>(null);
