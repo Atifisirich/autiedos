@@ -1,0 +1,24 @@
+# Staff mobile app (mobile/): only strings the web app did not already have.
+staffApp.tab.today | Today | आज | ఈరోజు
+staffApp.tab.cover | Cover | कवर | కవర్
+staffApp.network | Cannot reach the school server. Check the internet and pull down to try again. | स्कूल सर्वर से संपर्क नहीं हो पा रहा। इंटरनेट जाँचें और फिर से कोशिश करने के लिए नीचे खींचें। | స్కూల్ సర్వర్‌ను చేరుకోలేకపోతున్నాం. ఇంటర్నెట్ చూసి, మళ్లీ ప్రయత్నించడానికి కిందికి లాగండి.
+staffApp.savedCopy | You are offline: this is the last saved copy. | आप ऑफ़लाइन हैं: यह आख़िरी सहेजी गई प्रति है। | మీరు ఆఫ్‌లైన్‌లో ఉన్నారు: ఇది చివరిగా సేవ్ చేసిన కాపీ.
+staffApp.room | Room {room} | कमरा {room} | గది {room}
+staffApp.offerAlert | {count} substitution request(s) waiting for your answer | {count} प्रतिस्थापन अनुरोध आपके उत्तर की प्रतीक्षा में | {count} ప్రత్యామ్నాయ అభ్యర్థనలు మీ సమాధానం కోసం వేచి ఉన్నాయి
+staffApp.reflectAlert | {count} lesson(s) to reflect on today | आज {count} पाठों पर चिंतन बाकी | ఈరోజు {count} పాఠాలపై ప్రతిబింబం మిగిలి ఉంది
+staffApp.dateHint | YYYY-MM-DD | YYYY-MM-DD | YYYY-MM-DD
+staffApp.dateInvalid | Enter the dates as YYYY-MM-DD, with the end on or after the start. | तारीख़ें YYYY-MM-DD में लिखें, अंत की तारीख़ शुरुआत के बराबर या बाद की हो। | తేదీలను YYYY-MM-DD రూపంలో ఇవ్వండి; ముగింపు తేదీ ప్రారంభానికి సమానం లేదా తర్వాత ఉండాలి.
+staffApp.reason | Reason | कारण | కారణం
+staffApp.available | {available} available of {quota} | {quota} में से {available} उपलब्ध | {quota}లో {available} అందుబాటులో ఉన్నాయి
+staffApp.check | Check days and balance | दिन और शेष जाँचें | రోజులు, మిగులు చూడండి
+staffApp.waitingForMe | Waiting for my approval | मेरी स्वीकृति की प्रतीक्षा में | నా ఆమోదం కోసం వేచి ఉన్నవి
+staffApp.decided | Done: {status} | पूरा: {status} | పూర్తైంది: {status}
+staffApp.minutesBy | {n} min | {n} मिनट | {n} నిమి
+staffApp.noPlanToday | No plan for this period yet. Plans are made on the web app. | इस पीरियड के लिए अभी कोई योजना नहीं है। योजनाएँ वेब ऐप पर बनती हैं। | ఈ పీరియడ్‌కు ఇంకా ప్లాన్ లేదు. ప్లాన్‌లు వెబ్ యాప్‌లో తయారవుతాయి.
+staffApp.server | School server | स्कूल सर्वर | స్కూల్ సర్వర్
+staffApp.version | App version {v} | ऐप संस्करण {v} | యాప్ వెర్షన్ {v}
+staffApp.phase.opening | Opening | आरंभ | ప్రారంభం
+staffApp.phase.teaching | Teaching | शिक्षण | బోధన
+staffApp.phase.guided_practice | Guided practice | निर्देशित अभ्यास | మార్గదర్శక అభ్యాసం
+staffApp.phase.independent_practice | Independent practice | स्वतंत्र अभ्यास | స్వతంత్ర అభ్యాసం
+staffApp.phase.closure | Closure | समापन | ముగింపు

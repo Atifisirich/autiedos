@@ -6,7 +6,7 @@ and more, for CBSE and Cambridge schools, in English, Hindi and Telugu.
 
 ```
 apps/web          Next.js 15 app (all routes under /os) and the /api/os endpoint
-mobile            Expo app (My Day, tasks, student attendance, inbox) with offline outbox
+mobile            Staff Expo app (docs/staff-app.md): today, attendance, cover, lesson plan + reflection, leave, inbox; offline outbox
 packages/shared   zod schemas, rules engines, presets, timetable generator, i18n catalogues (web + mobile)
 packages/server   API router, services, AI/messaging/push adapters, scheduler, seed, tests
 supabase          migrations (the only way the schema changes; OS stream = `*_os_*`, on the shared platform), local shim

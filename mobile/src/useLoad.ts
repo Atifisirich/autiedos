@@ -1,11 +1,11 @@
 import { useCallback, useEffect, useState } from 'react';
-import { ApiError, get } from './api';
+import { get } from './api';
 
-/** Loads a GET path; keeps the cached copy visible when offline (stale = true). */
+/** Loads a GET path; keeps the cached copy visible when offline (stale = true). `error` is the raw failure (see lib/errors). */
 export function useLoad<T>(path: string | null) {
   const [data, setData] = useState<T | null>(null);
   const [stale, setStale] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const [error, setError] = useState<unknown>(null);
   const [loading, setLoading] = useState(!!path);
   const reload = useCallback(async () => {
     if (!path) return;
@@ -16,7 +16,7 @@ export function useLoad<T>(path: string | null) {
       setStale(r.stale);
       setError(null);
     } catch (e) {
-      setError(e instanceof ApiError ? e.code : 'generic');
+      setError(e);
     } finally {
       setLoading(false);
     }

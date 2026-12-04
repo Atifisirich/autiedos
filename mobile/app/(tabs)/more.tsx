@@ -1,11 +1,14 @@
+import { useRouter } from 'expo-router';
 import { ScrollView, Switch, View } from 'react-native';
 import { LANGUAGES, LANGUAGE_NAMES } from '@autoed/shared';
 import { patch } from '../../src/api';
+import { API_BASE, APP_VERSION } from '../../src/config';
 import { useSession } from '../../src/session';
 import { Btn, Card, s, T } from '../../src/ui';
 
 export default function More() {
   const { t, me, lang, setLang, signOut, refresh } = useSession();
+  const router = useRouter();
   return (
     <ScrollView style={s.screen}>
       <Card>
@@ -28,7 +31,11 @@ export default function More() {
           <Switch value={!!me?.staff.ui_prefs?.simplified_home} onValueChange={async (v) => { await patch('/me', { ui_prefs: { ...me?.staff.ui_prefs, simplified_home: v } }).catch(() => undefined); await refresh(); }} />
         </View>
       </Card>
+      <Card onPress={() => router.push('/tasks')}>
+        <T bold>{t('nav.tasks')}</T>
+      </Card>
       <Btn title={t('nav.signOut')} kind="danger" onPress={signOut} />
+      <T sub style={{ padding: 14, fontSize: 12 }}>{`${t('staffApp.version', { v: APP_VERSION })} · ${t('staffApp.server')}: ${API_BASE.replace(/^https?:\/\//, '').replace(/\/api\/os$/, '')}`}</T>
     </ScrollView>
   );
 }
