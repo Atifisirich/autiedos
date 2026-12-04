@@ -146,7 +146,7 @@ export async function coverView(ctx: Ctx, substitutionId: string) {
         ? handoff.opened_at
           ? handoff
           : await sys(() => update(c, 'os.cover_handoffs', handoff!.id, { opened_at: new Date().toISOString() }))
-        : await sys(() => insert(c, 'os.cover_handoffs', { org_id: s.org_id, branch_id: s.branch_id, substitution_id: s.id, plan_id: planId, absent_staff_id: s.absent_staff_id, substitute_staff_id: s.substitute_staff_id, opened_at: new Date().toISOString() }));
+        : await sys(() => insert(c, 'os.cover_handoffs', { org_id: s.org_id, branch_id: s.branch_id, substitution_id: s.id, plan_id: planId, absent_staff_id: s.absent_staff_id, substitute_staff_id: s.substitute_staff_id, opened_at: new Date().toISOString() }, { onConflict: '(substitution_id) do update set opened_at = coalesce(os.cover_handoffs.opened_at, excluded.opened_at)' }));
     }
     return {
       substitution: { id: s.id, date: s.date, period_seq: s.period_seq, section: s.section, subject: s.subject, absent_name: s.absent_name, status: s.status, starts_at: bell?.starts_at?.slice(0, 5) ?? null, ends_at: bell?.ends_at?.slice(0, 5) ?? null },

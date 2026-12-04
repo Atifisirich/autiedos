@@ -299,9 +299,13 @@ export async function planInsights(ctx: Ctx, planId: string) {
     const total = p.period_minutes * p.period_count;
     const auto = planQuality(plan, { totalMinutes: total, weights: policy.quality_weights, bloomHigherMin: policy.bloom_higher_min });
     // store the automatic score (dashboard averages); reviewers add their own rows
-    const ex = await maybe<{ id: string }>(c, `select id from os.plan_quality_scores where plan_id = $1 and source = 'auto' and deleted_at is null`, [planId]);
+    // (upsert: two screens may ask for the insights at the same moment)
     const scoreRow = { ...auto.scores, total: auto.total, notes: auto.notes };
-    await sys(() => (ex ? update(c, 'os.plan_quality_scores', ex.id, scoreRow) : insert(c, 'os.plan_quality_scores', { org_id: p.org_id, branch_id: p.branch_id, plan_id: planId, source: 'auto', ...scoreRow })));
+    await sys(() =>
+      insert(c, 'os.plan_quality_scores', { org_id: p.org_id, branch_id: p.branch_id, plan_id: planId, source: 'auto', ...scoreRow }, {
+        onConflict: `(plan_id) where source = 'auto' and deleted_at is null do update set alignment = excluded.alignment, timing = excluded.timing, differentiation = excluded.differentiation, assessment = excluded.assessment, total = excluded.total, notes = excluded.notes`,
+      }),
+    );
     const reviewer = await q(c, `select q.*, s.full_name as reviewer_name from os.plan_quality_scores q left join core.staff s on s.id = q.reviewer_id where q.plan_id = $1 and q.source = 'reviewer' and q.deleted_at is null order by q.created_at desc`, [planId]);
     const materials = await q<{ kind: string; content: unknown }>(c, `select kind, content from os.plan_materials where plan_id = $1 and deleted_at is null`, [planId]);
     const matItems = materials.flatMap((m) => {

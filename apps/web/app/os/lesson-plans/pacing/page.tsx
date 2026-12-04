@@ -183,7 +183,7 @@ function OneClass({ sectionId, subjectId }: { sectionId: string; subjectId: stri
                   <span className="text-xs text-slate-500">{t('lesson2.catchUp.saves', { n: o.periodsSaved })}</span>
                 </div>
                 <ul className="mt-1 list-disc pl-5 text-xs text-slate-700">{o.tradeOffs.map((x, k) => <li key={k}>{t(x.key, x.vars)}</li>)}</ul>
-                <ul className="mt-1 text-xs text-slate-600">{o.plan.filter((p) => p.note !== 'unchanged').map((p) => <li key={p.id}>{p.name}: {p.from} → {p.to} ({t(`lesson2.change.${p.note}`)})</li>)}</ul>
+                <ul className="mt-1 text-xs text-slate-600">{o.plan.filter((p) => p.note !== 'unchanged' && !(p.note === 'merged' && p.from === p.to)).map((p) => <li key={p.id}>{p.name}: {p.from} → {p.to} ({t(`lesson2.change.${p.note}`)})</li>)}</ul>
                 <Button size="sm" className="mt-2" variant="secondary" disabled={a.busy} onClick={() => runCatchUp(true, o.kind)}>{t('lesson2.catchUp.explain')}</Button>
               </div>
             ))}
