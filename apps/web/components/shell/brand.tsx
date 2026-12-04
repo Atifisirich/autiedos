@@ -18,7 +18,7 @@ export function SchoolBrand({ session, subtitle }: { session: PlatformSession | 
     .join('');
   return (
     <div className="flex min-w-0 items-center gap-3" data-testid="school-brand">
-      <span aria-hidden className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg text-sm font-semibold text-white" style={{ backgroundColor: color }}>
+      <span aria-hidden className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg text-sm font-semibold" style={{ backgroundColor: color, color: '#fff' }}>
         {initials || '▦'}
       </span>
       <span className="min-w-0">

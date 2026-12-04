@@ -71,3 +71,8 @@ shell.error.weak_password | Choose a stronger password. | और मज़बू
 shell.error.validation_failed | Check the details and try again. | जानकारी जाँचकर फिर कोशिश करें। | వివరాలు చూసి మళ్లీ ప్రయత్నించండి.
 shell.error.password_change_required | Please choose a new password first. | कृपया पहले नया पासवर्ड चुनें। | దయచేసి ముందుగా కొత్త పాస్‌వర్డ్ ఎంచుకోండి.
 shell.error.auth_provider_error | The sign-in service is not answering. Please try again shortly. | साइन-इन सेवा जवाब नहीं दे रही। थोड़ी देर बाद कोशिश करें। | సైన్-ఇన్ సేవ స్పందించడం లేదు. కొద్దిసేపటి తర్వాత ప్రయత్నించండి.
+shell.theme.label | Appearance | रूप-रंग | రూపం
+shell.theme.system | Automatic | अपने-आप | ఆటోమేటిక్
+shell.theme.light | Light | हल्का | లేత
+shell.theme.dark | Dark | गहरा | ముదురు
+shell.theme.button | Appearance: {theme} | रूप-रंग: {theme} | రూపం: {theme}

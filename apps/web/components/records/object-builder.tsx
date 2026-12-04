@@ -275,7 +275,7 @@ export function ObjectBuilder({ existing }: { existing?: RecordObject }) {
                     {t('records.builder.defaultMe')}
                   </label>
                 )}
-                {!f._new && <span className="text-xs text-slate-400">{f.key}</span>}
+                {!f._new && <span className="text-xs text-slate-600">{f.key}</span>}
               </div>
               {(f.type === 'choice' || f.type === 'multi_choice') && (
                 <label className="mt-2 block text-sm text-slate-700">

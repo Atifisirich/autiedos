@@ -5,6 +5,7 @@ import { usePathname } from 'next/navigation';
 import { LANGUAGES, LANGUAGE_NAMES } from '@autoed/shared';
 import { AdminProvider, apost, useAdmin } from './admin';
 import { Button, cx } from './ui';
+import { ProductSwitcher } from '@/components/shell';
 
 const NAV = [
   { href: '/admin', labelKey: 'console.nav.clients', match: (p: string) => p === '/admin' || p.startsWith('/admin/clients') },
@@ -31,7 +32,7 @@ function Shell({ path, children }: { path: string; children: ReactNode }) {
   }
   return (
     <div className="min-h-screen">
-      <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:z-50 focus:rounded focus:bg-white focus:px-3 focus:py-2">
+      <a href="#main" className="ds-skip">
         {t('console.skipToContent')}
       </a>
       <header className="border-b border-slate-200 bg-white">
@@ -54,6 +55,7 @@ function Shell({ path, children }: { path: string; children: ReactNode }) {
             </nav>
           </div>
           <div className="flex flex-wrap items-center gap-2 text-sm">
+            <ProductSwitcher lang={lang} />
             <div role="group" aria-label={t('console.language')} className="flex gap-1">
               {LANGUAGES.map((l) => (
                 <button
@@ -76,7 +78,7 @@ function Shell({ path, children }: { path: string; children: ReactNode }) {
         </div>
       </header>
       <ViewAsBanner />
-      <main id="main" className="mx-auto max-w-6xl px-4 py-6">
+      <main id="main" tabIndex={-1} className="mx-auto max-w-6xl px-4 py-6">
         {children}
       </main>
     </div>

@@ -5,6 +5,7 @@
  */
 import { useId, useState, type ButtonHTMLAttributes, type InputHTMLAttributes, type ReactNode, type SelectHTMLAttributes, type TextareaHTMLAttributes } from 'react';
 import { useAdmin } from './admin';
+import { EmptyState, LoadingState } from '@/components/ds';
 
 export const cx = (...xs: (string | false | null | undefined)[]) => xs.filter(Boolean).join(' ');
 
@@ -18,7 +19,7 @@ export function Button({ variant = 'primary', size = 'md', className, type = 'bu
       className={cx(
         'inline-flex items-center justify-center gap-1 rounded-md font-medium transition disabled:cursor-not-allowed disabled:opacity-50',
         focus,
-        size === 'sm' ? 'min-h-[36px] px-3 text-sm' : 'min-h-[44px] px-4 text-sm',
+        size === 'sm' ? 'min-h-[44px] px-3 text-sm md:min-h-[36px]' : 'min-h-[44px] px-4 text-sm',
         variant === 'primary' && 'bg-brand-700 text-white hover:bg-brand-900',
         variant === 'secondary' && 'border border-slate-400 bg-white text-slate-900 hover:bg-slate-50',
         variant === 'danger' && 'bg-red-700 text-white hover:bg-red-800',
@@ -135,8 +136,8 @@ export function Checkbox({ label, ...p }: InputHTMLAttributes<HTMLInputElement> 
 export function Notice({ error, ok }: { error?: string | null; ok?: string | null }) {
   return (
     <>
-      <div aria-live="polite">{ok && <p className="rounded-md bg-green-50 px-3 py-2 text-sm text-green-900">{ok}</p>}</div>
-      <div role="alert">{error && <p className="rounded-md bg-red-50 px-3 py-2 text-sm text-red-900">{error}</p>}</div>
+      <div aria-live="polite">{ok && <p className="rounded-md border border-green-200 bg-green-50 px-3 py-2 text-sm text-green-900">{ok}</p>}</div>
+      <div role="alert">{error && <p className="rounded-md border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-900">{error}</p>}</div>
     </>
   );
 }
@@ -151,8 +152,8 @@ export interface Column<T> {
 /** Table inside a horizontally scrollable region so phones never get a page-wide scroll. */
 export function DataTable<T>({ caption, columns, rows, rowKey, empty }: { caption: string; columns: Column<T>[]; rows: T[] | null | undefined; rowKey: (r: T) => string; empty?: ReactNode }) {
   const { t } = useAdmin();
-  if (!rows) return <p className="text-sm text-slate-600">{t('console.loading')}</p>;
-  if (!rows.length) return <p className="text-sm text-slate-600">{empty ?? t('console.empty')}</p>;
+  if (!rows) return <LoadingState label={t('console.loading')} />;
+  if (!rows.length) return <EmptyState title={empty ?? t('console.empty')} />;
   return (
     <div className="-mx-4 overflow-x-auto" role="region" aria-label={caption} tabIndex={0}>
       <table className="min-w-full divide-y divide-slate-200 text-sm">

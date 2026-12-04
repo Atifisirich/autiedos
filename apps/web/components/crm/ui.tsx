@@ -41,23 +41,27 @@ export function PageHeader({ title, sub, children }: { title: string; sub?: Reac
 /** Empty states explain what the screen is for and offer the first action (UX 15.2). */
 export function Empty({ title, children }: { title: string; children?: ReactNode }) {
   return (
-    <div className="px-6 py-10 text-center">
-      <p className="font-medium text-slate-800">{title}</p>
-      {children && <div className="muted mx-auto mt-1 max-w-md">{children}</div>}
+    <div className="ds-state ds-state-plain">
+      <span className="ds-state-icon" aria-hidden>
+        ○
+      </span>
+      <p className="ds-state-title">{title}</p>
+      {children && <div className="mx-auto max-w-md">{children}</div>}
     </div>
   );
 }
 
 export function Loading({ label = 'Loading' }: { label?: string }) {
   return (
-    <p role="status" className="muted py-10 text-center">
+    <p role="status" className="muted flex items-center justify-center gap-3 py-10 text-center">
+      <span className="ds-spinner" aria-hidden />
       {label}…
     </p>
   );
 }
 export function ErrorBox({ message }: { message: string }) {
   return (
-    <p role="alert" className="rounded-md bg-rose-50 px-3 py-2 text-rose-800">
+    <p role="alert" className="rounded-md border border-rose-200 bg-rose-50 px-3 py-2 text-rose-800">
       {message}
     </p>
   );
@@ -121,7 +125,7 @@ export function Bars({ rows, max, unit = '' }: { rows: { label: string; value: n
           </div>
         );
         return r.href ? (
-          <Link key={r.label} href={r.href} className="block rounded hover:bg-slate-50 max-md:py-3.5">
+          <Link key={r.label} href={r.href} className="block rounded py-1 hover:bg-slate-50 max-md:py-3.5">
             {inner}
           </Link>
         ) : (

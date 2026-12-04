@@ -58,10 +58,13 @@ export function Card({ title, actions, children, className = '' }: { title?: Rea
 /** Empty states explain the screen and offer the first action (PRD 18.2). */
 export function Empty({ title, hint, action }: { title: string; hint?: string; action?: ReactNode }) {
   return (
-    <div className="px-4 py-10 text-center">
-      <div className="text-sm font-medium">{title}</div>
-      {hint && <p className="mx-auto mt-1 max-w-md text-sm text-muted">{hint}</p>}
-      {action && <div className="mt-3 flex justify-center">{action}</div>}
+    <div className="ds-state ds-state-plain">
+      <span className="ds-state-icon" aria-hidden>
+        ○
+      </span>
+      <div className="ds-state-title">{title}</div>
+      {hint && <p className="mx-auto max-w-md text-sm text-muted">{hint}</p>}
+      {action && <div className="mt-2 flex justify-center">{action}</div>}
     </div>
   );
 }
@@ -70,7 +73,7 @@ export function Tabs({ tabs, current }: { tabs: { href: string; label: string; c
   return (
     <div className="no-print mb-4 flex gap-1 overflow-x-auto border-b border-line">
       {tabs.map((t) => (
-        <Link key={t.href} href={t.href} className={`whitespace-nowrap border-b-2 px-3 py-2 text-sm ${t.href === current ? 'border-brand font-semibold text-brand' : 'border-transparent text-muted hover:text-ink'}`}>
+        <Link key={t.href} href={t.href} aria-current={t.href === current ? 'page' : undefined} className={`inline-flex shrink-0 items-center whitespace-nowrap border-b-2 px-3 py-2 text-sm ${t.href === current ? 'border-brand font-semibold text-brand' : 'border-transparent text-muted hover:text-ink'}`}>
           {t.label}{t.count ? <span className="ml-1.5 rounded-full bg-brand-soft px-1.5 text-xs text-brand-dark">{t.count}</span> : null}
         </Link>
       ))}

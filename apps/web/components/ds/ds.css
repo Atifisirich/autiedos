@@ -1,0 +1,149 @@
+/*
+ * Shared design system of the CRM, ERP, platform console, designer and records screens (docs/design-system.md).
+ * A screen opts in with a root element of class `ds` (DsRoot). The colour variables (--c-*) come from lib/ds/tokens.ts through the
+ * Tailwind plugin in tailwind.config.ts; this file holds the non-colour tokens and the shared component classes. Everything is scoped
+ * under .ds so the OS screens are not touched. Plain CSS (no @apply) so it works in any product's stylesheet order.
+ */
+.ds {
+  /* type scale (rem, so the large-text setting scales it) */
+  --ds-text-xs: 0.75rem;   --ds-lh-xs: 1rem;
+  --ds-text-sm: 0.875rem;  --ds-lh-sm: 1.25rem;
+  --ds-text-base: 1rem;    --ds-lh-base: 1.5rem;
+  --ds-text-lg: 1.125rem;  --ds-lh-lg: 1.75rem;
+  --ds-text-xl: 1.25rem;   --ds-lh-xl: 1.75rem;
+  --ds-text-2xl: 1.5rem;   --ds-lh-2xl: 2rem;
+  /* spacing: a 4 px grid */
+  --ds-space-1: 0.25rem; --ds-space-2: 0.5rem; --ds-space-3: 0.75rem; --ds-space-4: 1rem; --ds-space-5: 1.25rem; --ds-space-6: 1.5rem; --ds-space-8: 2rem;
+  /* shape and depth */
+  --ds-radius-sm: 6px; --ds-radius: 8px; --ds-radius-lg: 12px;
+  --ds-shadow: 0 1px 2px rgb(15 23 42 / 0.06), 0 1px 1px rgb(15 23 42 / 0.04);
+  --ds-shadow-lg: 0 10px 30px rgb(15 23 42 / 0.16);
+  /* semantic colours (all from the themed ramps) */
+  --ds-page: rgb(var(--c-slate-50));
+  --ds-surface: rgb(var(--c-white));
+  --ds-ink: rgb(var(--c-slate-900));
+  --ds-ink-muted: rgb(var(--c-slate-600));
+  --ds-line: rgb(var(--c-slate-200));
+  --ds-line-strong: rgb(var(--c-slate-400));
+  --ds-brand: rgb(var(--c-brand-600));
+  --ds-brand-strong: rgb(var(--c-brand-700));
+  --ds-brand-soft: rgb(var(--c-brand-50));
+  --ds-on-brand: rgb(var(--c-white));
+  --ds-focus: rgb(var(--c-brand-500));
+  --ds-tap: 44px;
+  color: var(--ds-ink);
+  background: var(--ds-page);
+  min-height: 100vh;
+  font-feature-settings: 'tnum' 0;
+}
+html:has(.ds) body { background: rgb(var(--c-slate-50)); color: rgb(var(--c-slate-900)); }
+
+/* ------------------------------------------------------------------ focus, motion, skip link */
+.ds :focus-visible { outline: 2px solid var(--ds-focus); outline-offset: 2px; border-radius: 4px; }
+.ds :focus:not(:focus-visible) { outline: none; }
+.ds .ds-skip { position: absolute; left: 0.5rem; top: 0.5rem; z-index: 60; transform: translateY(-200%); background: var(--ds-surface); color: var(--ds-brand-strong);
+  padding: 0.75rem 1rem; border-radius: var(--ds-radius); font-weight: 600; box-shadow: var(--ds-shadow-lg); }
+.ds .ds-skip:focus { transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .ds *, .ds *::before, .ds *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
+
+/* ------------------------------------------------------------------ type */
+.ds .ds-h1 { font-size: var(--ds-text-xl); line-height: var(--ds-lh-xl); font-weight: 600; letter-spacing: -0.01em; }
+.ds .ds-h2 { font-size: var(--ds-text-lg); line-height: var(--ds-lh-lg); font-weight: 600; }
+.ds .ds-h3 { font-size: var(--ds-text-sm); line-height: var(--ds-lh-sm); font-weight: 600; }
+.ds .ds-muted { color: var(--ds-ink-muted); }
+@media (min-width: 768px) { .ds .ds-h1 { font-size: var(--ds-text-2xl); line-height: var(--ds-lh-2xl); } }
+
+/* ------------------------------------------------------------------ buttons */
+.ds .ds-btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--ds-space-2); min-height: 40px; padding: 0 var(--ds-space-4);
+  border-radius: var(--ds-radius); border: 1px solid rgb(var(--c-slate-300)); background: var(--ds-surface); color: rgb(var(--c-slate-800));
+  font-size: var(--ds-text-sm); font-weight: 500; line-height: 1.2; white-space: nowrap; cursor: pointer; text-decoration: none; box-shadow: var(--ds-shadow); }
+.ds .ds-btn:hover { background: rgb(var(--c-slate-50)); }
+.ds .ds-btn:disabled, .ds .ds-btn[aria-disabled=true] { opacity: 0.55; cursor: not-allowed; }
+.ds .ds-btn-primary { background: var(--ds-brand); border-color: var(--ds-brand); color: var(--ds-on-brand); }
+.ds .ds-btn-primary:hover { background: var(--ds-brand-strong); }
+.ds .ds-btn-danger { background: rgb(var(--c-red-700)); border-color: rgb(var(--c-red-700)); color: rgb(var(--c-white)); }
+.ds .ds-btn-danger:hover { background: rgb(var(--c-red-800)); }
+.ds .ds-btn-ghost { background: transparent; border-color: transparent; box-shadow: none; }
+.ds .ds-btn-ghost:hover { background: rgb(var(--c-slate-100)); }
+.ds .ds-btn-sm { min-height: 32px; padding: 0 var(--ds-space-3); font-size: var(--ds-text-xs); }
+
+/* ------------------------------------------------------------------ forms */
+.ds .ds-label { display: block; margin-bottom: var(--ds-space-1); font-size: var(--ds-text-xs); font-weight: 600; color: rgb(var(--c-slate-700)); }
+.ds .ds-input { display: block; width: 100%; min-height: 40px; padding: var(--ds-space-2) var(--ds-space-3); border-radius: var(--ds-radius); border: 1px solid rgb(var(--c-slate-300));
+  background: var(--ds-surface); color: var(--ds-ink); font-size: var(--ds-text-sm); }
+.ds .ds-input::placeholder { color: rgb(var(--c-slate-500)); }
+.ds .ds-input:focus { border-color: var(--ds-brand); outline: none; box-shadow: 0 0 0 3px rgb(var(--c-brand-500) / 0.25); }
+.ds .ds-input[aria-invalid=true] { border-color: rgb(var(--c-red-600)); }
+.ds .ds-hint { margin-top: var(--ds-space-1); font-size: var(--ds-text-xs); color: var(--ds-ink-muted); }
+.ds .ds-field-error { margin-top: var(--ds-space-1); font-size: var(--ds-text-xs); color: rgb(var(--c-red-700)); }
+/* Every product: native controls follow the theme; required marks are not colour only. */
+.ds input, .ds select, .ds textarea { accent-color: var(--ds-brand); }
+
+/* ------------------------------------------------------------------ surfaces */
+.ds .ds-card { background: var(--ds-surface); border: 1px solid var(--ds-line); border-radius: var(--ds-radius-lg); box-shadow: var(--ds-shadow); }
+.ds .ds-badge { display: inline-flex; align-items: center; gap: 0.25rem; border-radius: 999px; padding: 0.125rem 0.5rem; font-size: var(--ds-text-xs); font-weight: 500; white-space: nowrap; }
+
+/* ------------------------------------------------------------------ empty, loading, error */
+.ds .ds-state { display: flex; flex-direction: column; align-items: center; gap: var(--ds-space-2); padding: var(--ds-space-8) var(--ds-space-4); text-align: center;
+  border: 1px dashed rgb(var(--c-slate-300)); border-radius: var(--ds-radius-lg); color: var(--ds-ink-muted); font-size: var(--ds-text-sm); background: var(--ds-surface); }
+.ds .ds-state-title { color: var(--ds-ink); font-weight: 600; font-size: var(--ds-text-base); }
+.ds .ds-state-icon { display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: 999px; background: rgb(var(--c-slate-100)); color: rgb(var(--c-slate-600)); font-size: 1.1rem; }
+.ds .ds-state-plain { border: 0; background: transparent; }
+.ds .ds-state-error { border-style: solid; border-color: rgb(var(--c-red-200)); background: rgb(var(--c-red-50)); color: rgb(var(--c-red-800)); }
+.ds .ds-state-error .ds-state-title { color: rgb(var(--c-red-900)); }
+.ds .ds-state-error .ds-state-icon { background: rgb(var(--c-red-100)); color: rgb(var(--c-red-800)); }
+.ds .ds-spinner { width: 1.5rem; height: 1.5rem; border-radius: 999px; border: 3px solid rgb(var(--c-slate-200)); border-top-color: var(--ds-brand); animation: ds-spin 0.8s linear infinite; }
+@keyframes ds-spin { to { transform: rotate(360deg); } }
+.ds .ds-skeleton { border-radius: var(--ds-radius); background: linear-gradient(90deg, rgb(var(--c-slate-100)), rgb(var(--c-slate-200)), rgb(var(--c-slate-100))); background-size: 200% 100%; animation: ds-shimmer 1.4s ease infinite; }
+@keyframes ds-shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+
+/* ------------------------------------------------------------------ tables: scroll in their own box; cards on phones */
+.ds table { border-collapse: collapse; }
+.ds :where(div, section):has(> table) { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.ds main, .ds main > * { min-width: 0; }
+@media (max-width: 640px) {
+  .ds table.ds-cards, .ds table.ds-cards > tbody, .ds table.ds-cards > tfoot, .ds table.ds-cards > tbody > tr, .ds table.ds-cards > tfoot > tr { display: block; width: 100%; min-width: 0 !important; }
+  .ds table.ds-cards > thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .ds table.ds-cards > tbody > tr, .ds table.ds-cards > tfoot > tr { margin: 0 0 var(--ds-space-2); padding: var(--ds-space-2) var(--ds-space-3); border: 1px solid var(--ds-line); border-radius: var(--ds-radius-lg);
+    background: var(--ds-surface); box-shadow: var(--ds-shadow); }
+  .ds table.ds-cards > tbody > tr > td, .ds table.ds-cards > tfoot > tr > td, .ds table.ds-cards > tbody > tr > th { display: grid; grid-template-columns: minmax(6.5rem, 38%) minmax(0, 1fr); gap: var(--ds-space-3);
+    align-items: start; padding: var(--ds-space-1) 0 !important; border: 0 !important; background: transparent !important; text-align: left !important; white-space: normal !important; overflow-wrap: anywhere; }
+  .ds table.ds-cards > tbody > tr > td::before, .ds table.ds-cards > tfoot > tr > td::before, .ds table.ds-cards > tbody > tr > th::before { content: attr(data-label); font-size: var(--ds-text-xs); font-weight: 600;
+    color: var(--ds-ink-muted); padding-top: 0.1rem; }
+  .ds table.ds-cards td[data-label=""], .ds table.ds-cards td:not([data-label]) { grid-template-columns: minmax(0, 1fr); }
+  .ds table.ds-cards > tbody > tr > td { justify-items: start; }
+  .ds table.ds-cards > tbody > tr > :first-child { font-weight: 600; }
+  .ds table.ds-cards td[data-label=""]::before, .ds table.ds-cards td:not([data-label])::before { content: none; }
+  .ds table.ds-cards td:empty { display: none; }
+  .ds :where(div, section):has(> table.ds-cards) { overflow: visible; margin-left: 0; margin-right: 0; border: 0; box-shadow: none; background: transparent; }
+}
+
+/* WCAG 2.2 target size (24 px) everywhere, including desktop */
+.ds input[type=checkbox], .ds input[type=radio] { min-width: 1rem; min-height: 1rem; }
+.ds label:has(> input[type=checkbox]), .ds label:has(> input[type=radio]) { min-height: 24px; }
+
+/* ------------------------------------------------------------------ phones: tap targets and keyboard-friendly fields */
+@media (max-width: 767px), (pointer: coarse) {
+  .ds .ds-btn, .ds .ds-btn-sm, .ds .ds-input { min-height: var(--ds-tap); }
+  .ds .ds-btn-sm { padding: 0 var(--ds-space-3); }
+  /* 16 px text in fields so iOS does not zoom on focus */
+  .ds input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]), .ds select, .ds textarea { font-size: max(16px, 1em); }
+  .ds input[type=checkbox], .ds input[type=radio] { width: 1.25rem; height: 1.25rem; }
+  .ds label:has(input[type=checkbox]), .ds label:has(input[type=radio]) { min-height: var(--ds-tap); }
+  .ds label:has(> input[type=checkbox]), .ds label:has(> input[type=radio]) { display: inline-flex; align-items: center; gap: 0.5rem; }
+  .ds summary { min-height: var(--ds-tap); display: flex; align-items: center; }
+  /* Every control a finger aims at: 44 px. Plain links inside running text are exempt (WCAG 2.5.5); `.ds-compact` opts out (dense grids). */
+  .ds :is(button, select, [role=button], [role=tab]):not(.ds-compact) { min-height: var(--ds-tap); }
+  .ds :is(button, select, [role=button], [role=tab]):not(.ds-compact) { min-width: var(--ds-tap); }
+  .ds a:is(.inline-flex, .flex, .block, [role=tab], [aria-current], .btn, .btn-ghost, .chip, .tab, .ds-btn):not(.ds-compact) { min-height: var(--ds-tap); min-width: var(--ds-tap); }
+  .ds a.block:not(.ds-compact) { display: flex; flex-direction: column; justify-content: center; }
+  .ds table.ds-cards td > a, .ds table.ds-cards td > span > a { display: inline-flex; align-items: center; min-height: var(--ds-tap); padding-block: 0; }
+  .ds td > a, .ds td > span > a { min-width: var(--ds-tap); }
+  .ds td > a:not(.block) { display: inline-flex; align-items: center; min-height: var(--ds-tap); }
+}
+
+/* ------------------------------------------------------------------ product switcher and theme menu */
+.ds-switcher-menu { min-width: 16rem; }
+.ds-theme-row { display: flex; gap: 0.25rem; padding: 0.25rem; }

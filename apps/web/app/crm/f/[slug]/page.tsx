@@ -128,7 +128,7 @@ function Form() {
               {state.error}
             </p>
           )}
-          <button className="w-full min-h-[48px] rounded-md px-4 py-3 font-semibold text-white disabled:opacity-60" style={{ background: data.color }} disabled={busy}>
+          <button className="w-full min-h-[48px] rounded-md px-4 py-3 font-semibold disabled:opacity-60" style={{ background: data.color, color: '#fff' }} disabled={busy}>
             {busy ? 'Sending…' : 'Send enquiry'}
           </button>
         </form>
@@ -141,7 +141,7 @@ function Shell({ color, school, children }: { color: string; school: string; chi
   return (
     <main className="min-h-screen bg-slate-100 px-4 py-8">
       <div className="mx-auto max-w-lg overflow-hidden rounded-xl bg-white shadow">
-        <div className="px-6 py-5 text-white" style={{ background: color }}>
+        <div className="px-6 py-5" style={{ background: color, color: '#fff' }}>
           <p className="text-sm opacity-90">{school}</p>
           <h1 className="text-xl font-semibold">Admission enquiry</h1>
         </div>

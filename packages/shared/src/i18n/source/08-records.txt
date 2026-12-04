@@ -151,3 +151,4 @@ records.builder.reminderField | Date field | तारीख फ़ील्ड 
 records.builder.daysBefore | Days before | कितने दिन पहले | ఎన్ని రోజుల ముందు
 records.builder.create | Create register | रजिस्टर बनाएँ | రిజిస్టర్ సృష్టించండి
 records.builder.saveChanges | Save changes | बदलाव सहेजें | మార్పులను సేవ్ చేయండి
+records.skipToContent | Skip to main content | मुख्य सामग्री पर जाएँ | ప్రధాన కంటెంట్‌కు వెళ్లండి

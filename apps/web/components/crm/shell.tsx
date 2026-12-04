@@ -9,6 +9,7 @@ import { createContext, useCallback, useContext, useEffect, useRef, useState, ty
 import { act, flash, formObj, get, onFlash, post, setPrefs, useCrm, type Flash } from '@/lib/crm/api';
 import { rel } from '@/lib/crm/fmt';
 import { Badge, ErrorBox, Loading, Modal } from './ui';
+import { ProductSwitcher } from '@/components/shell';
 
 export type Shell = {
   user: { id: string; name: string; email: string | null };
@@ -48,13 +49,23 @@ export function CrmRoot({ children }: { children: ReactNode }) {
   const { data, error, reload } = useCrm<Shell>('/shell');
   const path = usePathname();
   const [navOpen, setNavOpen] = useState(false);
+  const [desktop, setDesktop] = useState(true);
   const [add, setAdd] = useState(false);
   const [pal, setPal] = useState(false);
   useEffect(() => setNavOpen(false), [path]);
+  // On phones the closed menu is off screen: keep its links out of the tab order and away from screen readers.
+  useEffect(() => {
+    const mq = window.matchMedia('(min-width: 768px)');
+    const on = () => setDesktop(mq.matches);
+    on();
+    mq.addEventListener('change', on);
+    return () => mq.removeEventListener('change', on);
+  }, []);
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       const el = e.target as HTMLElement | null;
       const typing = !!el && (['INPUT', 'TEXTAREA', 'SELECT'].includes(el.tagName) || el.isContentEditable);
+      if (e.key === 'Escape') setNavOpen(false);
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault();
         setPal(true);
@@ -95,7 +106,7 @@ export function CrmRoot({ children }: { children: ReactNode }) {
           Skip to the page
         </a>
         {navOpen && <div className="fixed inset-0 z-30 bg-slate-900/40 md:hidden" aria-hidden onClick={() => setNavOpen(false)} />}
-        <aside id="crm-sidebar" aria-label="CRM menu" className={`fixed inset-y-0 left-0 z-40 flex h-screen w-60 shrink-0 flex-col overflow-y-auto bg-teal-900 p-3 transition-transform md:sticky md:top-0 md:w-52 md:translate-x-0 ${navOpen ? 'translate-x-0' : '-translate-x-full'}`}>
+        <aside id="crm-sidebar" aria-label="CRM menu" inert={!navOpen && !desktop ? true : undefined} className={`ds-fixed fixed inset-y-0 left-0 z-40 flex h-screen w-60 shrink-0 flex-col overflow-y-auto bg-teal-900 p-3 transition-transform md:sticky md:top-0 md:w-52 md:translate-x-0 ${navOpen ? 'translate-x-0' : '-translate-x-full'}`}>
           <Link href="/crm" className="mb-4 flex min-h-[44px] items-center gap-2 px-2 text-base font-semibold text-white">
             <span className="flex h-7 w-7 items-center justify-center rounded-md bg-white text-teal-900" aria-hidden>
               A
@@ -135,6 +146,7 @@ export function CrmRoot({ children }: { children: ReactNode }) {
                 ☰
               </button>
             </span>
+            <ProductSwitcher current="crm" lang="en" />
             <button type="button" onClick={() => setPal(true)} className="flex min-h-[44px] min-w-0 flex-1 items-center justify-between rounded-md border border-slate-300 bg-slate-50 px-3 py-1.5 md:min-h-[36px] text-left text-slate-600 hover:bg-white md:max-w-md">
               <span className="truncate">Search…</span>
               <kbd className="hidden rounded border border-slate-300 bg-white px-1.5 text-[11px] sm:inline">Ctrl K</kbd>

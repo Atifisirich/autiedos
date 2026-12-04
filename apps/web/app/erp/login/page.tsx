@@ -2,6 +2,7 @@
 import { Suspense, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 import '@/components/erp/erp.css';
+import { DsRoot } from '@/components/ds';
 
 /**
  * Sign-in for the ERP staff screens. Local development (NEXT_PUBLIC_ERP_AUTH_PROVIDER=dev): the email only, through the dev shim.
@@ -86,8 +87,10 @@ function LoginForm() {
 
 export default function ErpLogin() {
   return (
-    <main className="erp flex min-h-screen items-center justify-center p-4">
+    <DsRoot product="erp" className="erp">
+    <main className="flex min-h-screen items-center justify-center p-4">
       <Suspense><LoginForm /></Suspense>
     </main>
+    </DsRoot>
   );
 }

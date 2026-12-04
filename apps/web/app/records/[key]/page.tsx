@@ -60,7 +60,7 @@ export default function RecordListPage({ params }: { params: Promise<{ key: stri
       <th key={c} scope="col" aria-sort={active ? (sort.dir === 'asc' ? 'ascending' : 'descending') : 'none'} className="whitespace-nowrap px-3 py-2 text-left font-medium">
         <button type="button" className="inline-flex min-h-[32px] items-center gap-1 hover:text-slate-900" onClick={() => setSort({ col: c, dir: active && sort.dir === 'asc' ? 'desc' : 'asc' })}>
           {label}
-          <span aria-hidden className="text-xs text-slate-400">
+          <span aria-hidden className="text-xs text-slate-500">
             {active ? (sort.dir === 'asc' ? '▲' : '▼') : '↕'}
           </span>
         </button>
@@ -71,7 +71,7 @@ export default function RecordListPage({ params }: { params: Promise<{ key: stri
   return (
     <section aria-labelledby="list-title">
       <div className="mb-3 flex flex-wrap items-center gap-2">
-        <div className="min-w-0 flex-1">
+        <div className="min-w-0 basis-full sm:basis-auto sm:flex-1">
           <Link href="/records" className="text-sm text-brand-700 underline">
             {t('records.title')}
           </Link>
@@ -81,17 +81,17 @@ export default function RecordListPage({ params }: { params: Promise<{ key: stri
           {o.description && <p className="text-sm text-slate-600">{o.description}</p>}
         </div>
         {o.access.manage && (
-          <Link href={`/records/${key}/edit`} data-testid="edit-object" className="min-h-[40px] rounded-md border border-slate-300 bg-white px-3 py-2 text-sm text-slate-700 hover:bg-slate-50">
+          <Link href={`/records/${key}/edit`} data-testid="edit-object" className="ds-btn">
             {t('records.object.edit')}
           </Link>
         )}
         {o.access.export && (
-          <a href={exportHref} download data-testid="export-csv" className="min-h-[40px] rounded-md border border-slate-300 bg-white px-3 py-2 text-sm text-slate-700 hover:bg-slate-50">
+          <a href={exportHref} download data-testid="export-csv" className="ds-btn">
             {t('records.exportCsv')}
           </a>
         )}
         {o.access.create && !o.archived && (
-          <Link href={`/records/${key}/new`} data-testid="add-record" className="min-h-[40px] rounded-md bg-brand-600 px-4 py-2 text-sm font-medium text-white hover:bg-brand-700">
+          <Link href={`/records/${key}/new`} data-testid="add-record" className="ds-btn ds-btn-primary">
             {t('records.add', { name: o.label_singular })}
           </Link>
         )}

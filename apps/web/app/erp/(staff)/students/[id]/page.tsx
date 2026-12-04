@@ -52,7 +52,7 @@ export default async function Student360({ params, searchParams }: { params: Pro
             <Stat label="Joined" value={fdate(s.joined_on)} hint={s.is_new ? 'New this year' : ''} />
             <Stat label="House" value={s.house ?? '—'} hint={s.mother_tongue ?? ''} />
           </div>
-          <Card title="Profile" className="lg:col-span-2" actions={canWrite ? <Link className="link text-sm" href={`/erp/x/students/${id}?back=${base}`}>Edit</Link> : undefined}>
+          <Card title="Profile" className="lg:col-span-2" actions={canWrite ? <Link className="link inline-flex min-h-[44px] min-w-[44px] items-center text-sm md:min-h-0" href={`/erp/x/students/${id}?back=${base}`}>Edit</Link> : undefined}>
             <dl className="grid grid-cols-2 gap-x-6 gap-y-2 p-4 text-sm sm:grid-cols-3">{[['Date of birth', fdate(s.dob)], ['Gender', s.gender], ['Roll number', s.roll_no], ['APAAR ID', s.apaar_id], ['PEN', s.pen], ['Nationality', s.nationality], ['Previous school', s.previous_school], ['RTE quota', s.rte_quota ? 'Yes' : 'No']].map(([k, v]) => <div key={String(k)}><dt className="text-xs text-muted">{k}</dt><dd>{v || '—'}</dd></div>)}</dl>
           </Card>
           <Card title={s.household?.family_name ?? 'Family'} actions={canWrite && s.household ? <Link className="link text-sm" href={`/erp/x/guardians/new?household_id=${s.household.id}&back=${base}`}>Add guardian</Link> : undefined}>

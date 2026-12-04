@@ -11,7 +11,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { LANGUAGES, LANGUAGE_NAMES, isLang, type Lang } from '@autoed/shared';
 import { get, post, setApiContext, setViewAs } from '@/lib/api';
-import { useShellLang } from '@/components/shell';
+import { ProductSwitcher, useShellLang } from '@/components/shell';
 import { Badge, Button, Card, Field, Input, Select, Tabs, Textarea } from '@/components/ui';
 import { PlanCard, errorText } from './plan-card';
 import { plainWords } from './humanize';
@@ -52,10 +52,14 @@ export function DesignerApp() {
 
   const header = (
     <header className="sticky top-0 z-10 flex flex-wrap items-center gap-2 border-b border-slate-200 bg-white px-3 py-2 sm:px-6">
+      <a href="#designer-main" className="ds-skip">
+        {t('console.skipToContent')}
+      </a>
+      <ProductSwitcher lang={lang} />
       <Link href="/" className="inline-flex min-h-[36px] items-center rounded-md px-2 py-1.5 text-sm text-slate-600 hover:bg-slate-100">
         {t('shell.switcher.allProducts')}
       </Link>
-      <span aria-hidden className="text-slate-300">
+      <span aria-hidden className="text-slate-400">
         /
       </span>
       <span className="text-sm font-semibold text-slate-800">{t('designer.title')}</span>
@@ -106,7 +110,7 @@ export function DesignerApp() {
   return (
     <>
       {header}
-      <main className="mx-auto w-full max-w-5xl p-3 sm:p-6">
+      <main id="designer-main" tabIndex={-1} className="mx-auto w-full max-w-5xl p-3 sm:p-6">
         {who.kind === 'relationship_manager' && (
           <div role="status" className="mb-3 flex flex-wrap items-center justify-between gap-2 rounded-md border border-purple-200 bg-purple-50 p-2 text-sm text-purple-800">
             <span>{t('designer.rm.banner', { org: who.org?.name ?? '' })}</span>

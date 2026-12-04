@@ -26,7 +26,7 @@ export default async function List({ params, searchParams }: { params: Promise<{
   const canWrite = ctx.can(ent.cap, 'write') && !ent.readonly;
   const qs = (extra: Record<string, string>) => new URLSearchParams({ ...(Object.fromEntries(Object.entries(sp).filter(([, v]) => v)) as Record<string, string>), ...extra }).toString();
   return (
-    <Page title={ent.title} sub={ent.desc || <Link className="link" href={`/erp/m/${ent.group}`}>{MODULE_TITLES[ent.group] ?? ent.group}</Link>}
+    <Page title={ent.title} sub={ent.desc || <Link className="link inline-flex min-h-[44px] min-w-[44px] items-center md:min-h-0" href={`/erp/m/${ent.group}`}>{MODULE_TITLES[ent.group] ?? ent.group}</Link>}
       actions={<><Link className="btn-ghost" href={`/erp/x/${key}/export?${qs({})}`}>Export CSV</Link>{canWrite && <Link className="btn" href={`/erp/x/${key}/new`}>New</Link>}</>}>
       <form className="no-print mb-3 flex flex-wrap gap-2">
         <input name="q" defaultValue={sp.q ?? ''} placeholder="Search" className="input !w-56" aria-label="Search" />

@@ -1,5 +1,6 @@
-/* ERP staff screens. Everything is scoped under .erp so it cannot touch the OS or CRM screens. */
-.erp { --erp-brand: #0f6e6e; --erp-brand-dark: #0a5252; --erp-brand-soft: #e6f2f1; --erp-ink: #17212b; --erp-muted: #5b6875; --erp-line: #dfe5ea; --erp-paper: #f6f8f9;
+/* ERP staff screens. Everything is scoped under .erp so it cannot touch the OS or CRM screens. The colours are the shared design
+   tokens (docs/design-system.md, lib/ds/tokens.ts), so the ERP follows the light / dark theme like the other products. */
+.erp { --erp-brand: rgb(var(--c-brand-600)); --erp-brand-dark: rgb(var(--c-brand-700)); --erp-brand-soft: rgb(var(--c-brand-50)); --erp-ink: rgb(var(--c-slate-900)); --erp-muted: rgb(var(--c-slate-600)); --erp-line: rgb(var(--c-slate-200)); --erp-paper: rgb(var(--c-slate-50)); --erp-surface: rgb(var(--c-white));
   font-size: 14px; color: var(--erp-ink); background: var(--erp-paper); min-height: 100vh; }
 .erp .text-muted { color: var(--erp-muted); }
 .erp .text-brand { color: var(--erp-brand); }
@@ -10,34 +11,35 @@
 .erp .bg-ink { background: var(--erp-ink); }
 .erp .border-line { border-color: var(--erp-line); }
 .erp .border-brand { border-color: var(--erp-brand); }
-.erp .card { background: #fff; border: 1px solid var(--erp-line); border-radius: 12px; }
+.erp .card { background: var(--erp-surface); border: 1px solid var(--erp-line); border-radius: 12px; }
 .erp .btn, .erp .btn-ghost, .erp .btn-danger { display: inline-flex; align-items: center; justify-content: center; gap: 6px; border-radius: 8px; padding: 8px 14px; font-size: 14px; font-weight: 500; cursor: pointer; white-space: nowrap; text-decoration: none; }
-.erp .btn { background: var(--erp-brand); color: #fff; border: 0; }
+.erp .btn { background: var(--erp-brand); color: var(--erp-surface); border: 0; }
 .erp .btn:hover { background: var(--erp-brand-dark); }
 .erp .btn:disabled, .erp .btn-ghost:disabled { opacity: .5; cursor: not-allowed; }
-.erp .btn-ghost { background: #fff; color: var(--erp-ink); border: 1px solid var(--erp-line); }
+.erp .btn-ghost { background: var(--erp-surface); color: var(--erp-ink); border: 1px solid var(--erp-line); }
 .erp .btn-ghost:hover { background: var(--erp-paper); }
-.erp .btn-danger { background: #dc2626; color: #fff; border: 0; }
-.erp .btn-danger:hover { background: #b91c1c; }
+.erp .btn-danger { background: rgb(var(--c-red-700)); color: var(--erp-surface); border: 0; }
+.erp .btn-danger:hover { background: rgb(var(--c-red-800)); }
 .erp .btn-sm { padding: 4px 10px; font-size: 12px; }
-.erp .input { width: 100%; border-radius: 8px; border: 1px solid var(--erp-line); background: #fff; padding: 8px 12px; font-size: 14px; outline: none; color: var(--erp-ink); }
-.erp .input:focus { border-color: var(--erp-brand); box-shadow: 0 0 0 3px rgba(15, 110, 110, .15); }
+.erp .input { width: 100%; border-radius: 8px; border: 1px solid rgb(var(--c-slate-300)); background: var(--erp-surface); padding: 8px 12px; font-size: 14px; outline: none; color: var(--erp-ink); }
+.erp .input:focus { border-color: var(--erp-brand); box-shadow: 0 0 0 3px rgb(var(--c-brand-500) / .25); }
 .erp .label { display: block; margin-bottom: 4px; font-size: 12px; font-weight: 500; color: var(--erp-muted); }
 .erp .tbl { width: 100%; font-size: 14px; border-collapse: collapse; }
 .erp .tbl th { border-bottom: 1px solid var(--erp-line); background: var(--erp-paper); padding: 8px 12px; text-align: left; font-size: 12px; font-weight: 600; color: var(--erp-muted); white-space: nowrap; }
 .erp .tbl td { border-bottom: 1px solid var(--erp-line); padding: 8px 12px; vertical-align: top; }
 .erp .tbl tr:last-child td { border-bottom: 0; }
 .erp .badge { display: inline-flex; align-items: center; border-radius: 999px; padding: 2px 8px; font-size: 12px; font-weight: 500; }
-.erp .link { color: var(--erp-brand); text-decoration: none; }
+.erp .link { color: var(--erp-brand-dark); text-decoration: underline; text-decoration-color: rgb(var(--c-brand-600) / .45); text-underline-offset: 2px; }
+/* Links in lists and table cells keep a 24 px target (WCAG 2.5.8) */
+.erp li > a, .erp li > .link, .erp td > a.link { display: inline-flex; align-items: center; min-height: 24px; }
 .erp .link:hover { text-decoration: underline; }
 .erp h1, .erp h2 { margin: 0; }
 .erp a { color: inherit; }
 .erp kbd { font-family: inherit; }
-@media print { .erp { background: #fff; } .erp .no-print { display: none !important; } .erp .card { border: none; } .erp aside { display: none !important; } .erp main { margin-left: 0 !important; } }
+@media print { .erp { background: #fff; color: #000; } .erp .no-print { display: none !important; } .erp .card { border: none; } .erp aside { display: none !important; } .erp main { margin-left: 0 !important; } }
 .erp .bg-brand { background: var(--erp-brand); }
 .erp .accent-brand { accent-color: var(--erp-brand); }
-/* Phones (QA pass, docs/qa-erp.md). Wide tables scroll inside their own box instead of pushing the whole page sideways. */
-.erp :has(> table.tbl) { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+/* Phones (QA pass, docs/qa-erp.md): wide tables scroll inside their own box or become cards (components/ds/ds.css). */
 .erp main { min-width: 0; }
 /* Touch screens: 44 px tap targets and 16 px form text (smaller text makes iOS zoom into the field). */
 @media (pointer: coarse), (max-width: 640px) {

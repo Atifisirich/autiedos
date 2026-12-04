@@ -87,7 +87,7 @@ function Leads() {
 
       <div className="mb-3 flex flex-wrap items-center gap-1.5">
         {r.chips.map(([k, label]) => (
-          <Link key={k} href={href({ chip: toggleChip(k), page: undefined })} aria-pressed={chips.includes(k)} className={`chip ${chips.includes(k) ? 'chip-on' : ''}`}>
+          <Link key={k} href={href({ chip: toggleChip(k), page: undefined })} aria-current={chips.includes(k) ? 'true' : undefined} className={`chip ${chips.includes(k) ? 'chip-on' : ''}`}>
             {label}
           </Link>
         ))}

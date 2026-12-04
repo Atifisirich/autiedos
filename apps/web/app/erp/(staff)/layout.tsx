@@ -6,6 +6,8 @@ import { navFor, PRODUCT } from '@/lib/erp/nav';
 import { CommandPalette, Flash, MenuButton, SubmitterField, MobileNav, NavLink, AutoSubmitSelect } from '@/components/erp/client';
 import { setFilter, signOut } from '@/lib/erp/actions';
 import '@/components/erp/erp.css';
+import { DsRoot } from '@/components/ds';
+import { ProductSwitcher } from '@/components/shell';
 
 // Every ERP screen is per-user and reads through the Data API as that user; never prerender.
 export const dynamic = 'force-dynamic';
@@ -21,7 +23,8 @@ export default async function ErpStaffLayout({ children }: { children: React.Rea
   const unreadN = unread.count ?? 0;
   const pages = groups.flatMap((g) => g.items.map((i) => ({ label: i.label, sub: g.title, href: i.href })));
   return (
-    <div className="erp lg:pl-60">
+    <DsRoot product="erp" className="erp lg:pl-60">
+      <a href="#erp-main" className="ds-skip">Skip to the page</a>
       <MobileNav>
         <div className="flex items-center gap-2 border-b border-line px-4 py-3">
           <div className="grid h-7 w-7 place-items-center rounded-lg bg-brand text-xs font-bold text-white">E</div>
@@ -57,6 +60,7 @@ export default async function ErpStaffLayout({ children }: { children: React.Rea
       </MobileNav>
       <header className="no-print sticky top-0 z-30 flex items-center gap-2 border-b border-line bg-white/95 px-4 py-2 backdrop-blur">
         <MenuButton />
+        <ProductSwitcher current="erp" />
         <Suspense><CommandPalette pages={pages} /></Suspense>
         <div className="ml-auto flex shrink-0 items-center gap-2">
           <form action={setFilter} className="hidden items-center gap-2 sm:flex">
@@ -73,9 +77,9 @@ export default async function ErpStaffLayout({ children }: { children: React.Rea
           <form action={signOut} className="hidden sm:block"><button className="btn-ghost btn-sm">Sign out</button></form>
         </div>
       </header>
-      <main>{children}</main>
+      <main id="erp-main" tabIndex={-1}>{children}</main>
       <Suspense><Flash /></Suspense>
       <SubmitterField />
-    </div>
+    </DsRoot>
   );
 }

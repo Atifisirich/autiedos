@@ -65,7 +65,7 @@ export default function RecordsHome() {
               <Link href={`/records/${o.key}`} data-object={o.key} className="flex h-full min-h-[110px] flex-col rounded-xl border border-slate-200 bg-white p-4 shadow-sm hover:border-slate-300 hover:shadow">
                 <span className="text-base font-semibold text-slate-800">{o.label_plural}</span>
                 {o.description && <span className="mt-1 line-clamp-2 text-sm text-slate-600">{o.description}</span>}
-                <span className="mt-auto flex flex-wrap gap-1 pt-3 text-xs text-slate-500">
+                <span className="mt-auto flex flex-wrap gap-1 pt-3 text-xs text-slate-700">
                   <span className="rounded bg-slate-100 px-1.5 py-0.5">{t(`records.product.${o.product_key}`)}</span>
                   <span className="rounded bg-slate-100 px-1.5 py-0.5">{t('records.fieldCount', { n: o.fields.length })}</span>
                   {o.archived && <span className="rounded bg-amber-100 px-1.5 py-0.5 text-amber-800">{t('records.archived')}</span>}
