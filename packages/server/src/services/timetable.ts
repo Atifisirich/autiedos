@@ -256,7 +256,8 @@ export async function createRevision(ctx: Ctx, fromVersionId: string, name: stri
 }
 
 export async function publish(ctx: Ctx, versionId: string, effectiveFrom: string) {
-  need(ctx, 'timetable', 'configure');
+  // publishing is the principal's / vice principal's call (the coordinator generates and edits)
+  need(ctx, 'timetable', 'approve');
   return run(ctx, async (c, sys) => {
     const all = await versionEntries(c, versionId);
     const v = await one<{ branch_id: string; status: string }>(c, `select branch_id, status from core.timetable_versions where id = $1`, [versionId]);

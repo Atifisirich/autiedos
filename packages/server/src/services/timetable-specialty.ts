@@ -673,7 +673,9 @@ export async function sendOffer(ctx: Ctx, input: { substitution_id: string; staf
 }
 
 export async function myOffers(ctx: Ctx) {
-  return run(ctx, (c) =>
+  // the offered substitution row is not the teacher's yet (RLS shows them only assigned ones): read as the system actor,
+  // limited to the signed-in teacher's own offers
+  return run(ctx, (c, sys) => sys(() =>
     q(
       c,
       `select o.id, o.status, o.expires_at, o.offered_at, o.rank, su.date::text as date, su.period_seq, cl.name || ' ' || se.name as section_name, sb.name as subject_name, a.full_name as absent_name
@@ -682,7 +684,7 @@ export async function myOffers(ctx: Ctx) {
        where o.staff_id = $1 and o.deleted_at is null and o.offered_at > now() - interval '14 days' order by (o.status = 'offered') desc, su.date, su.period_seq`,
       [ctx.staffId],
     ),
-  );
+  ));
 }
 
 export async function respondOffer(ctx: Ctx, offerId: string, input: { accept: boolean; reason?: string }) {
@@ -748,10 +750,12 @@ export async function offersFor(ctx: Ctx, date: string) {
 export async function ledger(ctx: Ctx, from?: string, to?: string) {
   need(ctx, 'substitution', 'view', 3);
   return run(ctx, async (c) => {
-    const ay = await maybe<{ starts_on: string }>(c, `select starts_on::text from core.academic_years where (branch_id = $1 or branch_id is null) and is_current and deleted_at is null order by branch_id nulls last limit 1`, [ctx.branchId]);
-    const end = to ?? localToday(ctx);
-    const start = from ?? ay?.starts_on ?? addDays(end, -120);
-    const vid = await currentVersionId(c, ctx.branchId, end);
+    const ay = await maybe<{ starts_on: string; ends_on: string }>(c, `select starts_on::text, ends_on::text from core.academic_years where (branch_id = $1 or branch_id is null) and is_current and deleted_at is null order by branch_id nulls last limit 1`, [ctx.branchId]);
+    const now = localToday(ctx);
+    // the whole term by default: substitutions already arranged for the coming days count too
+    const end = to ?? ay?.ends_on ?? addDays(now, 60);
+    const start = from ?? ay?.starts_on ?? addDays(now, -120);
+    const vid = await currentVersionId(c, ctx.branchId, now);
     const rows = await q<{ id: string; full_name: string; max_periods_week: number; taken: number; declined: number; load: number }>(
       c,
       `select s.id, s.full_name, s.max_periods_week,

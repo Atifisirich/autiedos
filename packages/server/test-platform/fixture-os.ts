@@ -53,7 +53,14 @@ export async function seedOs(q: Q, o: OsOrgInput) {
 
   // ------------------------------------------------------------ timetable generator and substitution
   await ins('os.timetable_constraints', { branch_id: b, kind: 'teacher_unavailable', data: { staff_id: staff, day: 1, period_seq: 1 } });
-  await ins('os.substitutions', { branch_id: b, date: '2026-11-25', day: 3, period_seq: 1, section_id: c.section, subject_id: c.subj, absent_staff_id: c.otherStaff, substitute_staff_id: c.adminStaff, source: 'manual' });
+  const sub = await ins('os.substitutions', { branch_id: b, date: '2026-11-25', day: 3, period_seq: 1, section_id: c.section, subject_id: c.subj, absent_staff_id: c.otherStaff, substitute_staff_id: c.adminStaff, source: 'manual' });
+  // timetable specialty (20261204100001): settings, blocks, options, scenarios, substitution offers
+  const ver = (await q(`select id from core.timetable_versions where org_id = $1 limit 1`, [o.org])).rows[0].id as string;
+  await ins('os.timetable_settings', { preset: 'cbse', weights: { pe_after_lunch: 9 }, rules: { pe_never_after_lunch: true }, substitution: { mode: 'offer' } });
+  await ins('os.timetable_blocks', { branch_id: b, key: 'sets9', name: 'Maths sets', kind: 'set', section_ids: [c.section], periods_per_week: 5, lessons: [{ subject_id: c.subj, teacher: staff }] });
+  await ins('os.timetable_options', { branch_id: b, version_id: ver, option_group: '00000000-0000-4000-8000-000000000001', profile: 'balanced' });
+  await ins('os.timetable_scenarios', { branch_id: b, version_id: ver, name: 'Leave', kind: 'teacher_leave', params: { staff_id: staff } });
+  await ins('os.substitution_offers', { branch_id: b, substitution_id: sub, staff_id: c.adminStaff, status: 'offered' });
 
   // ------------------------------------------------------------ curriculum and planning (org rows; global rows have org_id null)
   const board = await ins('os.curriculum_boards', { key: 'SCHOOL', name: 'School syllabus', syllabus_year: '2026' });
