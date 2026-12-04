@@ -652,7 +652,17 @@ export async function seedDemo(opts: SeedOptions = {}): Promise<{ orgId: string;
     await insert(c, 'core.support_tickets', { org_id: orgId, product_key: 'os', user_id: U(5), staff_id: S(5), subject: 'Need help importing biometric file', body: 'Our device exports .dat files.', status: 'open' });
     // an earlier "view as" support session (core.support_sessions; the school sees it in its support log)
     await c.query(`insert into core.support_sessions (org_id, platform_user_id, reason, started_at, expires_at, ended_at) values ($1,$2,'Onboarding call: checking setup wizard',$3,$4,$4)`, [orgId, superUser, at(addDays(today, -10), '11:00'), at(addDays(today, -10), '11:30')]);
-    await insert(c, 'os.substitutions', { org_id: orgId, branch_id: b1.id, date: addDays(today, -7), day: isoWeekday(addDays(today, -7)), period_seq: 3, section_id: sections[0]!.id, subject_id: subj[b1.id]!.MAT!.id, absent_staff_id: S(10), substitute_staff_id: S(14), status: 'assigned', resolution: 'substitute', source: 'manual' });
+    const pastSub = await insert<{ id: string }>(c, 'os.substitutions', { org_id: orgId, branch_id: b1.id, date: addDays(today, -7), day: isoWeekday(addDays(today, -7)), period_seq: 3, section_id: sections[0]!.id, subject_id: subj[b1.id]!.MAT!.id, absent_staff_id: S(10), substitute_staff_id: S(14), status: 'assigned', resolution: 'substitute', source: 'manual' });
+    // timetable specialty (docs/timetable-specialty.md): an answered offer, an example block (inactive, so generation is unchanged),
+    // the seeded timetable as a scored option and a saved what-if scenario
+    await insert(c, 'os.substitution_offers', { org_id: orgId, branch_id: b1.id, substitution_id: pastSub.id, staff_id: S(14), rank: 1, status: 'accepted', offered_at: at(addDays(today, -8), '16:00'), responded_at: at(addDays(today, -8), '16:05') });
+    const mainV = await one<{ id: string }>(c, `select id from core.timetable_versions where org_id = $1 and branch_id = $2 and name = 'Main timetable'`, [orgId, b1.id]);
+    await insert(c, 'os.timetable_blocks', { org_id: orgId, branch_id: b1.id, key: 'example_sets', name: 'Maths sets (example)', kind: 'set', section_ids: sections.slice(0, 2).map((x) => x.id), periods_per_week: 5, double_periods: 0, lessons: [{ subject_id: subj[b1.id]!.MAT!.id, teacher: S(10) }, { subject_id: subj[b1.id]!.MAT!.id, teacher: S(14) }], active: false });
+    await c.query(`insert into os.timetable_options (org_id, branch_id, version_id, option_group, profile, chosen, created_at) values ($1, $2, $3, $4, 'balanced', true, now() - interval '60 days')`, [orgId, b1.id, mainV.id, randomUUID()]);
+    // timetable rules: CBSE weights for the school, Cambridge for the Cambridge campus (Timetable → Rules)
+    await insert(c, 'os.timetable_settings', { org_id: orgId, branch_id: null, preset: 'cbse', weights: {}, rules: {}, substitution: {} });
+    await insert(c, 'os.timetable_settings', { org_id: orgId, branch_id: b2.id, preset: 'cambridge', weights: {}, rules: {}, substitution: {} });
+    await insert(c, 'os.timetable_scenarios', { org_id: orgId, branch_id: b1.id, version_id: mainV.id, name: 'Example: science teacher on leave for a day', kind: 'teacher_leave', params: { staff_id: S(9), from: addDays(today, 7), to: addDays(today, 7) }, result: { scenario: 'teacher_leave', impact: { broken_count: 0 }, options: [] } });
     // a school copy of the CBSE map
     const { cloneBoard } = await import('../curriculum');
     const gBoard = await one<{ id: string }>(c, `select id from os.curriculum_boards where org_id is null and key = 'CBSE' and is_latest`);

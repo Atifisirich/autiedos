@@ -293,7 +293,8 @@ describe('another school sees none of it', () => {
     expect((await call(OTHER, 'GET', '/timetable/diff', undefined, { a: chosen, b: chosen })).status).toBe(404);
     expect((await call(OTHER, 'POST', `/timetable/options/${chosen}/choose`)).status).toBe(404);
     const s = await ok(OTHER, 'GET', '/timetable/settings');
-    expect(s.school).toBeNull();
+    expect(s.school?.substitution?.mode).toBeUndefined();
+    expect(s.rules.peNeverAfterLunch).toBe(false);
     expect((await call(OTHER, 'POST', `/substitution/offers/${firstOffer!.id}/respond`, { accept: true })).status).toBe(404);
     const offers = await ok(OTHER, 'GET', '/substitution/offers', undefined, { date: today });
     expect(offers).toEqual([]);
