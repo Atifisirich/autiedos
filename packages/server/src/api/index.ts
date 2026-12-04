@@ -22,6 +22,7 @@ import * as bot from '../services/bot';
 import * as setup from '../services/setup';
 import * as platform from '../services/platform';
 import * as ai from '../services/ai';
+import * as homeSvc from '../services/home';
 import * as designer from '../designer';
 import { tick } from '../scheduler';
 import { readLocalFile, verifyLocalSignature, writeLocalFile } from '../adapters/channels';
@@ -377,6 +378,8 @@ r('POST', '/compliance', ({ ctx, b }) => admin.saveComplianceItem(ctx, null, b),
 r('PUT', '/compliance/:id', ({ ctx, p, b }) => admin.saveComplianceItem(ctx, p.id!, b), S.complianceItemSchema);
 
 // ---------------------------------------------------------------- reports, AI, help bot
+// role-based home (docs/role-homes.md): personas, cards by role + product + module + permission, OS card data
+r('GET', '/home', ({ ctx }) => homeSvc.home(ctx));
 r('GET', '/dashboard', ({ ctx }) => reports.dashboard(ctx));
 r('GET', '/dashboard/drill/:key', ({ ctx, p, q }) => reports.drill(ctx, p.key!, q.branch_id));
 r('GET', '/reports', async ({ ctx }) => ({ catalogue: reports.catalogueFor(ctx), datasets: reports.BUILDER_DATASETS }));

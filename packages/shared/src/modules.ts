@@ -89,6 +89,7 @@ export interface NavItem {
 }
 
 export const NAV_ITEMS: NavItem[] = [
+  { key: 'home', href: '/os/home', labelKey: 'nav.home', module: null, icon: 'home', webOnly: true, group: 'day' },
   { key: 'my-day', href: '/os', labelKey: 'nav.myDay', module: null, icon: 'sun', group: 'day' },
   { key: 'tasks', href: '/os/tasks', labelKey: 'nav.tasks', module: 'tasks', icon: 'check-square', group: 'day' },
   { key: 'checklists', href: '/os/checklists', labelKey: 'nav.checklists', module: 'checklists', icon: 'list-checks', group: 'day' },

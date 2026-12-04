@@ -59,6 +59,11 @@ export async function drill(ctx: Ctx, key: string, branchId?: string) {
   });
 }
 
+/** Rows of one dashboard metric for a branch, or null when the person may not see it (role homes reuse the drill-down lists). */
+export async function metricRows(c: Tx, ctx: Ctx, key: string, branchId: string): Promise<Record<string, unknown>[] | null> {
+  return allowed(ctx, key) ? METRICS[key]!.fn(c, ctx, localToday(ctx), branchId) : null;
+}
+
 async function metricSet(c: Tx, ctx: Ctx, keys: string[], branchId: string) {
   const day = localToday(ctx);
   const out: { key: string; value: number }[] = [];
