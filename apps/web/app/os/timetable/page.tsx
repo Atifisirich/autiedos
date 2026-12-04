@@ -63,7 +63,7 @@ export default function Timetable() {
   const [lastMove, setLastMove] = useState<Preview['delta'] | null>(null);
   const [showQuality, setShowQuality] = useState(false);
   const [icsPath, setIcsPath] = useState<string | null>(null);
-  const editable = can('timetable', 'edit') && v && v.status === 'draft';
+  const editable = can('timetable', 'edit') && v && (v.status === 'draft' || v.status === 'generated');
   const cell = (day: number, seq: number) => (grid.data?.entries ?? []).filter((e: any) => e.day === day && e.period_seq === seq);
 
   // Live clash check AND quality change while dragging over a cell (cached per entry and cell).

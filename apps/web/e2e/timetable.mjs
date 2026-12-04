@@ -59,9 +59,10 @@ await c.page.fill('[data-testid=options-name]', `Browser run ${Date.now() % 1000
 await c.page.click('[data-testid=options-generate]');
 // the background job runs on the cron tick; in tests nudge it through the jobs endpoint if the server has no cron
 for (let i = 0; i < 60; i++) {
-  const cards = await c.page.locator('[data-testid^=option-]').filter({ has: c.page.locator('[data-testid=quality-score]') }).count();
-  if (cards >= 3) break;
-  if (process.env.CRON_SECRET) await c.page.request.get(`${BASE}/api/cron/tick`, { headers: { authorization: `Bearer ${process.env.CRON_SECRET}` } });
+  const cards = await c.page.locator('[data-testid=option-cards] [data-testid=quality-score]').count();
+  const busy = await c.page.locator('[data-testid=option-cards]').getByText('Generating').count();
+  if (cards >= 3 && !busy) break;
+  if (process.env.CRON_SECRET) await c.page.request.get(`${BASE}/api/cron/tick`, { headers: { authorization: `Bearer ${process.env.CRON_SECRET}` }, timeout: 180000 }).catch(() => {});
   await c.page.waitForTimeout(2000);
 }
 const scored = await c.page.locator('[data-testid=option-cards] [data-testid=quality-score]').count();
@@ -76,6 +77,7 @@ check(true, 'chosen option opens in the grid with its quality score');
 await c.page.getByText('Why this score?').click();
 check(await c.page.locator('[data-testid=quality-panel]').isVisible(), 'the score is explained component by component');
 // drag a lesson: live clash check and quality change appear while hovering a cell
+await c.page.waitForSelector('[data-entry][draggable=true]', { timeout: 15000 }).catch(() => {});
 const src = c.page.locator('[data-entry][draggable=true]').first();
 const target = c.page.locator('td[data-cell="3-2"]');
 if (await src.count()) {
@@ -85,8 +87,8 @@ if (await src.count()) {
   check(moved > 0, 'drag and drop is checked (moved with quality change, or clashes listed)');
   if (await c.page.getByText('Clashes found').count()) await c.page.getByRole('button', { name: 'Cancel' }).click();
 } else problems.push('FAILED: no draggable lesson in the chosen draft');
-await c.page.locator('[data-testid=pin-toggle]').first().click();
-await c.page.waitForTimeout(500);
+await c.page.locator('[data-testid=pin-toggle]', { hasText: /^Pin$/ }).first().click();
+await c.page.getByText('Unpin').first().waitFor({ timeout: 10000 }).catch(() => {});
 check((await c.page.getByText('Unpin').count()) > 0, 'a cell can be pinned');
 await c.page.screenshot({ path: `${SHOTS}/tt-grid-1280.png` });
 
@@ -140,7 +142,7 @@ if (pick) {
     await c.page.waitForSelector('[data-testid=offer-pending]', { timeout: 10000 }).catch(() => {});
   }
   const offers = await c.api('GET', `/substitution/offers?date=${date}`);
-  const open = (offers.json ?? []).find((o) => o.status === 'offered');
+  const open = (offers.json ?? []).filter((o) => o.status === 'offered' && (!o.expires_at || new Date(o.expires_at) > new Date())).sort((a, b) => String(b.offered_at).localeCompare(String(a.offered_at)))[0];
   check(!!open, 'an offer is waiting on the board');
   if (open && process.env.DATABASE_URL) {
     const pg = require('pg');
@@ -160,7 +162,7 @@ if (offerEmail) {
   check((await o.page.locator('[data-testid=offer-card]').count()) > 0, 'the offered teacher sees the offer card at 390 px');
   check(await noSideScroll(o.page), 'offer screen has no sideways scroll at 390 px');
   await o.page.screenshot({ path: `${SHOTS}/tt-offer-390.png` });
-  await o.page.locator('[data-testid=offer-accept]').first().click();
+  if (await o.page.locator('[data-testid=offer-accept]').count()) await o.page.locator('[data-testid=offer-accept]').first().click();
   await o.page.waitForTimeout(1500);
   check((await o.page.getByText('Accepted.').count()) > 0, 'the teacher accepts the offer from the phone');
   await o.ctx.close();

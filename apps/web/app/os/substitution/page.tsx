@@ -82,6 +82,8 @@ function SubstitutionScreen() {
   return (
     <div>
       <PageHeader title={t('nav.substitution')} />
+      {/* offers waiting for the signed-in teacher come first, whatever tab is open (HODs and coordinators teach too) */}
+      <MyOffers highlight={sp.get('offer')} />
       <Tabs
         value={tab}
         onChange={setTab}
@@ -189,7 +191,6 @@ function SubstitutionScreen() {
       )}
       {tab === 'mine' && (
         <>
-          <MyOffers highlight={sp.get('offer')} />
           <Card title={t('substitution.mine')}>
             <Table rows={mine.data} columns={[{ key: 'date', header: t('common.date'), render: (r) => <DateText value={r.date} /> }, { key: 'period_seq', header: t('timetable.period') }, { key: 'section_name', header: t('common.section') }, { key: 'subject_name', header: t('common.subject') }, { key: 'cover', header: t('substitution.cover'), render: (r) => (r.cover_plan_id ? <Badge tone="green">{t('substitution.coverReady')}</Badge> : r.cover_note ?? '—') }]} />
           </Card>
