@@ -246,10 +246,13 @@ describe('strings', () => {
     const walk = (d: string) => { for (const f of readdirSync(d)) { const p = join(d, f); if (f === 'node_modules') continue; if (statSync(p).isDirectory()) walk(p); else if (/\.(tsx?|ts)$/.test(f)) files.push(p); } };
     roots.forEach(walk);
     expect(files.length).toBeGreaterThan(0);
+    const appOnly = new Set<string>();
+    const appStrings = join(root, 'mobile-parent/src/lib/strings.ts');
+    if (existsSync(appStrings)) for (const m of readFileSync(appStrings, 'utf8').matchAll(/^\s*'(app\.[A-Za-z0-9_]+)':/gm)) appOnly.add(m[1]!);
     const missing: string[] = [];
     for (const f of files) {
       const src = readFileSync(f, 'utf8');
-      for (const m of src.matchAll(/\bL\(\s*'([a-z][A-Za-z0-9_]*(?:\.[A-Za-z0-9_]+)+)'/g)) if (!(m[1]! in PORTAL_STRINGS)) missing.push(`${m[1]} (${f.replace(root, '')})`);
+      for (const m of src.matchAll(/\bL\(\s*'([a-z][A-Za-z0-9_]*(?:\.[A-Za-z0-9_]+)+)'/g)) if (!(m[1]! in PORTAL_STRINGS) && !appOnly.has(m[1]!)) missing.push(`${m[1]} (${f.replace(root, '')})`);
       for (const m of src.matchAll(/\bL\(\s*`([a-z][A-Za-z0-9_.]*\.)\$\{/g)) if (!STRING_KEYS.some((k) => k.startsWith(m[1]!))) missing.push(`family ${m[1]}* (${f.replace(root, '')})`);
     }
     expect(missing).toEqual([]);
