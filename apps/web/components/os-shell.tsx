@@ -11,7 +11,7 @@ import { ProductSwitcher, TOUCH_TARGETS } from './shell';
 
 const GROUPS = ['day', 'academic', 'admin', 'insight', 'settings'] as const;
 const ICON: Record<string, string> = {
-  sun: '☀', 'check-square': '☑', 'list-checks': '✓', 'map-pin': '⌖', users: '👥', plane: '✈', stamp: '✎', grid: '▦', shuffle: '⇄', shield: '⛨', book: '📘', gauge: '◔', notebook: '📓', 'file-text': '📄', eye: '👁', wrench: '🔧', megaphone: '📣', calendar: '📅', 'message-circle': '💬', party: '🎉', alert: '⚠', 'shield-check': '✔', 'bar-chart': '📊', inbox: '📥', sparkles: '✨', settings: '⚙',
+  home: '⌂', sun: '☀', 'check-square': '☑', 'list-checks': '✓', 'map-pin': '⌖', users: '👥', plane: '✈', stamp: '✎', grid: '▦', shuffle: '⇄', shield: '⛨', book: '📘', gauge: '◔', notebook: '📓', 'file-text': '📄', eye: '👁', wrench: '🔧', megaphone: '📣', calendar: '📅', 'message-circle': '💬', party: '🎉', alert: '⚠', 'shield-check': '✔', 'bar-chart': '📊', inbox: '📥', sparkles: '✨', settings: '⚙',
 };
 
 export function Shell({ children }: { children: ReactNode }) {

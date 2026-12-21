@@ -56,6 +56,24 @@ export default function ProductLanding() {
       <h1 className="text-2xl font-semibold text-slate-800">{t('shell.landing.title')}</h1>
       <p className="mt-1 text-sm text-slate-600">{products.length ? t('shell.landing.subtitle') : t('shell.landing.none')}</p>
 
+      {products.some((p) => p.key === 'os') && (
+        <Link
+          href="/os/home"
+          prefetch={false}
+          data-testid="landing-home"
+          className="mt-6 flex min-h-[64px] items-center gap-3 rounded-xl border border-brand-200 bg-brand-50 px-5 py-4 text-brand-900 shadow-sm hover:border-brand-400"
+        >
+          <span aria-hidden className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg text-lg text-white" style={{ backgroundColor: color }}>
+            ⌂
+          </span>
+          <span className="min-w-0 flex-1">
+            <span className="block font-semibold">{t('shell.landing.home')}</span>
+            <span className="block text-sm text-brand-800">{t('shell.landing.homeBlurb')}</span>
+          </span>
+          <span aria-hidden>›</span>
+        </Link>
+      )}
+
       <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3" data-testid="product-list">
         {products.map((p) => (
           <li key={p.key}>

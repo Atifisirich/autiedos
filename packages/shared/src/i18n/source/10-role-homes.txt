@@ -1,0 +1,96 @@
+# key | English | Hindi | Telugu
+# Role-based homes (docs/role-homes.md): principal / management, coordinator / HOD, teacher, and the parent web view.
+# Hindi and Telugu are a first translation that NEEDS REVIEW BY A NATIVE SPEAKER.
+nav.home | Home | होम | హోమ్
+shell.landing.home | Today at school | आज विद्यालय में | ఈ రోజు పాఠశాలలో
+shell.landing.homeBlurb | Your home: what needs you today, by your role | आपका होम: आपकी भूमिका के अनुसार आज आपके लिए क्या ज़रूरी है | మీ హోమ్: మీ పాత్ర ప్రకారం ఈ రోజు మీకు ఏమి అవసరం
+home.greeting | Good day, {name} | नमस्ते, {name} | నమస్కారం, {name}
+home.empty | Nothing to show for your role today. Open My Day for your tasks. | आज आपकी भूमिका के लिए दिखाने को कुछ नहीं है। अपने कार्यों के लिए 'मेरा दिन' खोलें। | ఈ రోజు మీ పాత్రకు చూపించడానికి ఏమీ లేదు. మీ పనుల కోసం 'నా రోజు' తెరవండి.
+home.openFull | Open the full screen | पूरी स्क्रीन खोलें | పూర్తి స్క్రీన్ తెరవండి
+home.section.school | Your school today | आज आपका विद्यालय | ఈ రోజు మీ పాఠశాల
+home.section.academic | Plans and pacing | योजनाएँ और गति | ప్రణాళికలు, వేగం
+home.section.teaching | Your teaching today | आज आपका शिक्षण | ఈ రోజు మీ బోధన
+home.persona.principal | Management | प्रबंधन | నిర్వహణ
+home.persona.coordinator | Coordinator | समन्वयक | సమన్వయకర్త
+home.persona.hod | Head of department | विभागाध्यक्ष | విభాగాధిపతి
+home.persona.teacher | Teacher | शिक्षक | ఉపాధ్యాయులు
+home.persona.staff | Staff | कर्मचारी | సిబ్బంది
+home.card.attendance_by_branch | Attendance today, by branch | आज की उपस्थिति, शाखा के अनुसार | ఈ రోజు హాజరు, శాఖల వారీగా
+home.card.substitutions_today | Substitutions today | आज के प्रतिस्थापन | ఈ రోజు ప్రత్యామ్నాయాలు
+home.card.approvals | Pending approvals | लंबित अनुमोदन | పెండింగ్ ఆమోదాలు
+home.card.plan_alerts | Lessons behind pace | गति से पीछे पाठ | వేగం కంటే వెనుకబడిన పాఠాలు
+home.card.fees_due | Fees overdue | बकाया शुल्क | గడువు మీరిన ఫీజులు
+home.card.admissions | Admissions funnel | प्रवेश फ़नल | ప్రవేశాల ఫన్నెల్
+home.card.my_periods | Today's periods | आज के कालांश | ఈ రోజు పీరియడ్లు
+home.card.my_substitutions | Your substitutions | आपके प्रतिस्थापन | మీ ప్రత్యామ్నాయాలు
+home.card.plan_of_day | Lesson plan of the day | आज की पाठ योजना | ఈ రోజు పాఠ ప్రణాళిక
+home.card.reflections | Reflections | चिंतन | ప్రతిబింబాలు
+home.card.marks_to_enter | Marks to enter | दर्ज करने के अंक | నమోదు చేయాల్సిన మార్కులు
+home.card.plan_reviews | Plans to review | समीक्षा के लिए योजनाएँ | సమీక్షించాల్సిన ప్రణాళికలు
+home.card.pacing_by_subject | Pacing risk by subject | विषय के अनुसार गति जोखिम | సబ్జెక్టుల వారీగా వేగం ప్రమాదం
+home.thisBranch | Your branch | आपकी शाखा | మీ శాఖ
+home.staffPresent | Staff present {n} of {total} | उपस्थित कर्मचारी {total} में से {n} | హాజరైన సిబ్బంది {total} లో {n}
+home.uncovered | {n} not covered | {n} बिना व्यवस्था | {n} ఏర్పాటు లేదు
+home.periodShort | P{n} | का.{n} | పీ{n}
+home.noSubstitute | not covered | व्यवस्था नहीं | ఏర్పాటు లేదు
+home.noSubstitutions | No substitutions today. | आज कोई प्रतिस्थापन नहीं। | ఈ రోజు ప్రత్యామ్నాయాలు లేవు.
+home.nothingWaiting | Nothing waiting for you. | आपके लिए कुछ लंबित नहीं। | మీ కోసం ఏదీ పెండింగ్‌లో లేదు.
+home.critical | {n} critical | {n} गंभीर | {n} తీవ్రం
+home.atRisk | {n} at risk | {n} जोखिम में | {n} ప్రమాదంలో
+home.allOnPace | Every class is on pace. | हर कक्षा गति पर है। | ప్రతి తరగతి వేగానికి అనుగుణంగా ఉంది.
+home.daysBehind | {n} days behind | {n} दिन पीछे | {n} రోజులు వెనుక
+home.andMore | and {n} more | और {n} | మరో {n}
+home.erpSignIn | Fees and marks come from the ERP. Sign in to the ERP once in this browser to see them here. | शुल्क और अंक ERP से आते हैं। उन्हें यहाँ देखने के लिए इस ब्राउज़र में एक बार ERP में साइन इन करें। | ఫీజులు, మార్కులు ERP నుంచి వస్తాయి. వాటిని ఇక్కడ చూడటానికి ఈ బ్రౌజర్‌లో ఒకసారి ERP లో సైన్ ఇన్ చేయండి.
+home.erpSignInLink | Sign in to the ERP | ERP में साइन इन करें | ERP లో సైన్ ఇన్ చేయండి
+home.erpNoFees | Your ERP role does not include fees. | आपकी ERP भूमिका में शुल्क शामिल नहीं है। | మీ ERP పాత్రలో ఫీజులు లేవు.
+home.erpNoStaff | Your ERP login is not linked to a staff record. | आपका ERP लॉगिन किसी कर्मचारी रिकॉर्ड से जुड़ा नहीं है। | మీ ERP లాగిన్ సిబ్బంది రికార్డుకు అనుసంధానం కాలేదు.
+home.overdueInstalments | Overdue, {n} instalments | बकाया, {n} किस्तें | గడువు మీరినవి, {n} వాయిదాలు
+home.noFeesDue | No fees overdue. | कोई शुल्क बकाया नहीं। | గడువు మీరిన ఫీజులు లేవు.
+home.allBranches | All branches | सभी शाखाएँ | అన్ని శాఖలు
+home.crmUnavailable | The admissions report is not available for your CRM role. | आपकी CRM भूमिका के लिए प्रवेश रिपोर्ट उपलब्ध नहीं है। | మీ CRM పాత్రకు ప్రవేశాల నివేదిక అందుబాటులో లేదు.
+home.funnel.enquiries | Enquiries | पूछताछ | విచారణలు
+home.funnel.contacted | Contacted | संपर्क हुआ | సంప్రదించారు
+home.funnel.visited | Visited | भ्रमण किया | సందర్శించారు
+home.funnel.applied | Applied | आवेदन किया | దరఖాస్తు చేశారు
+home.funnel.admitted | Admitted | प्रवेश मिला | ప్రవేశం పొందారు
+home.noPeriods | No periods today. | आज कोई कालांश नहीं। | ఈ రోజు పీరియడ్లు లేవు.
+home.noCovers | No substitutions for you today. | आज आपके लिए कोई प्रतिस्थापन नहीं। | ఈ రోజు మీకు ప్రత్యామ్నాయాలు లేవు.
+home.coverLesson | Cover lesson | कवर पाठ | కవర్ పాఠం
+home.planNoTopic | Plan without a topic | विषय-वस्तु के बिना योजना | అంశం లేని ప్రణాళిక
+home.noPlanYet | No plan yet | अभी योजना नहीं | ఇంకా ప్రణాళిక లేదు
+home.writePlan | Write plan | योजना लिखें | ప్రణాళిక రాయండి
+home.reflectPending | Periods to reflect on | चिंतन के लिए कालांश | ప్రతిబింబించాల్సిన పీరియడ్లు
+home.reflectDone | Reflected | चिंतन किया | ప్రతిబింబించారు
+home.reflectNow | Reflect now | अभी चिंतन करें | ఇప్పుడే ప్రతిబింబించండి
+home.noMarksDue | No marks waiting. | कोई अंक लंबित नहीं। | పెండింగ్ మార్కులు లేవు.
+home.noPacing | No pacing guides yet. | अभी कोई गति मार्गदर्शिका नहीं। | ఇంకా వేగ మార్గదర్శకాలు లేవు.
+home.pacingAria | {ok} on track, {risk} at risk, {critical} critical | {ok} सही गति पर, {risk} जोखिम में, {critical} गंभीर | {ok} సరైన వేగంలో, {risk} ప్రమాదంలో, {critical} తీవ్రం
+home.parent.title | Your child at school | विद्यालय में आपका बच्चा | పాఠశాలలో మీ పిల్లలు
+home.parent.signIn | Sign in with the phone number or e-mail you gave the school. | विद्यालय को दिए गए फ़ोन नंबर या ई-मेल से साइन इन करें। | పాఠశాలకు ఇచ్చిన ఫోన్ నంబర్ లేదా ఇ-మెయిల్‌తో సైన్ ఇన్ చేయండి.
+home.parent.signInLink | Sign in | साइन इन करें | సైన్ ఇన్ చేయండి
+home.parent.noMember | This login is not linked to a school yet. Ask the school office. | यह लॉगिन अभी किसी विद्यालय से जुड़ा नहीं है। विद्यालय कार्यालय से पूछें। | ఈ లాగిన్ ఇంకా ఏ పాఠశాలకూ అనుసంధానం కాలేదు. పాఠశాల కార్యాలయాన్ని అడగండి.
+home.parent.notParent | This page is for parents. | यह पृष्ठ अभिभावकों के लिए है। | ఈ పేజీ తల్లిదండ్రుల కోసం.
+home.parent.children | Your children | आपके बच्चे | మీ పిల్లలు
+home.parent.noChild | No child is linked to your login yet. | अभी आपके लॉगिन से कोई बच्चा जुड़ा नहीं है। | మీ లాగిన్‌కు ఇంకా ఏ పిల్లలూ అనుసంధానం కాలేదు.
+home.parent.loadFailed | Could not load your child's details. Check the connection and try again. | आपके बच्चे का विवरण लोड नहीं हो सका। कनेक्शन जाँचें और फिर से प्रयास करें। | మీ పిల్లల వివరాలు లోడ్ కాలేదు. కనెక్షన్ చూసి మళ్లీ ప్రయత్నించండి.
+home.parent.child | Child | बच्चा | పిల్లలు
+home.parent.today | Today: | आज: | ఈ రోజు:
+home.parent.att.present | Present | उपस्थित | హాజరు
+home.parent.att.absent | Absent | अनुपस्थित | గైర్హాజరు
+home.parent.att.late | Late | देर से | ఆలస్యం
+home.parent.att.half_day | Half day | आधा दिन | అర్ధ రోజు
+home.parent.att.on_leave | On leave | अवकाश पर | సెలవులో
+home.parent.att.on_duty | On duty | ड्यूटी पर | విధిలో
+home.parent.att.not_marked | Not marked yet | अभी दर्ज नहीं | ఇంకా నమోదు కాలేదు
+home.parent.fees | Fees | शुल्क | ఫీజులు
+home.parent.feesDue | Due, {n} instalments | देय, {n} किस्तें | చెల్లించాల్సినవి, {n} వాయిదాలు
+home.parent.feesClear | Nothing due | कुछ देय नहीं | చెల్లించాల్సింది ఏమీ లేదు
+home.parent.overdue | {amount} is overdue | {amount} बकाया है | {amount} గడువు మీరింది
+home.parent.nextDue | Next due {date} | अगली देय तिथि {date} | తదుపరి గడువు {date}
+home.parent.attendance | Attendance, last 30 days | उपस्थिति, पिछले 30 दिन | హాజరు, గత 30 రోజులు
+home.parent.attSummary | {absent} absent, {late} late in {days} school days | {days} विद्यालय दिनों में {absent} अनुपस्थित, {late} देर से | {days} పాఠశాల రోజుల్లో {absent} గైర్హాజరు, {late} ఆలస్యం
+home.parent.lastDays | Last school days | पिछले विद्यालय दिन | గత పాఠశాల రోజులు
+home.parent.circulars | Circulars | परिपत्र | సర్క్యులర్లు
+home.parent.unread | {n} new | {n} नए | {n} కొత్తవి
+home.parent.noCirculars | No circulars yet. | अभी कोई परिपत्र नहीं। | ఇంకా సర్క్యులర్లు లేవు.
+home.parent.ack | Please acknowledge | कृपया स्वीकार करें | దయచేసి అంగీకరించండి
