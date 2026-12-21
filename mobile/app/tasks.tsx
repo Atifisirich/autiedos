@@ -1,9 +1,9 @@
 import { useState } from 'react';
 import { FlatList, RefreshControl, TextInput, View } from 'react-native';
-import { send } from '../../src/outbox';
-import { useSession } from '../../src/session';
-import { useLoad } from '../../src/useLoad';
-import { Btn, Card, Loading, Pill, s, T, colors } from '../../src/ui';
+import { send } from '../src/outbox';
+import { useSession } from '../src/session';
+import { useLoad } from '../src/useLoad';
+import { Btn, Card, Loading, Pill, s, T, colors } from '../src/ui';
 
 interface Task { id: string; title: string; status: string; due_at: string | null; priority: string; proof_required: string; overdue?: boolean }
 

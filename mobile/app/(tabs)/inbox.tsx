@@ -2,14 +2,14 @@ import { FlatList, RefreshControl, View } from 'react-native';
 import { post } from '../../src/api';
 import { useSession } from '../../src/session';
 import { useLoad } from '../../src/useLoad';
-import { Btn, Card, Loading, Pill, s, T } from '../../src/ui';
+import { Btn, Card, ErrorNote, Loading, Pill, s, T } from '../../src/ui';
 
 interface N { id: string; title: string; body: string | null; priority: string; read_at: string | null; created_at: string }
 
 export default function Inbox() {
   const { t } = useSession();
   const list = useLoad<N[]>('/inbox');
-  if (!list.data) return <Loading />;
+  if (!list.data) return list.loading ? <Loading /> : <ErrorNote error={list.error} />;
   return (
     <View style={s.screen}>
       <Btn title={t('inbox.markAllRead')} kind="secondary" onPress={async () => { await post('/inbox/read', { ids: 'all' }).catch(() => undefined); void list.reload(); }} />
