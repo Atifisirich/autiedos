@@ -306,16 +306,22 @@ describe('substitute-ready', () => {
   });
 
   it("with the teacher's own plan: the substitute reads that plan and its materials (read only) through the substitution", async () => {
-    const d = await teachingPeriod();
-    const topic = await asOwner((c) =>
-      one<{ id: string }>(
-        c,
-        `select t.id from os.curriculum_topics t join os.curriculum_units u on u.id = t.unit_id join os.curriculum_subjects cs on cs.id = u.subject_id join os.curriculum_boards b on b.id = cs.board_id
-          join core.programmes cl on cl.level = cs.grade_level join core.sections se on se.programme_id = cl.id join core.subjects sb on sb.id = $2 and lower(sb.name) = lower(cs.name)
-         where se.id = $1 and b.org_id is null and b.key = 'CBSE' and t.kind = 'topic' order by u.seq, t.seq limit 1`,
-        [d.section, d.subject],
-      ),
-    );
+    // some weekdays start with a subject that has no CBSE curriculum (art, PE...): walk forward to a day that does
+    let d = await teachingPeriod();
+    let topic: { id: string } | null = null;
+    for (let tries = 0; tries < 7 && !topic; tries++) {
+      topic = await asOwner((c) =>
+        maybe<{ id: string }>(
+          c,
+          `select t.id from os.curriculum_topics t join os.curriculum_units u on u.id = t.unit_id join os.curriculum_subjects cs on cs.id = u.subject_id join os.curriculum_boards b on b.id = cs.board_id
+            join core.programmes cl on cl.level = cs.grade_level join core.sections se on se.programme_id = cl.id join core.subjects sb on sb.id = $2 and lower(sb.name) = lower(cs.name)
+           where se.id = $1 and b.org_id is null and b.key = 'CBSE' and t.kind = 'topic' order by u.seq, t.seq limit 1`,
+          [d.section, d.subject],
+        ),
+      );
+      if (!topic) d = await teachingPeriod();
+    }
+    if (!topic) throw new Error('no CBSE topic for any of the teacher\'s subjects');
     const gen = await ok(TEACHER, 'POST', '/planning/generate', { section_ids: [d.section], subject_id: d.subject, topic_id: topic.id, plan_date: d.date, period_count: 1, period_minutes: 40, teaching_model: 'direct', resources: [] });
     await ok(TEACHER, 'POST', `/lesson-plans/${gen.id}/materials`, { kind: 'exit_ticket', link_to_bank: false });
     await asOwner((c) => c.query(`update os.lesson_plans set status = 'approved' where id = $1`, [gen.id]));
