@@ -50,6 +50,9 @@ let ids: { sec: string; subj: string; topic: string; topic2: string; branch: str
 
 beforeAll(async () => {
   demoOrg = (await asOwner((c) => one<{ id: string }>(c, `select id from core.organizations where slug = 'demo'`))).id;
+  // The inbox hides notifications held for quiet hours (20:00-06:30 branch time): switch them off so
+  // this file gives the same result at any time of day.
+  await asOwner((c) => c.query(`update core.branches set settings = jsonb_set(coalesce(settings, '{}'), '{quiet_hours}', '{"start":"00:00","end":"00:00"}') where org_id = $1`, [demoOrg]));
   if (!(await asOwner((c) => maybe(c, `select 1 from core.organizations where slug = 'hillview'`)))) await seedDemo({ slug: 'hillview', name: 'Hillview School', domain: 'hillview.school', phonePrefix: '+9191200' });
   ids = await asOwner(async (c) => {
     const sec = await one<{ id: string; branch_id: string }>(c, `select se.id, cl.branch_id from core.sections se join core.programmes cl on cl.id = se.programme_id where cl.name = 'Class 10' and se.name = 'A' and se.org_id = $1`, [demoOrg]);
