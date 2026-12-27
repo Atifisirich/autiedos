@@ -1,14 +1,22 @@
 /**
  * Catch-all for the AutoEd OS API. Web (cookie) and mobile (bearer) call the same handler.
  */
-import { NextRequest, NextResponse } from 'next/server';
+import { NextRequest, NextResponse, after } from 'next/server';
 import { crossSiteRefusal } from '@/lib/same-site';
 import { dispatch } from '@autoed/server/api';
+import { runDueJobs } from '@autoed/server';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
 
+export const maxDuration = 300;
+
 const COOKIE = 'os_session';
+/**
+ * Preview deployments have no cron (docs/staging.md), so the job queued by "Generate timetable" / "Options" would never run.
+ * There, and only there, the queue is worked off right after the response. Production keeps the cron tick as the only worker.
+ */
+const RUNS_JOB = /^\/timetable\/(generate|options)$/;
 
 async function handle(req: NextRequest, { params }: { params: Promise<{ path: string[] }> }) {
   const { path } = await params;
@@ -34,6 +42,9 @@ async function handle(req: NextRequest, { params }: { params: Promise<{ path: st
     rawBody,
     ip: req.headers.get('x-forwarded-for')?.split(',')[0]?.trim() ?? 'local',
   });
+  if (process.env.VERCEL_ENV === 'preview' && req.method === 'POST' && res.status < 300 && RUNS_JOB.test(`/${path.join('/')}`)) {
+    after(() => runDueJobs(10, 'preview').catch((e: Error) => console.error(`[jobs] preview run failed: ${e.message}`)));
+  }
   let out: NextResponse;
   if (res.binary) {
     out = new NextResponse(new Uint8Array(res.binary.buffer), { status: res.status, headers: { 'content-type': res.binary.contentType, ...(res.binary.filename ? { 'content-disposition': `attachment; filename="${res.binary.filename}"` } : {}), 'cache-control': 'private, no-store' } });
